@@ -1,45 +1,33 @@
-# Sujal Kumar — Personal Portfolio
+# Sujal Kumar — sujalOS Portfolio
 
 > **App Development, AI/ML & Systems**  
-> A responsive, design-forward portfolio for **Sujal Kumar**, B.Tech **Mathematics & Computing** student at **NIT Jalandhar** (9.02 CGPA), inspired by editorial dark-slate precision (**munito.dev**) and tactile paper / interactive OS craft (**jawadjalal.com**).
+> A hand-inked white-paper portfolio combining **jawadjalal.com**'s sketchy OS chrome & personality with **munito.dev**'s kinetic marquee, wave curtain, dot-matrix portrait, interactive timeline, and terminal FAQ.
 
----
+## Highlights
 
-## Highlights & Interactive Features
+- **White Sketchy Ink-on-Paper UI (Default)** with toggleable **Night Ink Mode**:
+  - Subtle SVG displacement wobbling borders (`#sketch-wobble-soft`), diagonal pen cross-hatching drop shadows, taped Polaroid portrait, yellow Post-it sticky note, and bespoke vector ink-sketch campus backdrop (`assets/images/hero-sketch.svg`).
+- **Your Real Photo (`assets/images/sujal.jpg`)**:
+  - Framed taped **Polaroid** in the Hero.
+  - **Interactive Halftone Dot-Matrix Portrait** in About (computed live in Canvas from your photo pixels — hover or tap to flip between dot-matrix ink and full-color photo).
+  - Circular inked avatar in the Footer.
+- **Animations & Signature Mechanics (`munito.dev`)**:
+  - Top-edge cobalt scroll progress bar, full-bleed liquid-fill marquee, sticky hero with animated ink wave curtain & particles, drifting bird animation, scroll-illuminated About prose with wavy underlines, interactive 5-chapter Journey timeline, segmented project phase progress bars, 6 live 60 FPS blueprint Canvas simulations, and terminal-styled FAQ cards.
+- **New Blog & Field Notes Section (`#blog`)**:
+  - Filterable editorial rows (`All`, `AI`, `Systems`, `Mobile`, `Notes`) opening a sketchy Notes-style **Article Reader Modal** with code snippets, reading time, and `←`/`→` keyboard navigation.
+- **OS Utilities**:
+  - **Spotlight Command Palette (`⌘K` / `Ctrl+K`)** indexing projects, blog posts, sections, theme, ink pen, and links.
+  - **Ink Pen Sketch Mode** (mouse & touch drawing overlay with highlighter & ink swatches).
+  - **Floating Sketchy Dock** (magnifying desktop pill dock + native mobile thumb bar).
+  - Live **GitHub** & **LeetCode** telemetry widgets + live **Jalandhar IST** clock.
 
-- **Dual Theme System (Night & Paper)**:
-  - **Night Mode (Default)**: Deep obsidian-slate canvas with subtle film grain, crisp `1px` hairline borders, and electric cobalt accents (`#3b82f6`).
-  - **Paper Mode (Light)**: Architectural off-white dot-grid canvas with crisp ink contrast and tactile offset shadows.
-  - Theme choice persists automatically in `localStorage`.
-- **Kinetic Hero & Wave Curtain**:
-  - Full-bleed **liquid-fill display marquee**, status pill, direct CTAs, minimalist **India map pin card** with live **IST clock**, and a dismissible handwritten **sticky note**.
-  - Organic **wave horizon divider** with floating cobalt particles.
-- **Sticky Editorial Sections**:
-  - **About**: Interactive **dot-matrix `SK` monogram canvas** (cursor-reactive) paired with scroll-illuminated paragraphs and wavy underlines.
-  - **My Journey**: Interactive 5-chapter horizontal timeline (`2025` → `Now →`) with animated cobalt track fill.
-  - **Projects**: Proof-of-work metric strip, filterable 2-column grid, discrete **segmented phase progress bars**, and **theme-aware 60 FPS live Canvas simulations**.
-  - **Experience, Education & Live Telemetry**: Git-metadata rows for **Campus Node** and **GSSoC**, plus live-synced **LeetCode** & **GitHub** API widgets.
-  - **Toolbox & Recognition**: Clean categorized skills bento and certifications/hackathon distinctions.
-  - **Terminal FAQ**: `$ Prompt`-style cards with a blinking cursor.
-- **OS-Style Interactive Utilities**:
-  - **Command Palette (`⌘K` / `Ctrl+K`)**: Instant fuzzy search to open project previews, jump to sections, toggle theme, sketch mode, copy contact info, or download résumé.
-  - **Preview Window Modal**: Mac-style framed project deep dives with `←`/`→` keyboard navigation and live high-DPI simulations.
-  - **Sketch / Doodle Mode**: Toggleable drawing overlay supporting mouse & touch with multi-color swatches.
-  - **Adaptive Navigation**: Desktop floating bottom quick-dock with hover tooltips; native-app style thumb bar on mobile (`safe-area-inset-bottom`).
-
----
-
-## Local Preview
+## Preview & Deploy
 
 ```bash
 python -m http.server 3000
 # Open http://localhost:3000
 ```
 
-## Deployment
-
-Zero-build static site deployed automatically to **GitHub Pages** via `.github/workflows/deploy.yml` on push to `main`.
-
----
+Deploys automatically to **https://sujal01go.github.io/** via `.github/workflows/deploy.yml` on push to `main`.
 
 © 2026 Sujal Kumar · Jalandhar, India

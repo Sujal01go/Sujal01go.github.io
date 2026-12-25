@@ -1,16 +1,6 @@
 /**
- * SUJAL KUMAR — PORTFOLIO INTERACTIVE ENGINE
- * Clean, zero-dependency vanilla JS powering:
- *  - Night / Paper theme toggle
- *  - Adaptive header, scroll progress bar, scrollspy & floating dock
- *  - Live IST clock & dismissible sticky note
- *  - Wave horizon particles & interactive halftone dot-matrix SK monogram
- *  - Scroll-illuminated About paragraphs & interactive Journey timeline
- *  - Filterable Projects + OS-style Preview Window modal (with Prev/Next)
- *  - Theme-aware 60 FPS procedural canvas simulations (IntersectionObserver + ResizeObserver)
- *  - Spotlight Command Palette (Ctrl/Cmd + K)
- *  - Interactive Sketch / Doodle mode (mouse & touch)
- *  - Live GitHub & LeetCode telemetry sync
+ * SUJAL KUMAR — sujalOS Interactive Engine
+ * White Sketchy Ink-on-Paper (jawadOS) + Liquid Motion & Dot-Matrix (munito.dev)
  */
 
 'use strict';
@@ -21,11 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyNote();
   initLocalClock();
   initWaveParticles();
-  initHalftoneMonogram();
+  initHalftonePhotoPortrait();
   initScrollIlluminatedAbout();
   initJourneyTimeline();
   initProjectFilters();
-  initProjectModal();
+  initBlogFilters();
+  initReaderModal();
   initProjectSpecimens();
   initCommandPalette();
   initDoodleMode();
@@ -35,40 +26,41 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   HELPERS
+   HELPERS & THEME PALETTE
    ========================================================================== */
 function getTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
 function getPalette() {
-  const light = getTheme() === 'light';
+  const dark = getTheme() === 'dark';
   return {
-    light,
-    accent: light ? '#2563eb' : '#3b82f6',
-    accentSoft: light ? 'rgba(37, 99, 235, 0.14)' : 'rgba(59, 130, 246, 0.22)',
-    ink: light ? '#0f172a' : '#f1f5f9',
-    muted: light ? '#475569' : '#94a3b8',
-    grid: light ? 'rgba(100, 116, 139, 0.24)' : 'rgba(148, 163, 184, 0.12)',
-    line: light ? 'rgba(100, 116, 139, 0.42)' : 'rgba(148, 163, 184, 0.22)',
-    emerald: light ? '#059669' : '#34d399',
-    emeraldBg: light ? 'rgba(5, 150, 105, 0.18)' : 'rgba(52, 211, 153, 0.22)',
-    rose: light ? '#e11d48' : '#fb7185',
-    roseBg: light ? 'rgba(225, 29, 72, 0.18)' : 'rgba(251, 113, 133, 0.22)',
-    amber: light ? '#d97706' : '#fbbf24',
-    violet: light ? '#7c3aed' : '#a78bfa',
-    surface: light ? 'rgba(241, 245, 249, 0.92)' : 'rgba(24, 29, 40, 0.92)'
+    dark,
+    ink: dark ? '#f4f4f1' : '#121212',
+    muted: dark ? '#a5a5a1' : '#4b5563',
+    accent: dark ? '#3b82f6' : '#2563eb',
+    accentSoft: dark ? 'rgba(59, 130, 246, 0.20)' : 'rgba(37, 99, 235, 0.12)',
+    orange: dark ? '#ff7a29' : '#ff6200',
+    emerald: dark ? '#34d399' : '#059669',
+    emeraldBg: dark ? 'rgba(52, 211, 153, 0.20)' : 'rgba(5, 150, 105, 0.16)',
+    rose: dark ? '#fb7185' : '#e11d48',
+    roseBg: dark ? 'rgba(251, 113, 133, 0.20)' : 'rgba(225, 29, 72, 0.16)',
+    amber: dark ? '#fbbf24' : '#d97706',
+    violet: dark ? '#a78bfa' : '#7c3aed',
+    grid: dark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(18, 18, 18, 0.12)',
+    line: dark ? 'rgba(255, 255, 255, 0.26)' : 'rgba(18, 18, 18, 0.34)',
+    surface: dark ? 'rgba(29, 29, 28, 0.94)' : 'rgba(242, 242, 238, 0.94)'
   };
 }
 
 let toastTimer = null;
-function showToast(message) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add('show');
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 function setupDpiCanvas(canvas, width, height) {
@@ -81,11 +73,11 @@ function setupDpiCanvas(canvas, width, height) {
   }
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w, h, dpr };
+  return { ctx, w, h };
 }
 
 function copyText(text, label) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(text)
       .then(() => showToast(`${label} copied: ${text}`))
       .catch(() => fallbackCopy(text, label));
@@ -111,20 +103,20 @@ function fallbackCopy(text, label) {
 }
 
 /* ==========================================================================
-   THEME TOGGLE (Night ↔ Paper)
+   THEME TOGGLE (Default White Paper ↔ Ink Night)
    ========================================================================== */
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  try { localStorage.setItem('sujal-portfolio-theme', theme); } catch (e) {}
+  try { localStorage.setItem('sujal-sketch-theme', theme); } catch (e) {}
   const meta = document.getElementById('metaThemeColor');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#fafaf8' : '#0e1015');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#121212' : '#ffffff');
   window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: theme }));
 }
 
 function toggleTheme() {
-  const next = getTheme() === 'dark' ? 'light' : 'dark';
+  const next = getTheme() === 'light' ? 'dark' : 'light';
   setTheme(next);
-  showToast(next === 'light' ? 'Switched to Paper (Light) theme' : 'Switched to Night (Dark) theme');
+  showToast(next === 'dark' ? 'Night ink mode' : 'White paper mode');
 }
 
 function initThemeToggle() {
@@ -133,7 +125,7 @@ function initThemeToggle() {
 }
 
 /* ==========================================================================
-   SCROLL PROGRESS, ADAPTIVE HEADER & SCROLLSPY
+   SCROLL PROGRESS, MENU BAR & SCROLLSPY
    ========================================================================== */
 function initScrollAndNav() {
   const header = document.getElementById('siteHeader');
@@ -144,10 +136,11 @@ function initScrollAndNav() {
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav-grid a[href^="#"], .floating-dock a[href^="#"]'));
 
   function closeDrawer() {
-    if (!mobileNav || !collapseBtn) return;
-    mobileNav.classList.remove('open');
-    collapseBtn.setAttribute('aria-expanded', 'false');
-    collapseBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line></svg>`;
+    mobileNav?.classList.remove('open');
+    collapseBtn?.setAttribute('aria-expanded', 'false');
+    if (collapseBtn) {
+      collapseBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>`;
+    }
   }
 
   collapseBtn?.addEventListener('click', (e) => {
@@ -155,12 +148,11 @@ function initScrollAndNav() {
     const isOpen = mobileNav.classList.toggle('open');
     collapseBtn.setAttribute('aria-expanded', String(isOpen));
     collapseBtn.innerHTML = isOpen
-      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
-      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line></svg>`;
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>`;
   });
 
   mobileNav?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
-
   document.addEventListener('click', (e) => {
     if (mobileNav?.classList.contains('open') && !mobileNav.contains(e.target) && !collapseBtn?.contains(e.target)) {
       closeDrawer();
@@ -172,34 +164,20 @@ function initScrollAndNav() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = window.scrollY || window.pageYOffset;
+      const y = window.scrollY || 0;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-
-      if (progressBar) {
-        progressBar.style.width = `${Math.min(100, (y / maxScroll) * 100).toFixed(2)}%`;
-      }
-
-      if (header) {
-        header.classList.toggle('is-scrolled', y > 90);
-      }
+      if (progressBar) progressBar.style.width = `${Math.min(100, (y / maxScroll) * 100).toFixed(2)}%`;
+      if (header) header.classList.toggle('is-scrolled', y > 110);
 
       let activeId = 'home';
-      const offset = y + 180;
+      const probe = y + 190;
       for (const s of sections) {
-        const rect = s.getBoundingClientRect();
-        const top = rect.top + y;
-        if (offset >= top) activeId = s.id;
+        const top = s.getBoundingClientRect().top + y;
+        if (probe >= top) activeId = s.id;
       }
+      if (y + window.innerHeight >= document.documentElement.scrollHeight - 40) activeId = 'contact';
 
-      if (y + window.innerHeight >= document.documentElement.scrollHeight - 40) {
-        activeId = 'contact';
-      }
-
-      navLinks.forEach(link => {
-        const match = link.getAttribute('href') === `#${activeId}`;
-        link.classList.toggle('active', match);
-      });
-
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
       ticking = false;
     });
   }
@@ -209,90 +187,64 @@ function initScrollAndNav() {
 }
 
 /* ==========================================================================
-   STICKY NOTE
+   STICKY NOTE & IST CLOCK
    ========================================================================== */
 function initStickyNote() {
   const note = document.getElementById('heroStickyNote');
-  const dismiss = document.getElementById('dismissStickyBtn');
   if (!note) return;
-
   try {
-    if (sessionStorage.getItem('sujal-sticky-dismissed') === '1') {
-      note.classList.add('is-dismissed');
-    }
+    if (sessionStorage.getItem('sujal-sticky-sketch') === '1') note.classList.add('is-dismissed');
   } catch (e) {}
 
-  dismiss?.addEventListener('click', () => {
+  document.getElementById('dismissStickyBtn')?.addEventListener('click', () => {
     note.classList.add('is-dismissed');
-    try { sessionStorage.setItem('sujal-sticky-dismissed', '1'); } catch (e) {}
+    try { sessionStorage.setItem('sujal-sticky-sketch', '1'); } catch (e) {}
   });
-
-  document.getElementById('stickyDrawBtn')?.addEventListener('click', () => {
-    window.toggleDoodleMode?.(true);
-  });
-  document.getElementById('stickyCmdBtn')?.addEventListener('click', () => {
-    window.openCommandPalette?.();
-  });
+  document.getElementById('stickyDrawBtn')?.addEventListener('click', () => window.toggleDoodleMode?.(true));
+  document.getElementById('stickyCmdBtn')?.addEventListener('click', () => window.openCommandPalette?.());
 }
 
-/* ==========================================================================
-   LIVE JALANDHAR IST CLOCK
-   ========================================================================== */
 function initLocalClock() {
   const heroClock = document.getElementById('heroLocalTime');
+  const menuClock = document.getElementById('menuClock');
   const footerClock = document.getElementById('footerLocalTime');
-  if (!heroClock && !footerClock) return;
 
-  function update() {
+  function tick() {
     try {
       const now = new Date();
-      const shortTime = new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).format(now);
-      const fullTime = new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).format(now);
-      if (heroClock) heroClock.textContent = `${shortTime} IST`;
-      if (footerClock) footerClock.textContent = `${fullTime} IST`;
+      const shortT = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      const fullT = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+      if (heroClock) heroClock.textContent = `${shortT} IST`;
+      if (menuClock) menuClock.textContent = `${shortT} IST`;
+      if (footerClock) footerClock.textContent = `${fullT} IST`;
     } catch (e) {}
   }
-
-  update();
-  setInterval(update, 1000);
+  tick();
+  setInterval(tick, 1000);
 }
 
 /* ==========================================================================
-   WAVE HORIZON PARTICLES
+   WAVE HORIZON PARTICLES (munito.dev signature)
    ========================================================================== */
 function initWaveParticles() {
   const canvas = document.getElementById('waveParticlesTop');
   if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let dots = [];
-  let w = 0, h = 0;
-
+  let dots = [], w = 0, h = 0;
   function seed() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    w = rect.width || window.innerWidth;
-    h = rect.height || 90;
+    const r = canvas.parentElement.getBoundingClientRect();
+    w = r.width || window.innerWidth;
+    h = r.height || 90;
     setupDpiCanvas(canvas, w, h);
-    const count = Math.min(48, Math.max(18, Math.floor(w / 32)));
-    dots = Array.from({ length: count }, () => ({
+    const n = Math.min(44, Math.max(16, Math.floor(w / 34)));
+    dots = Array.from({ length: n }, () => ({
       x: Math.random() * w,
-      y: Math.random() * h * 0.85,
-      r: 0.9 + Math.random() * 1.8,
-      speed: 0.12 + Math.random() * 0.25,
+      y: Math.random() * h * 0.78,
+      r: 1.2 + Math.random() * 1.9,
+      speed: 0.14 + Math.random() * 0.28,
       phase: Math.random() * Math.PI * 2
     }));
   }
-
   seed();
   window.addEventListener('resize', seed);
 
@@ -302,13 +254,12 @@ function initWaveParticles() {
     ctx.clearRect(0, 0, w, h);
     for (const d of dots) {
       d.x += d.speed;
-      if (d.x > w + 4) d.x = -4;
-      const py = d.y + Math.sin(ts * 0.0012 + d.phase) * 4;
-      const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(ts * 0.002 + d.phase));
+      if (d.x > w + 5) d.x = -5;
+      const py = d.y + Math.sin(ts * 0.0014 + d.phase) * 4;
+      ctx.globalAlpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(ts * 0.002 + d.phase));
+      ctx.fillStyle = d.phase > 3.1 ? p.accent : p.ink;
       ctx.beginPath();
       ctx.arc(d.x, py, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.accent;
-      ctx.globalAlpha = alpha;
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -318,167 +269,169 @@ function initWaveParticles() {
 }
 
 /* ==========================================================================
-   INTERACTIVE HALFTONE DOT-MATRIX "SK" MONOGRAM (About section)
+   HALFTONE DOT-MATRIX PORTRAIT FROM REAL PHOTO (munito.dev signature!)
+   Converts assets/images/sujal.jpg into a crisp interactive dot-matrix portrait
+   that flips smoothly to the real photo on hover or tap!
    ========================================================================== */
-function initHalftoneMonogram() {
+function initHalftonePhotoPortrait() {
+  const card = document.getElementById('portraitToggleCard');
   const canvas = document.getElementById('halftoneCanvas');
-  if (!canvas) return;
+  const photo = document.getElementById('matrixRealPhoto');
+  const label = document.getElementById('portraitModeLabel');
+  if (!card || !canvas || !photo) return;
+
+  let showingPhoto = false;
+  card.addEventListener('click', () => {
+    showingPhoto = !showingPhoto;
+    card.classList.toggle('show-photo', showingPhoto);
+    if (label) label.textContent = showingPhoto ? 'sujal.jpg' : 'halftone.png';
+  });
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+  });
+  card.addEventListener('pointerenter', () => { if (label) label.textContent = 'sujal.jpg'; });
+  card.addEventListener('pointerleave', () => { if (label) label.textContent = showingPhoto ? 'sujal.jpg' : 'halftone.png'; });
 
   const ptr = { x: -999, y: -999 };
-  let grid = [];
-  let cw = 300, ch = 220;
+  let dots = [], cw = 280, ch = 294;
 
-  function buildPoints() {
-    const rect = canvas.getBoundingClientRect();
-    cw = rect.width || 300;
-    ch = rect.height || 220;
+  function samplePhoto() {
+    if (!photo.complete || !photo.naturalWidth) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    cw = rect.width || 280;
+    ch = rect.height || 294;
     setupDpiCanvas(canvas, cw, ch);
 
-    // Offscreen text mask for "SK"
-    const off = document.createElement('canvas');
-    off.width = Math.floor(cw);
-    off.height = Math.floor(ch);
-    const octx = off.getContext('2d');
-    octx.fillStyle = '#000';
-    octx.fillRect(0, 0, off.width, off.height);
-    octx.fillStyle = '#fff';
-    octx.font = `700 ${Math.floor(Math.min(cw * 0.48, ch * 0.66))}px "Space Grotesk", sans-serif`;
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.fillText('SK', off.width / 2, off.height / 2 + 4);
+    const cols = 42;
+    const cell = cw / cols;
+    const rows = Math.floor(ch / cell);
 
-    const img = octx.getImageData(0, 0, off.width, off.height).data;
-    grid = [];
-    const gap = 9;
-    for (let y = gap / 2; y < off.height; y += gap) {
-      for (let x = gap / 2; x < off.width; x += gap) {
-        const idx = (Math.floor(y) * off.width + Math.floor(x)) * 4;
-        const bright = img[idx] / 255;
-        const cx = x - off.width / 2;
-        const cy = y - off.height / 2;
-        const dist = Math.hypot(cx, cy);
-        const maxR = Math.min(off.width, off.height) * 0.47;
-        const ring = Math.abs(dist - maxR) < 7;
-        grid.push({ x, y, bright, ring, phase: Math.random() * Math.PI * 2 });
+    const off = document.createElement('canvas');
+    off.width = cols;
+    off.height = rows;
+    const octx = off.getContext('2d');
+
+    // Crop photo cleanly like object-fit: cover at center 20%
+    const imgRatio = photo.naturalWidth / photo.naturalHeight;
+    const targetRatio = cols / rows;
+    let sx = 0, sy = 0, sw = photo.naturalWidth, sh = photo.naturalHeight;
+    if (imgRatio > targetRatio) {
+      sw = photo.naturalHeight * targetRatio;
+      sx = (photo.naturalWidth - sw) / 2;
+    } else {
+      sh = photo.naturalWidth / targetRatio;
+      sy = (photo.naturalHeight - sh) * 0.2;
+    }
+    octx.drawImage(photo, sx, sy, sw, sh, 0, 0, cols, rows);
+
+    try {
+      const data = octx.getImageData(0, 0, cols, rows).data;
+      dots = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = (r * cols + c) * 4;
+          const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+          // Boost contrast nicely for editorial newspaper halftone look
+          const darkness = Math.min(1, Math.max(0, 1 - Math.pow(lum, 0.92)));
+          dots.push({
+            x: c * cell + cell / 2,
+            y: r * cell + cell / 2,
+            darkness,
+            maxR: cell * 0.46,
+            blueTint: (c + r) % 11 === 0 && darkness > 0.35
+          });
+        }
       }
+      render();
+    } catch (e) {
+      // Fallback: show real photo cleanly if canvas read is restricted
+      card.classList.add('show-photo');
     }
   }
 
-  buildPoints();
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(buildPoints).observe(canvas);
+  function render() {
+    const ctx = canvas.getContext('2d');
+    const p = getPalette();
+    ctx.clearRect(0, 0, cw, ch);
+
+    for (const d of dots) {
+      const dist = Math.hypot(d.x - ptr.x, d.y - ptr.y);
+      const bump = dist < 56 ? (1 - dist / 56) * 1.4 : 0;
+      const rad = p.dark
+        ? (1 - d.darkness) * d.maxR * 0.95 + bump * 0.7
+        : d.darkness * d.maxR * 1.05 + bump * 0.7;
+      if (rad < 0.4) continue;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, rad, 0, Math.PI * 2);
+      ctx.fillStyle = d.blueTint ? p.accent : p.ink;
+      ctx.fill();
+    }
   }
+
+  if (photo.complete && photo.naturalWidth) samplePhoto();
+  photo.addEventListener('load', samplePhoto);
+  window.addEventListener('portfolio-theme-change', render);
+  if ('ResizeObserver' in window) new ResizeObserver(samplePhoto).observe(canvas.parentElement);
 
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
     ptr.x = e.clientX - r.left;
     ptr.y = e.clientY - r.top;
+    render();
   });
   canvas.addEventListener('pointerleave', () => {
-    ptr.x = -999;
-    ptr.y = -999;
+    ptr.x = -999; ptr.y = -999; render();
   });
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function draw(ts) {
-    const ctx = canvas.getContext('2d');
-    const p = getPalette();
-    ctx.clearRect(0, 0, cw, ch);
-
-    for (const dot of grid) {
-      const d = Math.hypot(dot.x - ptr.x, dot.y - ptr.y);
-      const lift = d < 64 ? (1 - d / 64) : 0;
-      const wave = prefersReduced ? 0 : Math.sin(ts * 0.002 + dot.phase) * 0.35;
-
-      let r = 1.15;
-      let fill = p.grid;
-      let alpha = 0.55;
-
-      if (dot.bright > 0.35) {
-        r = 2.6 + wave * 0.5 + lift * 1.9;
-        fill = p.accent;
-        alpha = 0.92;
-      } else if (dot.ring) {
-        r = 1.7 + lift * 1.2;
-        fill = p.muted;
-        alpha = 0.45 + lift * 0.4;
-      } else if (lift > 0.05) {
-        r = 1.2 + lift * 1.4;
-        fill = p.accent;
-        alpha = 0.25 + lift * 0.5;
-      }
-
-      ctx.beginPath();
-      ctx.arc(dot.x, dot.y, Math.max(0.8, r), 0, Math.PI * 2);
-      ctx.fillStyle = fill;
-      ctx.globalAlpha = alpha;
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if (!prefersReduced) requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
 }
 
 /* ==========================================================================
-   SCROLL-ILLUMINATED ABOUT PARAGRAPHS
+   SCROLL-ILLUMINATED ABOUT PROSE
    ========================================================================== */
 function initScrollIlluminatedAbout() {
   const paras = Array.from(document.querySelectorAll('#editorialAbout .editorial-p'));
   if (!paras.length) return;
-
   function update() {
-    const mid = window.innerHeight * 0.62;
-    paras.forEach((p, idx) => {
-      const rect = p.getBoundingClientRect();
-      const lit = idx === 0 || rect.top < mid;
-      p.classList.toggle('is-lit', lit);
-    });
+    const mid = window.innerHeight * 0.66;
+    paras.forEach((p, idx) => p.classList.toggle('is-lit', idx === 0 || p.getBoundingClientRect().top < mid));
   }
-
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
 
 /* ==========================================================================
-   INTERACTIVE JOURNEY TIMELINE
+   JOURNEY TIMELINE
    ========================================================================== */
 const journeyChapters = [
   {
-    num: '2025',
-    unit: 'chapter 01',
+    num: '2025', unit: 'chapter 01', file: 'notes/2025-foundations.md',
     kicker: 'NIT Jalandhar · Foundations',
     title: 'Started B.Tech in Mathematics & Computing',
     body: 'Joined NIT Jalandhar, built strong mathematical roots (Linear Algebra, Discrete Math, Probability), started C++ STL & LeetCode problem solving, and earned a 9.02 CGPA (top 10% of the batch).',
     tags: ['C++ STL', 'Python', '9.02 CGPA', 'Discrete Math']
   },
   {
-    num: "Jan '26",
-    unit: 'chapter 02',
+    num: "Jan '26", unit: 'chapter 02', file: 'notes/2026-01-flutter.md',
     kicker: 'Mobile Engineering · First Major App',
     title: 'Shipped Sanjeevani & AstroTrack in Flutter',
     body: 'Built Sanjeevani (cross-platform herbal wellness app with Firebase Auth, Firestore & Material 3) and AstroTrack (offline-first star tracker using Hipparcos J2000 spherical trigonometry).',
     tags: ['Flutter', 'Dart', 'Firebase', 'Material 3']
   },
   {
-    num: "May '26",
-    unit: 'chapter 03',
+    num: "May '26", unit: 'chapter 03', file: 'notes/2026-05-opensource.md',
     kicker: 'Open Source & Hackathons',
     title: 'GSSoC Contributor & Multi-Agent AI Builder',
     body: 'Contributed to open-source repos in GirlScript Summer of Code, ranked Top 10 nationwide at the BIS Innovation Hackathon, and built a LangGraph multi-agent dev team for Flip the Switch.',
     tags: ['GSSoC', 'LangGraph', 'BIS Top 10', 'Git Workflows']
   },
   {
-    num: "Sep '26",
-    unit: 'chapter 04',
+    num: "Sep '26", unit: 'chapter 04', file: 'notes/2026-09-rag.md',
     kicker: 'Applied AI & Cloud Pipelines',
     title: 'Financial RAG Engine & ISRO IIRS Certification',
     body: 'Built an end-to-end SEC 10-K/10-Q intelligence platform using PyMuPDF4LLM, Azure AI Search hybrid retrieval, GPT-4o extraction, PostgreSQL & FastAPI — alongside ISRO IIRS AI/ML training.',
     tags: ['FastAPI', 'Azure OpenAI', 'PostgreSQL', 'ISRO IIRS']
   },
   {
-    num: 'Now →',
-    unit: 'chapter 05',
+    num: 'Now →', unit: 'chapter 05', file: 'notes/now-systems.md',
     kicker: 'Campus Node · Systems Programming',
     title: 'Exchange Matching Engine & Deloitte Cyber Sim',
     body: 'Building Campus Node event software at NITJ, developing a modern C++ L3 order-book matching engine (FIFO), completing Deloitte Cyber Simulation, and seeking Summer 2027 internships.',
@@ -490,73 +443,67 @@ function initJourneyTimeline() {
   const tabs = Array.from(document.querySelectorAll('.timeline-tab'));
   const fill = document.getElementById('timelineTrackFill');
   const panel = document.getElementById('timelinePanel');
-  const tlNum = document.getElementById('tlNumber');
-  const tlUnit = document.getElementById('tlUnit');
-  const tlKicker = document.getElementById('tlKicker');
-  const tlTitle = document.getElementById('tlTitle');
-  const tlBody = document.getElementById('tlBody');
-  const tlTags = document.getElementById('tlTags');
-
   if (!tabs.length || !panel) return;
-
-  function selectStep(idx) {
-    const ch = journeyChapters[idx];
-    if (!ch) return;
-
-    tabs.forEach((t, i) => {
-      t.classList.toggle('active', i === idx);
-      t.classList.toggle('is-past', i < idx);
-      t.setAttribute('aria-selected', String(i === idx));
-    });
-
-    if (fill) {
-      fill.style.width = `${(idx / (tabs.length - 1)) * 100}%`;
-    }
-
-    panel.classList.add('is-switching');
-    setTimeout(() => {
-      if (tlNum) tlNum.textContent = ch.num;
-      if (tlUnit) tlUnit.textContent = ch.unit;
-      if (tlKicker) tlKicker.textContent = ch.kicker;
-      if (tlTitle) tlTitle.textContent = ch.title;
-      if (tlBody) tlBody.textContent = ch.body;
-      if (tlTags) tlTags.innerHTML = ch.tags.map(t => `<span class="mono-tag">${t}</span>`).join('');
-      panel.classList.remove('is-switching');
-    }, 150);
-  }
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const idx = parseInt(tab.getAttribute('data-step'), 10);
-      selectStep(idx);
+      const ch = journeyChapters[idx];
+      if (!ch) return;
+
+      tabs.forEach((t, i) => {
+        t.classList.toggle('active', i === idx);
+        t.classList.toggle('is-past', i < idx);
+        t.setAttribute('aria-selected', String(i === idx));
+      });
+      if (fill) fill.style.width = `${(idx / (tabs.length - 1)) * 100}%`;
+
+      panel.classList.add('is-switching');
+      setTimeout(() => {
+        document.getElementById('tlFileTitle').textContent = ch.file;
+        document.getElementById('tlNumber').textContent = ch.num;
+        document.getElementById('tlUnit').textContent = ch.unit;
+        document.getElementById('tlKicker').textContent = ch.kicker;
+        document.getElementById('tlTitle').textContent = ch.title;
+        document.getElementById('tlBody').textContent = ch.body;
+        document.getElementById('tlTags').innerHTML = ch.tags.map(t => `<span class="mono-tag">${t}</span>`).join('');
+        panel.classList.remove('is-switching');
+      }, 140);
     });
   });
 }
 
 /* ==========================================================================
-   PROJECT FILTERS
+   PROJECT & BLOG FILTERS
    ========================================================================== */
 function initProjectFilters() {
   const btns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-card');
-
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
       btns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const filter = btn.getAttribute('data-filter');
+      const f = btn.getAttribute('data-filter');
+      cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && !(c.getAttribute('data-category') || '').includes(f)));
+    });
+  });
+}
 
-      cards.forEach(card => {
-        const cats = card.getAttribute('data-category') || '';
-        const show = filter === 'all' || cats.includes(filter);
-        card.classList.toggle('is-hidden', !show);
-      });
+function initBlogFilters() {
+  const btns = document.querySelectorAll('.blog-filter-btn');
+  const rows = document.querySelectorAll('.blog-row');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-blog-filter');
+      rows.forEach(r => r.classList.toggle('is-hidden', f !== 'all' && r.getAttribute('data-blog-cat') !== f));
     });
   });
 }
 
 /* ==========================================================================
-   PROJECT DATABASE & OS-STYLE PREVIEW MODAL
+   DATABASES: PROJECTS + BLOG ARTICLES
    ========================================================================== */
 const projectKeys = ['investintel', 'matching_engine', 'sanjeevani', 'astrotrack', 'multiagent', 'aditya'];
 
@@ -565,217 +512,289 @@ const projectDatabase = {
     title: 'Financial Intelligence & RAG Engine',
     category: 'AI / Backend Engineering',
     status: 'Resume Core · 2026',
-    phases: '6 of 6 phases closed (100%)',
+    phases: '6 of 6 phases closed',
     github: 'https://github.com/Sujal01go/AI-Invester-intelligence-platform',
-    overview: 'An AI-powered financial filing intelligence platform that converts SEC 10-K/10-Q corporate disclosures into structured Markdown, builds hybrid keyword + vector indexes in Azure AI Search, and extracts quantitative KPIs into PostgreSQL using FastAPI and GPT-4o.',
+    overview: 'Converts SEC 10-K/10-Q corporate disclosures into structured Markdown, builds hybrid keyword + vector indexes in Azure AI Search, and extracts quantitative KPIs into PostgreSQL using FastAPI and GPT-4o.',
     technologies: ['Python', 'FastAPI', 'Azure OpenAI', 'Azure AI Search', 'PostgreSQL', 'Docker', 'PyMuPDF4LLM', 'GPT-4o'],
     keyFeatures: [
-      'PyMuPDF4LLM PDF-to-Markdown ingestion preserving financial tables, headings, and disclosure context.',
-      'Hybrid BM25 keyword and vector retrieval via Azure AI Search for grounded evidence retrieval.',
-      'Structured extraction of revenue, net income, cash flow, and risk factors persisted into PostgreSQL via GPT-4o.',
-      'FastAPI REST endpoints and analytics UI for fiscal-year scoping and cross-company comparison.'
+      'PyMuPDF4LLM PDF-to-Markdown ingestion preserving financial tables and disclosure headings.',
+      'Hybrid BM25 keyword + vector retrieval via Azure AI Search for grounded evidence.',
+      'Automated extraction of revenue, net income, cash flow & risk factors into PostgreSQL.',
+      'FastAPI REST endpoints for fiscal-year scoping and cross-company analysis.'
     ],
-    architecture: '10-K/10-Q PDFs → PyMuPDF4LLM → Azure AI Search (Hybrid) → GPT-4o Extraction → PostgreSQL → FastAPI'
+    architecture: '10-K/10-Q PDFs → PyMuPDF4LLM → Azure AI Search (Hybrid) → GPT-4o → PostgreSQL → FastAPI'
   },
   matching_engine: {
     title: 'Exchange Matching Engine',
     category: 'C++ / Systems Programming',
-    status: 'Resume Core · In Progress',
-    phases: '3 of 6 phases closed (50%)',
+    status: 'Resume Core · WIP',
+    phases: '3 of 6 phases closed',
     github: 'https://github.com/Sujal01go',
-    overview: 'A modern C++ systems-programming simulation of core financial exchange operations: order intake, L3 order-book management, price-time priority (FIFO) matching, and trade execution.',
+    overview: 'Modern C++ simulation of core financial exchange operations: order intake, L3 order-book management, price-time priority (FIFO) matching, and trade execution.',
     technologies: ['C++', 'STL', 'L3 Order Book', 'Price-Time Priority', 'CMake'],
     keyFeatures: [
-      'L3 order book simulation supporting buy/sell limit and market order management.',
+      'L3 order book supporting buy/sell limit and market order management.',
       'Price-time priority (FIFO) matching core and deterministic execution paths.',
-      'Cache-conscious data structures exploring object lifetime and memory layout trade-offs.',
-      'Honest build status: performance benchmarks are intentionally omitted until verified.'
+      'Cache-conscious data structures exploring object lifetime & memory layout trade-offs.',
+      'Honest build log: latency figures omitted until properly benchmarked.'
     ],
-    architecture: 'Order Intake → FIFO Matching Core → Cache-Conscious Order Book → Execution Dispatcher'
+    architecture: 'Order Intake → FIFO Matching Core → Cache-Conscious Book → Execution Dispatcher'
   },
   sanjeevani: {
     title: 'Sanjeevani — Herbal Wellness App',
     category: 'Mobile App / Healthcare',
     status: 'Resume Core · Jan–Feb 2026',
-    phases: '5 of 5 phases closed (100%)',
+    phases: '5 of 5 phases closed',
     github: 'https://github.com/Sujal01go/sanjeevani',
-    overview: 'Built a cross-platform Flutter wellness application with symptom-based medicinal herb recommendations, Firebase Authentication, user profiles, and cart-management workflows across Android, iOS, and Web.',
+    overview: 'Cross-platform Flutter wellness app with symptom-based herb recommendations, Firebase Auth, user profiles, and cart workflows across Android, iOS, and Web.',
     technologies: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Material Design 3'],
     keyFeatures: [
-      'Single-codebase cross-platform delivery across Android, iOS, and Web using Flutter & Dart.',
+      'Single-codebase delivery across Android, iOS, and Web via Flutter & Dart.',
       'Symptom-to-herb recommendation engine matching user needs to medicinal plants.',
-      'Secure authentication and profile flows powered by Firebase Authentication.',
-      'Persistent cart-management and application state backed by Cloud Firestore.'
+      'Firebase Authentication & Cloud Firestore powering profiles and cart flows.'
     ],
-    architecture: 'Flutter Material 3 UI → Symptom Matching Engine → Firebase Auth & Cloud Firestore → Cart Flow'
+    architecture: 'Flutter Material 3 UI → Symptom Matching → Firebase Auth & Firestore → Cart Flow'
   },
   astrotrack: {
     title: 'AstroTrack — Star Tracker Engine',
-    category: 'Applied Math / Mobile Systems',
-    status: 'Complete · Offline First',
-    phases: '5 of 5 phases closed (100%)',
+    category: 'Applied Math / Mobile',
+    status: 'Offline First',
+    phases: '5 of 5 phases closed',
     github: 'https://github.com/Sujal01go/star-tracker',
-    overview: 'An offline-first mobile astronomy application built with Flutter and Dart that transforms raw Hipparcos & Yale Bright Star catalogue coordinates into local horizontal Alt/Az coordinates via spherical trigonometry and AR sensor attitude tracking.',
+    overview: 'Offline-first mobile astronomy app built with Flutter and Dart converting Hipparcos J2000 coordinates into local horizontal Alt/Az positions via spherical trigonometry and AR sensors.',
     technologies: ['Flutter', 'Dart', 'Hipparcos Catalogue', 'Spherical Trig', 'AR Sensors'],
     keyFeatures: [
-      'Real-time conversion from J2000.0 RA/Dec epoch to local Altitude & Azimuth.',
-      'Local Sidereal Time (LST) and GMST orbital mechanics calculations entirely offline.',
-      'Device orientation sensor fusion for augmented reality night-sky alignment.'
+      'Real-time J2000.0 RA/Dec to local Altitude & Azimuth transformation.',
+      'Local Sidereal Time (LST) & GMST calculations running completely offline.',
+      'Device sensor fusion aligning stars with the physical night sky.'
     ],
     architecture: 'Hipparcos Catalog → Spherical Coord Transform → Sensor Fusion → Canvas Renderer'
   },
   multiagent: {
-    title: 'Autonomous Multi-Agent Engineering Team',
+    title: 'Multi-Agent Engineering Team',
     category: 'AI Multi-Agent Systems',
     status: 'Flip the Switch Hackathon',
-    phases: '4 of 4 phases closed (100%)',
+    phases: '4 of 4 phases closed',
     github: 'https://github.com/Sujal01go/switch-hackathon',
-    overview: 'A collaborative multi-agent developer collective where autonomous AI agents (Planner, Coder, Reviewer, and QA) coordinate over Telegram using Switch protocol, orchestrated with LangGraph state machines and SQLite checkpointers.',
+    overview: 'Autonomous developer collective (Planner, Coder, Reviewer, QA) coordinating over Telegram via Switch protocol, orchestrated with LangGraph state machines and SQLite checkpointers.',
     technologies: ['Python', 'LangGraph', 'Switch Protocol', 'Telegram Bot API', 'SQLite'],
     keyFeatures: [
-      'Role-specialized agents: Product Planner, Senior Coder, Reviewer, and QA.',
-      'Deterministic turn-taking and state rollback managed via LangGraph StateGraph.',
-      'Persistent conversation and workflow checkpointing backed by SQLite.'
+      'Role-specialized Planner, Senior Coder, Reviewer, and QA agents.',
+      'Deterministic turn-taking and state transitions with LangGraph StateGraph.',
+      'Persistent checkpointing backed by SQLite.'
     ],
     architecture: 'Telegram → Switch Gateway → LangGraph State Machine → Worker Agents → Output Diff'
   },
   aditya: {
     title: 'Aditya-L1 Solar Flare Forecasting',
     category: 'ML Research / Space Science',
-    status: 'Research Interest · Active',
-    phases: '2 of 5 phases closed (40%)',
+    status: 'Research Interest',
+    phases: '2 of 5 phases closed',
     github: 'https://github.com/Sujal01go',
-    overview: 'Machine learning research exploring solar flare nowcasting and prediction using multi-spectral X-ray time-series observations from SoLEXS (soft X-ray) and HEL1OS (hard X-ray) instruments aboard ISRO’s Aditya-L1 observatory.',
+    overview: 'Deep learning research exploring solar flare nowcasting using multi-spectral X-ray time-series observations from ISRO’s Aditya-L1 observatory (SoLEXS & HEL1OS).',
     technologies: ['Python', 'Time-Series', 'Transformers', 'ISRO Datasets'],
     keyFeatures: [
-      'Multi-instrument X-ray flux waveform temporal alignment.',
-      'Self-attention Transformer exploring pre-flare magnetic and flux correlations.'
+      'Multi-instrument X-ray flux waveform alignment.',
+      'Temporal self-attention Transformer studying pre-flare flux patterns.'
     ],
     architecture: 'ISRO Telemetry → Waveform Alignment → Temporal Transformer → Flare Probability'
   }
 };
 
-let currentModalProjectId = null;
+const blogKeys = ['rag-sec', 'cpp-orderbook', 'astrotrack-math', 'first-year-lessons'];
 
-function openProjectModal(projectId) {
-  const modalOverlay = document.getElementById('projectModal');
-  const modalBody = document.getElementById('modalBody');
-  const winTitle = document.getElementById('modalWindowTitle');
-  const project = projectDatabase[projectId];
-  if (!modalOverlay || !modalBody || !project) return;
+const blogDatabase = {
+  'rag-sec': {
+    title: 'Building a Hybrid RAG Pipeline for SEC 10-K Filings',
+    date: 'Nov 2026',
+    readTime: '5 min read',
+    tag: 'AI / Backend',
+    body: `
+      <p>When I started building the <strong>Financial Intelligence &amp; RAG Engine</strong>, my biggest surprise wasn't the LLM prompt — it was how badly standard PDF parsers destroy financial tables. Columns collapse, footnote numbers drift onto the wrong rows, and suddenly your model confuses <em>Operating Cash Flow</em> with <em>Net Income</em>.</p>
+      <h4>1. Structure-preserving ingestion</h4>
+      <p>Switching to <code>PyMuPDF4LLM</code> turned multi-column 10-K pages into clean Markdown tables with headings intact. Chunking around section headers instead of blind fixed character counts kept disclosure context together.</p>
+      <h4>2. Why hybrid search beats pure vector search</h4>
+      <p>Exact financial terms like <code>"ASC 606"</code> or <code>"Q4 FY25"</code> sometimes lose to semantic neighbours in pure embedding search. Pairing BM25 keyword scoring with dense vector similarity inside Azure AI Search gave far sharper evidence chunks.</p>
+      <pre>PDF (10-K / 10-Q)
+  → PyMuPDF4LLM (Markdown + tables)
+  → Azure AI Search (BM25 + vector hybrid)
+  → GPT-4o structured KPI extraction
+  → PostgreSQL (reliable analytical queries)</pre>
+      <h4>3. Separate retrieval from analytics</h4>
+      <p>Letting PostgreSQL store normalized KPIs while Azure AI Search handles messy narrative citations kept both sides honest: structured SQL answers stay deterministic, and prose answers stay grounded in retrieved excerpts.</p>
+    `
+  },
+  'cpp-orderbook': {
+    title: "Why I'm Building an L3 Order Book in Modern C++",
+    date: 'Oct 2026',
+    readTime: '4 min read',
+    tag: 'Systems',
+    body: `
+      <p>Most student projects sit high above the hardware behind HTTP frameworks. I wanted one project where every design choice — container layout, object lifetime, allocation pattern — actually mattered. So I started building an <strong>L3 Exchange Matching Engine</strong> in C++.</p>
+      <h4>What makes L3 interesting?</h4>
+      <p>Unlike aggregated top-of-book feeds, an L3 order book tracks every individual resting order at each price level in strict <strong>price-time priority (FIFO)</strong>. Cancelling an order in the middle of a queue quickly while keeping matching fast forces you to think carefully about data structures.</p>
+      <h4>Honest progress over fake numbers</h4>
+      <p>You'll notice I marked this project <strong>50% (3 of 6 phases)</strong> and deliberately left out latency numbers. Publishing "50ns matching" without proper warmup, pinned threads, and realistic order-flow replay doesn't prove engineering rigor — benchmarking properly comes once the core invariants and tests are locked down.</p>
+    `
+  },
+  'astrotrack-math': {
+    title: 'Offline Spherical Trigonometry in Flutter (AstroTrack)',
+    date: 'Aug 2026',
+    readTime: '4 min read',
+    tag: 'Mobile / Math',
+    body: `
+      <p>As a Mathematics &amp; Computing student, I love projects where classroom math directly lights up a phone screen. <strong>AstroTrack</strong> turns raw star-catalog coordinates from the Hipparcos dataset into a live, offline night-sky map using Flutter &amp; Dart.</p>
+      <h4>From celestial sphere to your backyard</h4>
+      <p>Stars are indexed by Right Ascension (RA) and Declination (Dec) for the J2000.0 epoch. To know where to point your phone right now, we compute Local Sidereal Time (LST) from your longitude and UTC clock, find the Hour Angle <code>H = LST − RA</code>, and apply spherical trigonometry:</p>
+      <pre>sin(Alt) = sin(Dec)·sin(Lat) + cos(Dec)·cos(Lat)·cos(H)
+cos(Az)  = (sin(Dec) − sin(Alt)·sin(Lat)) / (cos(Alt)·cos(Lat))</pre>
+      <h4>Zero network required</h4>
+      <p>Doing all coordinate math locally and fusing it with device attitude sensors means the app works smoothly even in dark-sky spots with zero cell signal.</p>
+    `
+  },
+  'first-year-lessons': {
+    title: 'What GSSoC, Campus Node & Hackathons Taught Me Early',
+    date: 'Jun 2026',
+    readTime: '3 min read',
+    tag: 'Notes',
+    body: `
+      <p>Looking back at my first year at NIT Jalandhar, the biggest jumps didn't come from watching another tutorial — they came from shipping things with other people watching.</p>
+      <ul>
+        <li><strong>Campus Node:</strong> Real users immediately reveal edge cases in event registration and organizer flows that you never spot on localhost.</li>
+        <li><strong>GirlScript Summer of Code (GSSoC):</strong> Reading someone else's codebase calmly and taking PR review feedback objectively is a superpower.</li>
+        <li><strong>Flip the Switch Hackathon:</strong> Orchestrating Planner, Coder, Reviewer, and QA agents in LangGraph taught me that deterministic state transitions matter more than clever prompts.</li>
+        <li><strong>BIS Innovation Hackathon (Top 10):</strong> Clear problem framing beats over-engineering every single time.</li>
+      </ul>
+      <p>Still early, still learning — if you're building something cool or hiring Summer 2027 interns, reach out anytime.</p>
+    `
+  }
+};
 
-  currentModalProjectId = projectId;
-  if (winTitle) winTitle.textContent = `Preview — ${project.title}`;
+/* ==========================================================================
+   UNIFIED OS READER MODAL (Projects + Blog Articles)
+   ========================================================================== */
+let modalMode = null; // 'project' | 'blog'
+let modalCurrentKey = null;
 
-  modalBody.innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.65rem;">
-      <span class="pill-chip pill-blue">${project.category}</span>
-      <span class="pill-chip pill-green">${project.status}</span>
-      <span class="mono-tag">${project.phases}</span>
+function openProjectModal(key) {
+  const p = projectDatabase[key];
+  const overlay = document.getElementById('readerModal');
+  const body = document.getElementById('modalBody');
+  const title = document.getElementById('modalWindowTitle');
+  if (!p || !overlay || !body) return;
+
+  modalMode = 'project';
+  modalCurrentKey = key;
+  title.textContent = `Preview — ${p.title}`;
+  body.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.65rem;">
+      <span class="sketch-chip chip-blue">${p.category}</span>
+      <span class="sketch-chip">${p.status}</span>
+      <span class="mono-tag">${p.phases}</span>
     </div>
-    <h2 style="font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.65rem);margin:0 0 1rem 0;letter-spacing:-0.025em;">${project.title}</h2>
-
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.65rem);margin:0 0 1rem 0;letter-spacing:-0.025em;">${p.title}</h2>
     <div class="modal-canvas-box">
-      <canvas id="modalSpecimenCanvas" aria-label="${project.title} live simulation"></canvas>
-      <div class="media-hud-top">
-        <span class="hud-chip hud-live"><span class="hud-dot"></span> LIVE SIMULATION</span>
-        <span class="hud-chip">60 FPS</span>
-      </div>
+      <canvas id="modalSpecimenCanvas" aria-label="${p.title} simulation"></canvas>
+      <div class="media-hud-top"><span class="hud-chip hud-live"><span class="hud-dot"></span> LIVE BLUEPRINT</span><span class="hud-chip">60 FPS</span></div>
     </div>
-
-    <div class="modal-section">
-      <h3>Overview</h3>
-      <p>${project.overview}</p>
-    </div>
-
-    <div class="modal-section">
-      <h3>Key Engineering Highlights</h3>
-      <ul>${project.keyFeatures.map(f => `<li>${f}</li>`).join('')}</ul>
-    </div>
-
-    <div class="modal-section">
-      <h3>Architecture Flow</h3>
-      <div class="modal-arch">${project.architecture}</div>
-    </div>
-
-    <div class="modal-section">
-      <h3>Tech Stack</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-        ${project.technologies.map(t => `<span class="mono-tag">${t}</span>`).join('')}
-      </div>
-    </div>
-
-    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;padding-top:1rem;border-top:1px solid var(--border);">
-      <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
-        View on GitHub ↗
-      </a>
-      <button type="button" class="btn btn-ghost" id="modalCopyGithubBtn">Copy Link</button>
+    <div class="modal-section"><h3>Overview</h3><p>${p.overview}</p></div>
+    <div class="modal-section"><h3>Highlights</h3><ul>${p.keyFeatures.map(f => `<li>${f}</li>`).join('')}</ul></div>
+    <div class="modal-section"><h3>Architecture</h3><div class="modal-arch">${p.architecture}</div></div>
+    <div class="modal-section"><h3>Stack</h3><div style="display:flex;flex-wrap:wrap;gap:0.36rem;">${p.technologies.map(t => `<span class="mono-tag">${t}</span>`).join('')}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;padding-top:1rem;border-top:1.5px dashed var(--hair);">
+      <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-ink" style="flex:1;">View on GitHub ↗</a>
+      <button type="button" class="btn btn-paper" id="modalCopyBtn">Copy Link</button>
     </div>
   `;
-
-  document.getElementById('modalCopyGithubBtn')?.addEventListener('click', () => {
-    copyText(project.github, 'GitHub URL');
-  });
-
-  modalOverlay.classList.add('active');
+  document.getElementById('modalCopyBtn')?.addEventListener('click', () => copyText(p.github, 'GitHub URL'));
+  overlay.classList.add('active');
   document.body.style.overflow = 'hidden';
-  setTimeout(() => startModalSimulation(projectId), 30);
+  setTimeout(() => startModalSimulation(key), 30);
+}
+
+function openBlogModal(key) {
+  const post = blogDatabase[key];
+  const overlay = document.getElementById('readerModal');
+  const body = document.getElementById('modalBody');
+  const title = document.getElementById('modalWindowTitle');
+  if (!post || !overlay || !body) return;
+
+  stopModalSimulation();
+  modalMode = 'blog';
+  modalCurrentKey = key;
+  title.textContent = `Notes — ${key}.md`;
+  body.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.75rem;">
+      <span class="sketch-chip chip-blue">${post.tag}</span>
+      <span class="mono-tag">${post.date}</span>
+      <span class="mono-tag">${post.readTime}</span>
+    </div>
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 1.2rem 0;line-height:1.2;letter-spacing:-0.025em;">${post.title}</h2>
+    <div class="article-prose">${post.body}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;padding-top:1rem;border-top:1.5px dashed var(--hair);">
+      <button type="button" class="btn btn-ink" id="blogShareBtn">Copy Article Title</button>
+      <a href="#contact" class="btn btn-paper" id="blogReplyBtn">Discuss via Email ↗</a>
+    </div>
+  `;
+  document.getElementById('blogShareBtn')?.addEventListener('click', () => copyText(post.title, 'Title'));
+  document.getElementById('blogReplyBtn')?.addEventListener('click', () => closeReaderModal());
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeReaderModal() {
+  document.getElementById('readerModal')?.classList.remove('active');
+  document.body.style.overflow = '';
+  stopModalSimulation();
+  modalMode = null;
+  modalCurrentKey = null;
 }
 
 window.openProjectModal = openProjectModal;
+window.openBlogModal = openBlogModal;
 
-function initProjectModal() {
-  const modalOverlay = document.getElementById('projectModal');
-  if (!modalOverlay) return;
+function initReaderModal() {
+  const overlay = document.getElementById('readerModal');
+  if (!overlay) return;
 
-  function closeModal() {
-    modalOverlay.classList.remove('active');
-    document.body.style.overflow = '';
-    currentModalProjectId = null;
-    stopModalSimulation();
-  }
-
-  function stepModal(delta) {
-    if (!currentModalProjectId) return;
-    const idx = projectKeys.indexOf(currentModalProjectId);
-    const nextIdx = (idx + delta + projectKeys.length) % projectKeys.length;
-    openProjectModal(projectKeys[nextIdx]);
+  function step(delta) {
+    if (!modalMode || !modalCurrentKey) return;
+    if (modalMode === 'project') {
+      const idx = projectKeys.indexOf(modalCurrentKey);
+      openProjectModal(projectKeys[(idx + delta + projectKeys.length) % projectKeys.length]);
+    } else {
+      const idx = blogKeys.indexOf(modalCurrentKey);
+      openBlogModal(blogKeys[(idx + delta + blogKeys.length) % blogKeys.length]);
+    }
   }
 
   document.querySelectorAll('[data-project-trigger]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      openProjectModal(el.getAttribute('data-project-trigger'));
-    });
+    el.addEventListener('click', (e) => { e.preventDefault(); openProjectModal(el.getAttribute('data-project-trigger')); });
     if (el.getAttribute('role') === 'button') {
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openProjectModal(el.getAttribute('data-project-trigger'));
-        }
-      });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectModal(el.getAttribute('data-project-trigger')); } });
     }
   });
 
-  document.getElementById('modalCloseBtn')?.addEventListener('click', closeModal);
-  document.getElementById('modalDotClose')?.addEventListener('click', closeModal);
-  document.getElementById('modalPrevBtn')?.addEventListener('click', () => stepModal(-1));
-  document.getElementById('modalNextBtn')?.addEventListener('click', () => stepModal(1));
-
-  modalOverlay.addEventListener('click', (e) => {
-    if (e.target === modalOverlay) closeModal();
+  document.querySelectorAll('[data-blog-trigger]').forEach(el => {
+    el.addEventListener('click', () => openBlogModal(el.getAttribute('data-blog-trigger')));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBlogModal(el.getAttribute('data-blog-trigger')); } });
   });
 
+  document.getElementById('modalCloseBtn')?.addEventListener('click', closeReaderModal);
+  document.getElementById('modalDotClose')?.addEventListener('click', closeReaderModal);
+  document.getElementById('modalPrevBtn')?.addEventListener('click', () => step(-1));
+  document.getElementById('modalNextBtn')?.addEventListener('click', () => step(1));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeReaderModal(); });
   document.addEventListener('keydown', (e) => {
-    if (!modalOverlay.classList.contains('active')) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowLeft') stepModal(-1);
-    if (e.key === 'ArrowRight') stepModal(1);
+    if (!overlay.classList.contains('active')) return;
+    if (e.key === 'Escape') closeReaderModal();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
   });
 }
 
 /* ==========================================================================
-   SPOTLIGHT / COMMAND PALETTE (Ctrl+K / Cmd+K)
+   SPOTLIGHT COMMAND PALETTE (⌘K)
    ========================================================================== */
 function initCommandPalette() {
   const overlay = document.getElementById('cmdOverlay');
@@ -785,172 +804,85 @@ function initCommandPalette() {
 
   const actions = [
     { group: 'Projects', label: 'Financial Intelligence & RAG Engine', meta: 'AI · 100%', run: () => openProjectModal('investintel') },
-    { group: 'Projects', label: 'Exchange Matching Engine', meta: 'C++ · 50%', run: () => openProjectModal('matching_engine') },
+    { group: 'Projects', label: 'Exchange Matching Engine', meta: 'C++ · WIP', run: () => openProjectModal('matching_engine') },
     { group: 'Projects', label: 'Sanjeevani — Herbal Wellness App', meta: 'Flutter', run: () => openProjectModal('sanjeevani') },
-    { group: 'Projects', label: 'AstroTrack — Star Tracker Engine', meta: 'Applied Math', run: () => openProjectModal('astrotrack') },
+    { group: 'Projects', label: 'AstroTrack — Star Tracker Engine', meta: 'Math', run: () => openProjectModal('astrotrack') },
     { group: 'Projects', label: 'Multi-Agent Engineering Team', meta: 'LangGraph', run: () => openProjectModal('multiagent') },
     { group: 'Projects', label: 'Aditya-L1 Solar Flare Forecasting', meta: 'Research', run: () => openProjectModal('aditya') },
-    { group: 'Navigate', label: 'Go to About', meta: '#about', run: () => jumpTo('#about') },
-    { group: 'Navigate', label: 'Go to My Journey', meta: '#journey', run: () => jumpTo('#journey') },
-    { group: 'Navigate', label: 'Go to Projects', meta: '#projects', run: () => jumpTo('#projects') },
-    { group: 'Navigate', label: 'Go to Experience', meta: '#experience', run: () => jumpTo('#experience') },
-    { group: 'Navigate', label: 'Go to Education & Live Stats', meta: '#education', run: () => jumpTo('#education') },
-    { group: 'Navigate', label: 'Go to Skills & Toolbox', meta: '#skills', run: () => jumpTo('#skills') },
-    { group: 'Navigate', label: 'Go to FAQ', meta: '#faq', run: () => jumpTo('#faq') },
-    { group: 'Navigate', label: 'Go to Contact', meta: '#contact', run: () => jumpTo('#contact') },
-    { group: 'Actions', label: 'Toggle Night / Paper Theme', meta: 'theme', run: () => toggleTheme() },
-    { group: 'Actions', label: 'Toggle Sketch / Doodle Mode', meta: 'draw', run: () => window.toggleDoodleMode?.(true) },
+    { group: 'Blog', label: 'Hybrid RAG Pipeline for SEC 10-K Filings', meta: '5 min', run: () => openBlogModal('rag-sec') },
+    { group: 'Blog', label: 'Why I’m Building an L3 Order Book in C++', meta: '4 min', run: () => openBlogModal('cpp-orderbook') },
+    { group: 'Blog', label: 'Offline Spherical Trigonometry (AstroTrack)', meta: '4 min', run: () => openBlogModal('astrotrack-math') },
+    { group: 'Blog', label: 'GSSoC, Campus Node & Hackathons Lessons', meta: '3 min', run: () => openBlogModal('first-year-lessons') },
+    { group: 'Navigate', label: 'About', meta: '#about', run: () => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Navigate', label: 'My Journey', meta: '#journey', run: () => document.querySelector('#journey')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Navigate', label: 'Projects', meta: '#projects', run: () => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Navigate', label: 'Blog & Field Notes', meta: '#blog', run: () => document.querySelector('#blog')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Navigate', label: 'Experience', meta: '#experience', run: () => document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Navigate', label: 'FAQ', meta: '#faq', run: () => document.querySelector('#faq')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Navigate', label: 'Contact', meta: '#contact', run: () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) },
+    { group: 'Actions', label: 'Toggle White Paper / Night Ink', meta: 'theme', run: toggleTheme },
+    { group: 'Actions', label: 'Open Ink Pen Sketch Mode', meta: 'draw', run: () => window.toggleDoodleMode?.(true) },
     { group: 'Actions', label: 'Copy Email Address', meta: 'sg127952@gmail.com', run: () => copyText('sg127952@gmail.com', 'Email') },
-    { group: 'Actions', label: 'Copy Phone Number', meta: '+91-7858040272', run: () => copyText('+91-7858040272', 'Phone') },
-    { group: 'Actions', label: 'Download Résumé (PDF)', meta: 'PDF', run: () => triggerDownload('assets/resume/Sujal_Kumar_Resume.pdf', 'Sujal_Kumar_Resume.pdf') },
-    { group: 'Elsewhere', label: 'Open GitHub Profile', meta: '@Sujal01go', run: () => window.open('https://github.com/Sujal01go', '_blank', 'noopener') },
-    { group: 'Elsewhere', label: 'Open LinkedIn Profile', meta: 'linkedin', run: () => window.open('https://www.linkedin.com/in/sujal-gupta-4198b9368/', '_blank', 'noopener') },
-    { group: 'Elsewhere', label: 'Open LeetCode Profile', meta: '@sujal01go', run: () => window.open('https://leetcode.com/u/sujal01go/', '_blank', 'noopener') }
+    { group: 'Elsewhere', label: 'GitHub (@Sujal01go)', meta: 'open', run: () => window.open('https://github.com/Sujal01go', '_blank', 'noopener') },
+    { group: 'Elsewhere', label: 'LinkedIn', meta: 'open', run: () => window.open('https://www.linkedin.com/in/sujal-gupta-4198b9368/', '_blank', 'noopener') },
+    { group: 'Elsewhere', label: 'LeetCode (@sujal01go)', meta: 'open', run: () => window.open('https://leetcode.com/u/sujal01go/', '_blank', 'noopener') }
   ];
 
-  let filtered = actions;
-  let selectedIdx = 0;
-
-  function jumpTo(sel) {
-    document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function triggerDownload(href, filename) {
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }
-
+  let filtered = actions, selected = 0;
   function render() {
-    if (!filtered.length) {
-      list.innerHTML = `<div class="cmd-empty">No matching commands found.</div>`;
-      return;
-    }
-
-    let lastGroup = '';
-    const html = [];
-    filtered.forEach((item, i) => {
-      if (item.group !== lastGroup) {
-        lastGroup = item.group;
-        html.push(`<div class="cmd-group-label">${item.group}</div>`);
-      }
-      html.push(
-        `<button type="button" class="cmd-item ${i === selectedIdx ? 'is-selected' : ''}" data-cmd-idx="${i}" role="option" aria-selected="${i === selectedIdx}">
-          <strong>${item.label}</strong>
-          <small>${item.meta}</small>
-        </button>`
-      );
-    });
-    list.innerHTML = html.join('');
-
-    list.querySelectorAll('.cmd-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-cmd-idx'), 10);
-        execute(idx);
-      });
-    });
-
+    if (!filtered.length) { list.innerHTML = `<div class="cmd-empty">No matches found.</div>`; return; }
+    let grp = '';
+    list.innerHTML = filtered.map((it, i) => {
+      const hdr = it.group !== grp ? `<div class="cmd-group-label">${(grp = it.group)}</div>` : '';
+      return `${hdr}<button type="button" class="cmd-item ${i === selected ? 'is-selected' : ''}" data-i="${i}"><strong>${it.label}</strong><small>${it.meta}</small></button>`;
+    }).join('');
+    list.querySelectorAll('.cmd-item').forEach(b => b.addEventListener('click', () => runIdx(+b.dataset.i)));
     list.querySelector('.is-selected')?.scrollIntoView({ block: 'nearest' });
   }
-
-  function execute(idx) {
-    const item = filtered[idx];
-    if (!item) return;
-    close();
-    item.run();
-  }
-
-  function open() {
-    overlay.classList.add('active');
-    input.value = '';
-    filtered = actions;
-    selectedIdx = 0;
-    render();
-    setTimeout(() => input.focus(), 20);
-  }
-
-  function close() {
-    overlay.classList.remove('active');
-  }
+  function runIdx(i) { const it = filtered[i]; if (!it) return; close(); it.run(); }
+  function open() { overlay.classList.add('active'); input.value = ''; filtered = actions; selected = 0; render(); setTimeout(() => input.focus(), 20); }
+  function close() { overlay.classList.remove('active'); }
 
   window.openCommandPalette = open;
-
   document.getElementById('cmdTriggerBtn')?.addEventListener('click', open);
   document.getElementById('dockSearchBtn')?.addEventListener('click', open);
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) close();
-  });
-
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
-    filtered = q
-      ? actions.filter(a => a.label.toLowerCase().includes(q) || a.group.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q))
-      : actions;
-    selectedIdx = 0;
-    render();
+    filtered = q ? actions.filter(a => a.label.toLowerCase().includes(q) || a.group.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q)) : actions;
+    selected = 0; render();
   });
-
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selectedIdx = (selectedIdx + 1) % Math.max(1, filtered.length);
-      render();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selectedIdx = (selectedIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length);
-      render();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      execute(selectedIdx);
-    } else if (e.key === 'Escape') {
-      close();
-    }
+    if (e.key === 'ArrowDown') { e.preventDefault(); selected = (selected + 1) % Math.max(1, filtered.length); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); selected = (selected - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runIdx(selected); }
+    else if (e.key === 'Escape') close();
   });
-
   document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      overlay.classList.contains('active') ? close() : open();
-    } else if (e.key === 'Escape' && overlay.classList.contains('active')) {
-      close();
-    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('active') ? close() : open(); }
+    else if (e.key === 'Escape' && overlay.classList.contains('active')) close();
   });
 }
 
 /* ==========================================================================
-   INTERACTIVE DOODLE / SKETCH MODE (jawadOS inspired)
+   INK PEN / DOODLE MODE (jawadOS inspired)
    ========================================================================== */
 function initDoodleMode() {
   const canvas = document.getElementById('doodleCanvas');
   const toolbar = document.getElementById('doodleToolbar');
-  const toggleBtn = document.getElementById('doodleToggleBtn');
-  const dockBtn = document.getElementById('dockDrawBtn');
-  const mobileBtn = document.getElementById('mobileDoodleBtn');
   if (!canvas || !toolbar) return;
 
   const ctx = canvas.getContext('2d');
-  let active = false;
-  let drawing = false;
-  let color = '#3b82f6';
-  let lastX = 0, lastY = 0;
+  let active = false, drawing = false, color = 'auto', lx = 0, ly = 0;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
+    const snap = canvas.width > 0 ? canvas.toDataURL() : null;
     canvas.width = Math.floor(window.innerWidth * dpr);
     canvas.height = Math.floor(window.innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (snapshot) {
-      const img = new Image();
-      img.onload = () => ctx.drawImage(img, 0, 0, window.innerWidth, window.innerHeight);
-      img.src = snapshot;
-    }
+    if (snap) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, window.innerWidth, window.innerHeight); img.src = snap; }
   }
-
   resize();
   window.addEventListener('resize', resize);
 
@@ -958,25 +890,17 @@ function initDoodleMode() {
     active = on;
     canvas.classList.toggle('is-active', active);
     toolbar.hidden = !active;
-    toggleBtn?.classList.toggle('is-active', active);
-    dockBtn?.classList.toggle('active', active);
-    if (active) showToast('Sketch mode on — draw anywhere!');
+    document.getElementById('doodleToggleBtn')?.classList.toggle('is-active', active);
+    document.getElementById('dockDrawBtn')?.classList.toggle('active', active);
+    if (active) showToast('Ink pen active — doodle right on the paper!');
   }
-
   window.toggleDoodleMode = (force) => setMode(typeof force === 'boolean' ? force : !active);
 
-  toggleBtn?.addEventListener('click', () => setMode(!active));
-  dockBtn?.addEventListener('click', () => setMode(!active));
-  mobileBtn?.addEventListener('click', () => {
-    document.getElementById('mobileNav')?.classList.remove('open');
-    setMode(!active);
-  });
-
+  document.getElementById('doodleToggleBtn')?.addEventListener('click', () => setMode(!active));
+  document.getElementById('dockDrawBtn')?.addEventListener('click', () => setMode(!active));
+  document.getElementById('mobileDoodleBtn')?.addEventListener('click', () => { document.getElementById('mobileNav')?.classList.remove('open'); setMode(!active); });
   document.getElementById('doodleCloseBtn')?.addEventListener('click', () => setMode(false));
-  document.getElementById('doodleClearBtn')?.addEventListener('click', () => {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    showToast('Canvas cleared');
-  });
+  document.getElementById('doodleClearBtn')?.addEventListener('click', () => { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); showToast('Paper wiped clean'); });
 
   toolbar.querySelectorAll('.doodle-swatch').forEach(sw => {
     sw.addEventListener('click', () => {
@@ -986,180 +910,99 @@ function initDoodleMode() {
     });
   });
 
-  function strokeColor() {
-    return color === 'auto' ? getPalette().ink : color;
-  }
-
   canvas.addEventListener('pointerdown', (e) => {
     if (!active) return;
-    drawing = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    drawing = true; lx = e.clientX; ly = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
-
   canvas.addEventListener('pointermove', (e) => {
     if (!drawing || !active) return;
-    ctx.strokeStyle = strokeColor();
-    ctx.lineWidth = 3;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(lastX, lastY);
-    ctx.lineTo(e.clientX, e.clientY);
-    ctx.stroke();
-    lastX = e.clientX;
-    lastY = e.clientY;
+    ctx.strokeStyle = color === 'auto' ? getPalette().ink : color;
+    ctx.lineWidth = color === '#facc15' ? 14 : 2.8;
+    ctx.globalAlpha = color === '#facc15' ? 0.35 : 1;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(e.clientX, e.clientY); ctx.stroke();
+    ctx.globalAlpha = 1;
+    lx = e.clientX; ly = e.clientY;
   });
-
-  const endDraw = () => { drawing = false; };
-  canvas.addEventListener('pointerup', endDraw);
-  canvas.addEventListener('pointercancel', endDraw);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && active) setMode(false);
-  });
+  canvas.addEventListener('pointerup', () => { drawing = false; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) setMode(false); });
 }
 
 /* ==========================================================================
-   CONTACT CONTROLS (Copy email + Inline Message Drawer)
+   CONTACT, VISITOR BADGE & LIVE STATS
    ========================================================================== */
 function initContactControls() {
-  document.querySelectorAll('[data-copy-email]').forEach(btn => {
-    btn.addEventListener('click', () => copyText('sg127952@gmail.com', 'Email'));
-  });
-
+  document.querySelectorAll('[data-copy-email]').forEach(b => b.addEventListener('click', () => copyText('sg127952@gmail.com', 'Email')));
   const drawer = document.getElementById('messageDrawer');
-  const openBtn = document.getElementById('openMessageBtn');
-  const closeBtn = document.getElementById('closeMessageBtn');
-
-  openBtn?.addEventListener('click', () => {
+  document.getElementById('openMessageBtn')?.addEventListener('click', () => {
     if (!drawer) return;
     drawer.hidden = !drawer.hidden;
-    if (!drawer.hidden) {
-      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      document.getElementById('msgName')?.focus();
-    }
+    if (!drawer.hidden) { drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); document.getElementById('msgName')?.focus(); }
   });
-
-  closeBtn?.addEventListener('click', () => {
-    if (drawer) drawer.hidden = true;
-  });
-
-  const form = document.getElementById('contactForm');
-  form?.addEventListener('submit', (e) => {
+  document.getElementById('closeMessageBtn')?.addEventListener('click', () => { if (drawer) drawer.hidden = true; });
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = form.querySelector('[name="name"]').value.trim();
-    const email = form.querySelector('[name="email"]').value.trim();
-    const message = form.querySelector('[name="message"]').value.trim();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`Hi Sujal,\n\n${message}\n\nFrom: ${name} (${email})`);
+    const f = e.target;
+    const subj = encodeURIComponent(`sujalOS Inquiry from ${f.name.value.trim()}`);
+    const body = encodeURIComponent(`Hi Sujal,\n\n${f.message.value.trim()}\n\nFrom: ${f.name.value.trim()} (${f.email.value.trim()})`);
     showToast('Opening your email client...');
-    setTimeout(() => {
-      window.location.href = `mailto:sg127952@gmail.com?subject=${subject}&body=${body}`;
-    }, 350);
+    setTimeout(() => { window.location.href = `mailto:sg127952@gmail.com?subject=${subj}&body=${body}`; }, 350);
   });
 }
 
-/* ==========================================================================
-   VISITOR COUNTER
-   ========================================================================== */
 function initVisitorCounter() {
-  const img = document.querySelector('.visitor-badge-img');
-  if (!img) return;
   const host = window.location.hostname;
   if (host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:') {
-    const wrap = document.getElementById('visitorWrap');
-    if (wrap) wrap.style.display = 'none';
+    const w = document.getElementById('visitorWrap');
+    if (w) w.style.display = 'none';
     return;
   }
-  const base = 'https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&label=views&labelColor=%23181c26&countColor=%233b82f6&style=flat';
-  img.src = `${base}&_t=${Date.now()}`;
+  const img = document.querySelector('.visitor-badge-img');
+  if (img) img.src = `https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&label=views&labelColor=%23121212&countColor=%232563eb&style=flat&_t=${Date.now()}`;
 }
 
-/* ==========================================================================
-   LIVE CODING TELEMETRY (LeetCode & GitHub APIs)
-   ========================================================================== */
 async function initLiveCodingStats() {
-  // 1. LeetCode
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   try {
     let lc = null;
-    try {
-      const r = await fetch('https://alfa-leetcode-api.onrender.com/sujal01go/solved');
-      if (r.ok) lc = await r.json();
-    } catch (e) {
-      const r2 = await fetch('https://leetcode-api-faisalshohag.vercel.app/sujal01go');
-      if (r2.ok) lc = await r2.json();
-    }
-
+    try { const r = await fetch('https://alfa-leetcode-api.onrender.com/sujal01go/solved'); if (r.ok) lc = await r.json(); }
+    catch { const r2 = await fetch('https://leetcode-api-faisalshohag.vercel.app/sujal01go'); if (r2.ok) lc = await r2.json(); }
     if (lc) {
-      const total = lc.solvedProblem || lc.totalSolved || 239;
-      const easy = lc.easySolved || 102;
-      const med = lc.mediumSolved || 125;
-      const hard = lc.hardSolved || 12;
-
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('lcTotalSolved', total);
-      setTxt('lcEasyCount', easy);
-      setTxt('lcMediumCount', med);
-      setTxt('lcHardCount', hard);
-      setTxt('heroLeetCodeCount', `${total}+ LC solved`);
-      setTxt('proofLcCount', `${total}+`);
-      setTxt('aboutLcPill', `DSA (${total}+ LC)`);
-
-      const bE = document.querySelector('.lc-easy');
-      const bM = document.querySelector('.lc-med');
-      const bH = document.querySelector('.lc-hard');
+      const total = lc.solvedProblem || lc.totalSolved || 244;
+      const easy = lc.easySolved || 102, med = lc.mediumSolved || 125, hard = lc.hardSolved || 12;
+      set('lcTotalSolved', total); set('lcEasyCount', easy); set('lcMediumCount', med); set('lcHardCount', hard);
+      set('heroLeetCodeCount', `${total}+ LC`); set('proofLcCount', `${total}+`); set('aboutLcPill', `DSA (${total}+ LC)`);
+      const bE = document.querySelector('.lc-easy'), bM = document.querySelector('.lc-med'), bH = document.querySelector('.lc-hard');
       if (bE && bM && bH && total > 0) {
         bE.style.width = `${((easy / total) * 100).toFixed(1)}%`;
         bM.style.width = `${((med / total) * 100).toFixed(1)}%`;
         bH.style.width = `${((hard / total) * 100).toFixed(1)}%`;
       }
-
-      if (lc.acSubmissionNum?.[0] && lc.totalSubmissionNum?.[0]) {
-        const ac = lc.acSubmissionNum[0].submissions;
-        const tot = lc.totalSubmissionNum[0].submissions;
-        if (tot > 0) setTxt('lcAcceptance', `${((ac / tot) * 100).toFixed(1)}%`);
+      if (lc.acSubmissionNum?.[0] && lc.totalSubmissionNum?.[0]?.submissions > 0) {
+        set('lcAcceptance', `${((lc.acSubmissionNum[0].submissions / lc.totalSubmissionNum[0].submissions) * 100).toFixed(1)}%`);
       }
     }
   } catch (e) {}
 
-  // 2. GitHub
   try {
-    const userRes = await fetch('https://api.github.com/users/Sujal01go');
-    if (userRes.ok) {
-      const u = await userRes.json();
-      if (u.public_repos !== undefined) {
-        const el = document.getElementById('ghRepoCount');
-        const pr = document.getElementById('proofRepoCount');
-        if (el) el.textContent = u.public_repos;
-        if (pr) pr.textContent = u.public_repos;
-      }
-      if (u.followers !== undefined) {
-        const el = document.getElementById('ghFollowersCount');
-        if (el) el.textContent = u.followers;
-      }
+    const ur = await fetch('https://api.github.com/users/Sujal01go');
+    if (ur.ok) {
+      const u = await ur.json();
+      if (u.public_repos !== undefined) { set('ghRepoCount', u.public_repos); set('proofRepoCount', u.public_repos); }
+      if (u.followers !== undefined) set('ghFollowersCount', u.followers);
     }
-
-    const reposRes = await fetch('https://api.github.com/users/Sujal01go/repos?sort=pushed&per_page=10');
-    if (reposRes.ok) {
-      const repos = await reposRes.json();
-      if (Array.isArray(repos) && repos.length > 0) {
-        const stars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-        const starEl = document.getElementById('ghStarCount');
-        if (starEl && stars > 0) starEl.textContent = stars;
-
-        const container = document.getElementById('ghRecentRepos');
-        if (container) {
-          const top = repos.filter(r => !r.fork && r.name !== 'Sujal01go').slice(0, 4);
-          if (top.length > 0) {
-            container.innerHTML = top.map(r => `
-              <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="repo-chip" title="${(r.description || r.name).replace(/"/g, '&quot;')}">
-                <span>${r.name}</span>
-                ${r.language ? `<small>${r.language}</small>` : ''}
-              </a>
-            `).join('');
-          }
+    const rr = await fetch('https://api.github.com/users/Sujal01go/repos?sort=pushed&per_page=10');
+    if (rr.ok) {
+      const repos = await rr.json();
+      if (Array.isArray(repos) && repos.length) {
+        const stars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+        if (stars > 0) set('ghStarCount', stars);
+        const box = document.getElementById('ghRecentRepos');
+        const top = repos.filter(r => !r.fork && r.name !== 'Sujal01go').slice(0, 4);
+        if (box && top.length) {
+          box.innerHTML = top.map(r => `<a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="repo-chip"><span>${r.name}</span>${r.language ? `<small>${r.language}</small>` : ''}</a>`).join('');
         }
       }
     }
@@ -1167,462 +1010,238 @@ async function initLiveCodingStats() {
 }
 
 /* ==========================================================================
-   THEME-AWARE 60 FPS PROCEDURAL PROJECT SIMULATIONS
+   6 LIVE HAND-INKED BLUEPRINT CANVAS SIMULATIONS
    ========================================================================== */
 const activeSpecimenRafs = new Map();
 let modalSpecimenRaf = null;
 
 const specimenRenderers = {
-  // 1. RAG Vector Space & Cosine Retrieval
   investintel(ctx, w, h, t) {
     const p = getPalette();
     ctx.clearRect(0, 0, w, h);
-
-    ctx.strokeStyle = p.grid;
-    ctx.lineWidth = 0.8;
-    const step = 28;
-    for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
+    ctx.strokeStyle = p.grid; ctx.lineWidth = 0.8;
+    for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
     const clusters = [
       { name: '10-K Filings', x: w * 0.28, y: h * 0.39, color: p.accent },
-      { name: 'Risk Factors', x: w * 0.76, y: h * 0.33, color: p.violet },
+      { name: 'Risk Factors', x: w * 0.76, y: h * 0.33, color: p.orange },
       { name: 'Financial KPIs', x: w * 0.60, y: h * 0.71, color: p.emerald }
     ];
-
     clusters.forEach((c, idx) => {
       ctx.fillStyle = c.color;
       for (let i = 0; i < 7; i++) {
-        const angle = (i / 7) * Math.PI * 2 + idx * 1.3;
-        const rad = 14 + (i % 3) * 6;
-        ctx.globalAlpha = 0.32;
-        ctx.beginPath();
-        ctx.arc(c.x + Math.cos(angle) * rad, c.y + Math.sin(angle) * rad, 2.5, 0, Math.PI * 2);
-        ctx.fill();
+        const a = (i / 7) * Math.PI * 2 + idx * 1.3;
+        ctx.globalAlpha = 0.28;
+        ctx.beginPath(); ctx.arc(c.x + Math.cos(a) * (14 + (i % 3) * 6), c.y + Math.sin(a) * (14 + (i % 3) * 6), 2.6, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.font = '600 9px "JetBrains Mono", monospace';
-      ctx.fillStyle = p.muted;
-      ctx.textAlign = 'center';
+      ctx.beginPath(); ctx.arc(c.x, c.y, 4.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = p.ink; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.font = '700 8.5px "JetBrains Mono", monospace'; ctx.fillStyle = p.ink; ctx.textAlign = 'center';
       ctx.fillText(c.name, c.x, c.y - 11);
     });
-
-    const cycle = 3000;
-    const phase = (t % cycle) / cycle;
-    const target = clusters[Math.floor((t / cycle) % clusters.length)];
+    const phase = (t % 3000) / 3000;
+    const target = clusters[Math.floor((t / 3000) % clusters.length)];
     const qx = w * 0.14 + (target.x - w * 0.14) * Math.min(phase * 1.4, 1);
     const qy = h * 0.84 + (target.y - h * 0.84) * Math.min(phase * 1.4, 1);
-
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = p.accent;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.14, h * 0.84);
-    ctx.lineTo(qx, qy);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.beginPath();
-    ctx.arc(qx, qy, 5, 0, Math.PI * 2);
-    ctx.fillStyle = p.accent;
-    ctx.fill();
-
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = p.accent; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(w * 0.14, h * 0.84); ctx.lineTo(qx, qy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(qx, qy, 5, 0, Math.PI * 2); ctx.fillStyle = p.accent; ctx.fill();
     if (phase > 0.62) {
-      const r = (phase - 0.62) * 52;
-      ctx.beginPath();
-      ctx.arc(target.x, target.y, r, 0, Math.PI * 2);
-      ctx.strokeStyle = p.accent;
-      ctx.globalAlpha = Math.max(0, 1 - (phase - 0.62) * 2.6);
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(target.x, target.y, (phase - 0.62) * 50, 0, Math.PI * 2);
+      ctx.strokeStyle = p.accent; ctx.globalAlpha = Math.max(0, 1 - (phase - 0.62) * 2.6); ctx.stroke(); ctx.globalAlpha = 1;
     }
   },
-
-  // 2. L3 Order Book Ladder & FIFO Execution
   matching_engine(ctx, w, h, t) {
     const p = getPalette();
     ctx.clearRect(0, 0, w, h);
-    const midX = w * 0.5;
-
-    ctx.strokeStyle = p.line;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(midX, 22); ctx.lineTo(midX, h - 22); ctx.stroke();
-
-    const levels = 5;
-    const barH = 12;
-    const gap = 7;
-    const startY = (h - levels * (barH + gap)) / 2;
-
+    const midX = w * 0.5, levels = 5, barH = 11, gap = 6;
+    const startY = (h - levels * (barH + gap)) / 2 - 6;
+    ctx.strokeStyle = p.line; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(midX, 24); ctx.lineTo(midX, h - 26); ctx.stroke();
     for (let i = 0; i < levels; i++) {
       const y = startY + i * (barH + gap);
-      const bidVol = 30 + 34 * Math.sin(t * 0.003 + i * 1.1) + 20 * (levels - i);
-      const askVol = 30 + 34 * Math.cos(t * 0.003 + i * 0.9) + 20 * (levels - i);
-      const maxW = midX * 0.66;
-
-      const bidW = Math.min((bidVol / 120) * maxW, maxW);
-      const askW = Math.min((askVol / 120) * maxW, maxW);
-
-      ctx.fillStyle = p.emeraldBg;
-      ctx.fillRect(midX - bidW - 8, y, bidW, barH);
-      ctx.fillStyle = p.emerald;
-      ctx.font = '600 9px "JetBrains Mono", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText((104.25 - i * 0.05).toFixed(2), midX - bidW - 13, y + 9.5);
-
-      ctx.fillStyle = p.roseBg;
-      ctx.fillRect(midX + 8, y, askW, barH);
-      ctx.fillStyle = p.rose;
-      ctx.textAlign = 'left';
-      ctx.fillText((104.28 + i * 0.05).toFixed(2), midX + askW + 13, y + 9.5);
+      const maxW = midX * 0.64;
+      const bw = Math.min(((30 + 34 * Math.sin(t * 0.003 + i * 1.1) + 20 * (levels - i)) / 120) * maxW, maxW);
+      const aw = Math.min(((30 + 34 * Math.cos(t * 0.003 + i * 0.9) + 20 * (levels - i)) / 120) * maxW, maxW);
+      ctx.fillStyle = p.emeraldBg; ctx.fillRect(midX - bw - 8, y, bw, barH);
+      ctx.strokeStyle = p.emerald; ctx.lineWidth = 1; ctx.strokeRect(midX - bw - 8, y, bw, barH);
+      ctx.font = '700 8.5px "JetBrains Mono", monospace'; ctx.fillStyle = p.emerald; ctx.textAlign = 'right';
+      ctx.fillText((104.25 - i * 0.05).toFixed(2), midX - bw - 13, y + 9);
+      ctx.fillStyle = p.roseBg; ctx.fillRect(midX + 8, y, aw, barH);
+      ctx.strokeStyle = p.rose; ctx.strokeRect(midX + 8, y, aw, barH);
+      ctx.fillStyle = p.rose; ctx.textAlign = 'left';
+      ctx.fillText((104.28 + i * 0.05).toFixed(2), midX + aw + 13, y + 9);
     }
-
     const phase = (t % 1900) / 1900;
-    if (phase < 0.35) {
-      const alpha = Math.max(0, 1 - phase * 2.8);
-      const badgeY = startY + levels * (barH + gap) + 4;
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = p.accentSoft;
-      ctx.fillRect(midX - 72, badgeY, 144, 18);
-      ctx.strokeStyle = p.accent;
-      ctx.strokeRect(midX - 72, badgeY, 144, 18);
-      ctx.font = '700 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = p.accent;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('MATCH: 200 @ 104.28', midX, badgeY + 9);
-      ctx.textBaseline = 'alphabetic';
-      ctx.globalAlpha = 1;
+    if (phase < 0.36) {
+      const by = startY + levels * (barH + gap) + 5;
+      ctx.globalAlpha = Math.max(0, 1 - phase * 2.7);
+      ctx.fillStyle = p.accentSoft; ctx.fillRect(midX - 72, by, 144, 17);
+      ctx.strokeStyle = p.accent; ctx.strokeRect(midX - 72, by, 144, 17);
+      ctx.font = '700 8px "JetBrains Mono", monospace'; ctx.fillStyle = p.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('MATCH: 200 @ 104.28', midX, by + 8.5); ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
     }
   },
-
-  // 3. Symptom-to-Herb Knowledge Graph
   sanjeevani(ctx, w, h, t) {
     const p = getPalette();
     ctx.clearRect(0, 0, w, h);
     const symptoms = ['Fatigue', 'Stress', 'Immunity', 'Digestion'];
     const herbs = ['Ashwagandha', 'Brahmi', 'Giloy', 'Tulsi'];
-
-    const lx = w * 0.25;
-    const rx = w * 0.73;
-    const count = 4;
-    const gap = (h - 32) / (count + 1);
-    const activeIdx = Math.floor((t / 2100) % count);
-
-    for (let i = 0; i < count; i++) {
-      const sy = 16 + gap * (i + 1);
-      for (let j = 0; j < count; j++) {
-        const ty = 16 + gap * (j + 1);
-        const isActive = i === activeIdx && j === activeIdx;
-        ctx.beginPath();
-        ctx.moveTo(lx, sy);
-        ctx.bezierCurveTo(w * 0.45, sy, w * 0.55, ty, rx, ty);
-        ctx.strokeStyle = isActive ? p.emerald : p.line;
-        ctx.lineWidth = isActive ? 2.2 : 0.8;
-        ctx.stroke();
-
-        if (isActive) {
+    const lx = w * 0.25, rx = w * 0.72, gap = (h - 36) / 5;
+    const act = Math.floor((t / 2100) % 4);
+    for (let i = 0; i < 4; i++) {
+      const sy = 18 + gap * (i + 1);
+      for (let j = 0; j < 4; j++) {
+        const ty = 18 + gap * (j + 1);
+        const on = i === act && j === act;
+        ctx.beginPath(); ctx.moveTo(lx, sy);
+        ctx.bezierCurveTo(w * 0.45, sy, w * 0.54, ty, rx, ty);
+        ctx.strokeStyle = on ? p.emerald : p.line; ctx.lineWidth = on ? 2.4 : 0.9; ctx.stroke();
+        if (on) {
           const f = (t % 2100) / 2100;
-          const bx = Math.pow(1 - f, 3) * lx + 3 * Math.pow(1 - f, 2) * f * (w * 0.45) + 3 * (1 - f) * Math.pow(f, 2) * (w * 0.55) + Math.pow(f, 3) * rx;
-          const by = Math.pow(1 - f, 3) * sy + 3 * Math.pow(1 - f, 2) * f * sy + 3 * (1 - f) * Math.pow(f, 2) * ty + Math.pow(f, 3) * ty;
-          ctx.beginPath();
-          ctx.arc(bx, by, 4, 0, Math.PI * 2);
-          ctx.fillStyle = p.emerald;
-          ctx.fill();
+          const bx = (1 - f) ** 3 * lx + 3 * (1 - f) ** 2 * f * (w * 0.45) + 3 * (1 - f) * f ** 2 * (w * 0.54) + f ** 3 * rx;
+          const by = (1 - f) ** 3 * sy + 3 * (1 - f) ** 2 * f * sy + 3 * (1 - f) * f ** 2 * ty + f ** 3 * ty;
+          ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, Math.PI * 2); ctx.fillStyle = p.emerald; ctx.fill();
         }
       }
-
-      ctx.beginPath();
-      ctx.arc(lx, sy, i === activeIdx ? 5 : 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = i === activeIdx ? p.emerald : p.muted;
-      ctx.fill();
-      ctx.font = '600 9px "JetBrains Mono", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillStyle = i === activeIdx ? p.ink : p.muted;
+      ctx.beginPath(); ctx.arc(lx, sy, i === act ? 5 : 3.5, 0, Math.PI * 2); ctx.fillStyle = i === act ? p.emerald : p.ink; ctx.fill();
+      ctx.font = '700 8.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right'; ctx.fillStyle = i === act ? p.emerald : p.muted;
       ctx.fillText(symptoms[i], lx - 10, sy + 3);
-
-      ctx.beginPath();
-      ctx.arc(rx, sy, i === activeIdx ? 5 : 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = i === activeIdx ? p.emerald : p.muted;
-      ctx.fill();
-      ctx.textAlign = 'left';
-      ctx.fillText(herbs[i], rx + 10, sy + 3);
+      ctx.beginPath(); ctx.arc(rx, sy, i === act ? 5 : 3.5, 0, Math.PI * 2); ctx.fillStyle = i === act ? p.emerald : p.ink; ctx.fill();
+      ctx.textAlign = 'left'; ctx.fillText(herbs[i], rx + 10, sy + 3);
     }
   },
-
-  // 4. Celestial Sphere Projection
   astrotrack(ctx, w, h, t) {
     const p = getPalette();
     ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.5;
-    const cy = h * 0.52;
-    const rx = Math.min(w, h) * 0.44;
-    const ry = rx * 0.42;
-
-    ctx.strokeStyle = p.line;
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = p.accentSoft;
-    ctx.setLineDash([3, 4]);
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx * 0.78, rx * 0.78, 0, Math.PI, 0);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.font = '700 9px "JetBrains Mono", monospace';
-    ctx.fillStyle = p.muted;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    [['N', cx, cy - ry - 9], ['S', cx, cy + ry + 9], ['E', cx + rx + 10, cy], ['W', cx - rx - 10, cy]].forEach(([ch, x, y]) => {
-      ctx.fillText(ch, x, y);
-    });
-
-    const speed = t * 0.00055;
-    let target = null;
+    const cx = w * 0.5, cy = h * 0.52, rx = Math.min(w, h) * 0.42, ry = rx * 0.42;
+    ctx.strokeStyle = p.ink; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = p.accent; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx * 0.78, rx * 0.78, 0, Math.PI, 0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '700 8.5px "JetBrains Mono", monospace'; ctx.fillStyle = p.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    [['N', cx, cy - ry - 9], ['S', cx, cy + ry + 9], ['E', cx + rx + 10, cy], ['W', cx - rx - 10, cy]].forEach(([ch, x, y]) => ctx.fillText(ch, x, y));
+    let tgt = null;
     for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2 + speed;
-      const dec = ((i % 5) - 2) * 0.27;
-      const sx = cx + Math.cos(a) * rx * (0.55 + 0.35 * Math.cos(dec));
-      const sy = cy - Math.sin(dec) * rx * 0.58 + Math.sin(a) * ry * 0.65;
-      ctx.beginPath();
-      ctx.arc(sx, sy, i === 3 ? 3.5 : 1.9, 0, Math.PI * 2);
-      ctx.fillStyle = i === 3 ? p.accent : p.muted;
-      ctx.fill();
-      if (i === 3) target = { x: sx, y: sy };
+      const a = (i / 16) * Math.PI * 2 + t * 0.00055, dec = ((i % 5) - 2) * 0.27;
+      const sx = cx + Math.cos(a) * rx * (0.55 + 0.35 * Math.cos(dec)), sy = cy - Math.sin(dec) * rx * 0.58 + Math.sin(a) * ry * 0.65;
+      ctx.beginPath(); ctx.arc(sx, sy, i === 3 ? 3.8 : 2, 0, Math.PI * 2);
+      ctx.fillStyle = i === 3 ? p.accent : p.ink; ctx.fill();
+      if (i === 3) tgt = { x: sx, y: sy };
     }
-
-    if (target) {
-      ctx.strokeStyle = p.accent;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.arc(target.x, target.y, 9, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(target.x - 13, target.y); ctx.lineTo(target.x + 13, target.y);
-      ctx.moveTo(target.x, target.y - 13); ctx.lineTo(target.x, target.y + 13);
-      ctx.stroke();
-      ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = p.accent;
-      ctx.textAlign = 'left';
-      ctx.fillText('HIP 11767', target.x + 13, target.y - 5);
+    if (tgt) {
+      ctx.strokeStyle = p.accent; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(tgt.x, tgt.y, 9, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tgt.x - 13, tgt.y); ctx.lineTo(tgt.x + 13, tgt.y); ctx.moveTo(tgt.x, tgt.y - 13); ctx.lineTo(tgt.x, tgt.y + 13); ctx.stroke();
+      ctx.font = '700 8.5px "JetBrains Mono", monospace'; ctx.fillStyle = p.accent; ctx.textAlign = 'left'; ctx.fillText('HIP 11767', tgt.x + 13, tgt.y - 5);
     }
   },
-
-  // 5. LangGraph Multi-Agent State Machine
   multiagent(ctx, w, h, t) {
     const p = getPalette();
     ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.5;
-    const cy = h * 0.5;
-    const r = Math.min(w, h) * 0.35;
-
-    const agents = [
-      { name: 'PLANNER', color: p.accent },
-      { name: 'CODER', color: p.violet },
-      { name: 'REVIEW', color: p.amber },
-      { name: 'QA', color: p.emerald }
-    ].map((a, i) => {
-      const angle = (i / 4) * Math.PI * 2 - Math.PI / 2;
-      return { ...a, x: cx + Math.cos(angle) * r * 1.25, y: cy + Math.sin(angle) * r * 0.85 };
-    });
-
-    ctx.strokeStyle = p.line;
-    ctx.lineWidth = 1.2;
-    agents.forEach((a, i) => {
-      const next = agents[(i + 1) % agents.length];
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(next.x, next.y); ctx.stroke();
-    });
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-    ctx.fillStyle = p.surface;
-    ctx.fill();
-    ctx.strokeStyle = p.line;
-    ctx.stroke();
-    ctx.font = '700 7.5px "JetBrains Mono", monospace';
-    ctx.fillStyle = p.muted;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('SQLITE', cx, cy);
-
-    const prog = (t % 2800) / 2800;
-    const edge = Math.floor(prog * 4);
-    const frac = (prog * 4) % 1;
-    const from = agents[edge];
-    const to = agents[(edge + 1) % 4];
-    ctx.beginPath();
-    ctx.arc(from.x + (to.x - from.x) * frac, from.y + (to.y - from.y) * frac, 5, 0, Math.PI * 2);
-    ctx.fillStyle = from.color;
-    ctx.fill();
-
-    agents.forEach((a, i) => {
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, i === edge ? 8.5 : 6, 0, Math.PI * 2);
-      ctx.fillStyle = a.color;
-      ctx.fill();
-      ctx.font = '700 8.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = p.ink;
-      ctx.textAlign = 'center';
-      ctx.fillText(a.name, a.x, a.y + (a.y > cy ? 17 : -14));
+    const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.34;
+    const nodes = [
+      { name: 'PLANNER', color: p.accent }, { name: 'CODER', color: p.violet },
+      { name: 'REVIEW', color: p.orange }, { name: 'QA', color: p.emerald }
+    ].map((n, i) => ({ ...n, x: cx + Math.cos((i / 4) * Math.PI * 2 - Math.PI / 2) * r * 1.28, y: cy + Math.sin((i / 4) * Math.PI * 2 - Math.PI / 2) * r * 0.85 }));
+    ctx.strokeStyle = p.ink; ctx.lineWidth = 1.4;
+    nodes.forEach((n, i) => { const nxt = nodes[(i + 1) % 4]; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nxt.x, nxt.y); ctx.stroke(); });
+    ctx.beginPath(); ctx.arc(cx, cy, 19, 0, Math.PI * 2); ctx.fillStyle = p.surface; ctx.fill(); ctx.stroke();
+    ctx.font = '700 7px "JetBrains Mono", monospace'; ctx.fillStyle = p.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SQLITE', cx, cy);
+    const prog = (t % 2800) / 2800, edge = Math.floor(prog * 4), f = (prog * 4) % 1;
+    ctx.beginPath(); ctx.arc(nodes[edge].x + (nodes[(edge + 1) % 4].x - nodes[edge].x) * f, nodes[edge].y + (nodes[(edge + 1) % 4].y - nodes[edge].y) * f, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = nodes[edge].color; ctx.fill();
+    nodes.forEach((n, i) => {
+      ctx.beginPath(); ctx.arc(n.x, n.y, i === edge ? 8.5 : 6.2, 0, Math.PI * 2); ctx.fillStyle = n.color; ctx.fill();
+      ctx.strokeStyle = p.ink; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.font = '700 8px "JetBrains Mono", monospace'; ctx.fillStyle = p.ink; ctx.fillText(n.name, n.x, n.y + (n.y > cy ? 17 : -14));
     });
   },
-
-  // 6. Aditya-L1 Solar X-Ray Flux Waveform
   aditya(ctx, w, h, t) {
     const p = getPalette();
     ctx.clearRect(0, 0, w, h);
     const midY = h * 0.62;
-
-    [
-      { label: 'X-CLASS', y: h * 0.28, color: p.rose },
-      { label: 'M-CLASS', y: h * 0.45, color: p.amber },
-      { label: 'C-CLASS', y: h * 0.70, color: p.accent }
-    ].forEach(th => {
-      ctx.strokeStyle = th.color;
-      ctx.globalAlpha = 0.28;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath(); ctx.moveTo(12, th.y); ctx.lineTo(w - 12, th.y); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 0.9;
-      ctx.font = '600 7.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = th.color;
-      ctx.textAlign = 'right';
-      ctx.fillText(th.label, w - 14, th.y - 4);
+    [['X-CLASS', h * 0.28, p.rose], ['M-CLASS', h * 0.45, p.orange], ['C-CLASS', h * 0.70, p.accent]].forEach(([lbl, y, c]) => {
+      ctx.strokeStyle = c; ctx.globalAlpha = 0.35; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(w - 12, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = 1; ctx.font = '700 7.5px "JetBrains Mono", monospace'; ctx.fillStyle = c; ctx.textAlign = 'right';
+      ctx.fillText(lbl, w - 14, y - 4);
     });
-    ctx.globalAlpha = 1;
-
-    ctx.beginPath();
-    ctx.strokeStyle = p.accent;
-    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.strokeStyle = p.accent; ctx.lineWidth = 2;
     for (let x = 12; x < w - 12; x += 2) {
-      const to = (x + t * 0.08) * 0.036;
       const bp = ((x + t * 0.04) % (w * 0.78)) / (w * 0.78);
-      const spike = Math.exp(-Math.pow((bp - 0.5) * 8, 2)) * (h * 0.34);
-      const y = midY - spike + Math.sin(to * 2.4) * 3.5 + Math.cos(to * 4.9) * 1.8;
+      const y = midY - Math.exp(-(((bp - 0.5) * 8) ** 2)) * (h * 0.34) + Math.sin((x + t * 0.08) * 0.08) * 3.2;
       x === 12 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    ctx.beginPath();
-    ctx.strokeStyle = p.amber;
-    ctx.lineWidth = 1.2;
-    for (let x = 12; x < w - 12; x += 3) {
-      const to = (x + t * 0.08) * 0.036 + 1.2;
-      const bp = ((x + t * 0.04) % (w * 0.78)) / (w * 0.78);
-      const spike = Math.exp(-Math.pow((bp - 0.52) * 9, 2)) * (h * 0.28);
-      const y = midY - spike + Math.sin(to * 3.8) * 2.5;
-      x === 12 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    const scanW = 58;
-    const sx = 16 + ((t % 3000) / 3000) * Math.max(10, w - 32 - scanW);
-    ctx.fillStyle = p.accentSoft;
-    ctx.fillRect(sx, 28, scanW, h - 56);
-    ctx.strokeStyle = p.accent;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(sx, 28, scanW, h - 56);
-    ctx.font = '700 7px "JetBrains Mono", monospace';
-    ctx.fillStyle = p.accent;
-    ctx.textAlign = 'center';
-    ctx.fillText('ATTN', sx + scanW / 2, 40);
+    const sw = 56, sx = 16 + ((t % 3000) / 3000) * Math.max(10, w - 32 - sw);
+    ctx.fillStyle = p.accentSoft; ctx.fillRect(sx, 28, sw, h - 56);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 1.2; ctx.strokeRect(sx, 28, sw, h - 56);
+    ctx.font = '700 7px "JetBrains Mono", monospace'; ctx.fillStyle = p.accent; ctx.textAlign = 'center'; ctx.fillText('ATTN', sx + sw / 2, 40);
   }
 };
 
 function startSpecimen(canvas) {
   stopSpecimen(canvas);
-  const renderer = specimenRenderers[canvas.getAttribute('data-anim')];
-  if (!renderer) return;
-
+  const fn = specimenRenderers[canvas.getAttribute('data-anim')];
+  if (!fn) return;
   const wrap = canvas.parentElement;
-  let dpi = setupDpiCanvas(canvas, wrap.clientWidth || 360, wrap.clientHeight || 200);
+  let dpi = setupDpiCanvas(canvas, wrap.clientWidth || 360, wrap.clientHeight || 196);
   let start = null;
-
   function frame(ts) {
     if (!start) start = ts;
-    const w = wrap.clientWidth || 360;
-    const h = wrap.clientHeight || 200;
-    if (Math.abs(w - dpi.w) > 2 || Math.abs(h - dpi.h) > 2) {
-      dpi = setupDpiCanvas(canvas, w, h);
-    }
-    renderer(dpi.ctx, dpi.w, dpi.h, ts - start);
+    const w = wrap.clientWidth || 360, h = wrap.clientHeight || 196;
+    if (Math.abs(w - dpi.w) > 2 || Math.abs(h - dpi.h) > 2) dpi = setupDpiCanvas(canvas, w, h);
+    fn(dpi.ctx, dpi.w, dpi.h, ts - start);
     activeSpecimenRafs.set(canvas, requestAnimationFrame(frame));
   }
   activeSpecimenRafs.set(canvas, requestAnimationFrame(frame));
 }
 
 function stopSpecimen(canvas) {
-  if (activeSpecimenRafs.has(canvas)) {
-    cancelAnimationFrame(activeSpecimenRafs.get(canvas));
-    activeSpecimenRafs.delete(canvas);
-  }
+  if (activeSpecimenRafs.has(canvas)) { cancelAnimationFrame(activeSpecimenRafs.get(canvas)); activeSpecimenRafs.delete(canvas); }
 }
 
 function initProjectSpecimens() {
   const canvases = document.querySelectorAll('.project-specimen-canvas');
   if (!canvases.length) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    const drawStatic = () => {
-      canvases.forEach(canvas => {
-        const renderer = specimenRenderers[canvas.getAttribute('data-anim')];
-        if (!renderer) return;
-        const wrap = canvas.parentElement;
-        const dpi = setupDpiCanvas(canvas, wrap.clientWidth || 360, wrap.clientHeight || 200);
-        renderer(dpi.ctx, dpi.w, dpi.h, 1200);
-      });
-    };
-    drawStatic();
-    window.addEventListener('portfolio-theme-change', drawStatic);
-    return;
-  }
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const c = entry.target.querySelector('.project-specimen-canvas');
-        if (!c) return;
-        entry.isIntersecting ? startSpecimen(c) : stopSpecimen(c);
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        const c = en.target.querySelector('.project-specimen-canvas');
+        if (c) en.isIntersecting ? startSpecimen(c) : stopSpecimen(c);
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.card-media').forEach(el => observer.observe(el));
+    document.querySelectorAll('.card-media').forEach(el => obs.observe(el));
   } else {
-    canvases.forEach(startSpecimen);
+    canvases.forEach(c => {
+      const fn = specimenRenderers[c.getAttribute('data-anim')];
+      if (!fn) return;
+      const d = setupDpiCanvas(c, c.parentElement.clientWidth || 360, c.parentElement.clientHeight || 196);
+      fn(d.ctx, d.w, d.h, 1200);
+    });
   }
 }
 
-function startModalSimulation(projectId) {
+function startModalSimulation(key) {
   stopModalSimulation();
-  const canvas = document.getElementById('modalSpecimenCanvas');
-  const renderer = specimenRenderers[projectId];
-  if (!canvas || !renderer) return;
-
-  const wrap = canvas.parentElement;
-  let dpi = setupDpiCanvas(canvas, wrap.clientWidth || 640, wrap.clientHeight || 220);
+  const c = document.getElementById('modalSpecimenCanvas');
+  const fn = specimenRenderers[key];
+  if (!c || !fn) return;
+  const wrap = c.parentElement;
+  let dpi = setupDpiCanvas(c, wrap.clientWidth || 640, wrap.clientHeight || 220);
   let start = null;
-
   function frame(ts) {
     if (!start) start = ts;
-    const w = wrap.clientWidth || 640;
-    const h = wrap.clientHeight || 220;
-    if (Math.abs(w - dpi.w) > 2 || Math.abs(h - dpi.h) > 2) {
-      dpi = setupDpiCanvas(canvas, w, h);
-    }
-    renderer(dpi.ctx, dpi.w, dpi.h, ts - start);
+    const w = wrap.clientWidth || 640, h = wrap.clientHeight || 220;
+    if (Math.abs(w - dpi.w) > 2 || Math.abs(h - dpi.h) > 2) dpi = setupDpiCanvas(c, w, h);
+    fn(dpi.ctx, dpi.w, dpi.h, ts - start);
     modalSpecimenRaf = requestAnimationFrame(frame);
   }
   modalSpecimenRaf = requestAnimationFrame(frame);
 }
 
 function stopModalSimulation() {
-  if (modalSpecimenRaf) {
-    cancelAnimationFrame(modalSpecimenRaf);
-    modalSpecimenRaf = null;
-  }
+  if (modalSpecimenRaf) { cancelAnimationFrame(modalSpecimenRaf); modalSpecimenRaf = null; }
 }

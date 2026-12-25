@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0e1015" id="metaThemeColor">
-  <title>Sujal Kumar — App Developer, AI/ML &amp; Systems</title>
-  <meta name="description" content="Sujal Kumar is a Mathematics &amp; Computing undergraduate at NIT Jalandhar building cross-platform mobile apps (Flutter/Dart), applied AI/ML systems, and low-level C++ software.">
-  <link rel="icon" type="image/svg+xml" href="assets/images/avatar.svg">
+  <meta name="theme-color" content="#ffffff" id="metaThemeColor">
+  <title>Sujal Kumar — App Dev, AI/ML &amp; Systems (sujalOS)</title>
+  <meta name="description" content="Sujal Kumar is a Mathematics &amp; Computing undergraduate at NIT Jalandhar building cross-platform Flutter apps, applied AI/ML RAG systems, and C++ engines.">
+  <link rel="icon" type="image/jpeg" href="assets/images/sujal.jpg">
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Sujal Kumar — App Developer, AI/ML &amp; Systems">
-  <meta property="og:description" content="Mathematics &amp; Computing student at NIT Jalandhar building cross-platform mobile apps (Flutter/Dart), applied AI/ML systems, and C++ engines.">
+  <meta property="og:title" content="Sujal Kumar — App Dev, AI/ML &amp; Systems">
+  <meta property="og:description" content="Hand-inked interactive portfolio of Sujal Kumar — NIT Jalandhar M&amp;C, Flutter/Dart, AI/ML &amp; C++ Systems.">
   <meta property="og:type" content="website">
 
-  <!-- Typography: Space Grotesk (display) + Plus Jakarta Sans (UI/body) + JetBrains Mono (code/terminal) + Caveat (handwritten notes) -->
+  <!-- Fonts: Space Grotesk (display) + Plus Jakarta Sans (UI) + JetBrains Mono (terminal/code) + Caveat (handwritten ink) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script>
-    // Apply saved theme immediately to prevent flash of wrong theme
+    // Default to crisp white sketchy paper; persist user toggle under new key
     (function () {
       try {
-        var saved = localStorage.getItem('sujal-portfolio-theme');
-        if (saved === 'light' || saved === 'dark') {
+        var saved = localStorage.getItem('sujal-sketch-theme');
+        if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
           var meta = document.getElementById('metaThemeColor');
-          if (meta) meta.setAttribute('content', saved === 'light' ? '#fafaf8' : '#0e1015');
+          if (meta) meta.setAttribute('content', saved === 'dark' ? '#121212' : '#ffffff');
         }
       } catch (e) {}
     })();
@@ -36,200 +36,235 @@
 </head>
 <body>
 
-  <!-- Top Scroll Progress Bar -->
+  <!-- Hidden SVG Filter for Subtle Hand-Drawn Ink Border Wobble (jawadOS craft) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="sketch-wobble" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="sketch-wobble-soft" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="11" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top-Edge Electric Cobalt Scroll Progress Bar (munito.dev signature) -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Optional Interactive Doodle / Sketch Layer (jawadOS inspired) -->
+  <!-- Interactive Ink Sketch / Doodle Layer (jawadOS signature) -->
   <canvas id="doodleCanvas" class="doodle-canvas" aria-hidden="true"></canvas>
-  <div id="doodleToolbar" class="doodle-toolbar" role="toolbar" aria-label="Drawing tools" hidden>
-    <span class="doodle-label">Sketch mode</span>
+  <div id="doodleToolbar" class="doodle-toolbar sketch-box" role="toolbar" aria-label="Drawing tools" hidden>
+    <span class="doodle-label">Ink pen</span>
     <div class="doodle-colors">
-      <button type="button" class="doodle-swatch active" data-color="#3b82f6" style="--swatch: #3b82f6" aria-label="Blue ink"></button>
-      <button type="button" class="doodle-swatch" data-color="#10b981" style="--swatch: #10b981" aria-label="Emerald ink"></button>
-      <button type="button" class="doodle-swatch" data-color="#f59e0b" style="--swatch: #f59e0b" aria-label="Amber ink"></button>
-      <button type="button" class="doodle-swatch" data-color="#f43f5e" style="--swatch: #f43f5e" aria-label="Coral ink"></button>
-      <button type="button" class="doodle-swatch doodle-swatch-ink" data-color="auto" aria-label="Ink color"></button>
+      <button type="button" class="doodle-swatch active" data-color="auto" aria-label="Ink black/white"></button>
+      <button type="button" class="doodle-swatch" data-color="#2563eb" style="--swatch:#2563eb" aria-label="Cobalt ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#ff6200" style="--swatch:#ff6200" aria-label="Orange ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#059669" style="--swatch:#059669" aria-label="Green ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#facc15" style="--swatch:#facc15" aria-label="Highlighter yellow"></button>
     </div>
-    <button type="button" class="doodle-action" id="doodleClearBtn" title="Clear drawing">Clear</button>
-    <button type="button" class="doodle-action doodle-close" id="doodleCloseBtn" title="Exit sketch mode (Esc)">Done</button>
+    <button type="button" class="doodle-action" id="doodleClearBtn">Clear</button>
+    <button type="button" class="doodle-action doodle-close" id="doodleCloseBtn">Done</button>
   </div>
 
   <!-- ========================================================================
-       ADAPTIVE STICKY HEADER
+       SKETCHY MAC-STYLE TOP MENU BAR (jawadOS chrome + munito.dev scroll compact)
        ======================================================================== -->
-  <header class="site-header" id="siteHeader">
-    <div class="wrap site-nav">
-      <a href="#home" class="nav-brand" aria-label="Sujal Kumar Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Sujal Kumar</span>
-        <span class="brand-badge">M&amp;C</span>
-      </a>
-
-      <nav class="nav-primary" aria-label="Main Navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#journey">Journey</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="icon-btn" id="cmdTriggerBtn" aria-label="Search and commands (Ctrl+K)" title="Search &amp; commands (Ctrl+K)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <kbd class="kbd-hint">⌘K</kbd>
-        </button>
-
-        <button type="button" class="icon-btn hide-mobile-xs" id="doodleToggleBtn" aria-label="Toggle sketch mode" title="Draw on page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-        </button>
-
-        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Night / Paper theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-
-        <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="nav-resume-btn">
-          <span>Résumé</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+  <header class="menubar" id="siteHeader">
+    <div class="wrap menubar-inner">
+      <div class="menubar-left">
+        <a href="#home" class="brand-mark" aria-label="Sujal Kumar Home">
+          <!-- Hand-drawn fountain nib icon -->
+          <svg class="brand-nib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+          <strong>sujalOS</strong>
         </a>
 
-        <button type="button" class="nav-collapse-btn" id="navCollapseBtn" aria-label="Expand navigation" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line></svg>
+        <nav class="nav-primary" aria-label="Main Navigation">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#experience">Exp</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="menubar-right">
+        <span class="menu-clock hide-tablet" id="menuClock" aria-label="Local time in Jalandhar">--:-- IST</span>
+
+        <button type="button" class="menu-btn" id="cmdTriggerBtn" aria-label="Search commands (Ctrl+K)" title="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+
+        <button type="button" class="menu-btn hide-mobile-xs" id="doodleToggleBtn" aria-label="Draw on page" title="Sketch pen tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
+
+        <button type="button" class="menu-btn" id="themeToggleBtn" aria-label="Toggle Paper / Night ink theme" title="Paper / Night mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="menu-resume-btn">
+          <span>Résumé</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+
+        <button type="button" class="nav-collapse-btn" id="navCollapseBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile / Collapsed Navigation Drawer -->
-    <div id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+    <!-- Collapsible Mobile / Scrolled Menu -->
+    <div id="mobileNav" class="mobile-nav" aria-label="Navigation menu">
       <div class="mobile-nav-grid">
         <a href="#about">About</a>
         <a href="#journey">Journey</a>
         <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
         <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Recognition</a>
+        <a href="#education">Telemetry</a>
+        <a href="#skills">Toolbox</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="mobile-nav-footer">
-        <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="btn btn-primary btn-sm">Download Résumé (PDF)</a>
-        <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Web Résumé ↗</a>
-        <button type="button" class="btn btn-ghost btn-sm" id="mobileDoodleBtn">Sketch Mode</button>
+        <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="btn btn-ink btn-sm">Download Résumé ↓</a>
+        <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-paper btn-sm">Web Résumé ↗</a>
+        <button type="button" class="btn btn-paper btn-sm" id="mobileDoodleBtn">Ink Pen</button>
       </div>
     </div>
   </header>
 
   <main>
     <!-- ======================================================================
-         STICKY HERO SECTION (munito.dev kinetic marquee + jawadOS charm)
+         STICKY HERO: HAND-INKED SKETCH BACKDROP + LIQUID MARQUEE + POLAROID
          ====================================================================== -->
     <section class="hero" id="home">
-      <div class="hero-ambient" aria-hidden="true"></div>
+      <!-- Hand-drawn architectural ink-on-paper backdrop -->
+      <div class="hero-sketch-bg" aria-hidden="true">
+        <img src="assets/images/hero-sketch.svg" alt="" class="hero-sketch-img" loading="eager">
+      </div>
+
+      <!-- Subtle drifting ink bird / paper plane (jawadOS personality) -->
+      <div class="sky-bird" aria-hidden="true">
+        <svg viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="wing wing-l" d="M32 18 C22 6, 12 4, 2 10"/>
+          <path class="wing wing-r" d="M32 18 C42 6, 52 4, 62 10"/>
+        </svg>
+      </div>
 
       <div class="hero-inner">
-        <div class="wrap hero-top-row">
-          <div class="status-pill">
+        <!-- Tiny handwritten status note -->
+        <div class="wrap hero-kicker-row">
+          <span class="status-tag sketch-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Open for Summer 2027 Internships · NIT Jalandhar</span>
-          </div>
-
-          <p class="hero-tagline">
-            I build cross-platform apps, applied AI/ML &amp; fast systems — <span class="hand-note">from first principles.</span>
+            Open for Summer 2027 Internships · NIT Jalandhar
+          </span>
+          <p class="hero-subnote">
+            I design &amp; build cross-platform apps, AI/ML pipelines &amp; C++ systems — <span class="hand-blue">in public.</span>
           </p>
         </div>
 
-        <!-- Full-bleed Giant Liquid-Fill Marquee -->
+        <!-- Giant Full-Bleed Liquid-Fill Marquee (munito.dev signature animation) -->
         <div class="hero-marquee" aria-label="Sujal Kumar">
           <div class="marquee-track">
             <span class="marquee-text">Sujal Kumar</span>
-            <span class="marquee-sep" aria-hidden="true">·</span>
-            <span class="marquee-text marquee-outline" aria-hidden="true">App Dev &amp; AI/ML</span>
-            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-sep" aria-hidden="true">✳</span>
+            <span class="marquee-text marquee-outline" aria-hidden="true">Builder &amp; M&amp;C</span>
+            <span class="marquee-sep" aria-hidden="true">✳</span>
             <span class="marquee-text" aria-hidden="true">Sujal Kumar</span>
-            <span class="marquee-sep" aria-hidden="true">·</span>
-            <span class="marquee-text marquee-outline" aria-hidden="true">App Dev &amp; AI/ML</span>
-            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-sep" aria-hidden="true">✳</span>
+            <span class="marquee-text marquee-outline" aria-hidden="true">Builder &amp; M&amp;C</span>
+            <span class="marquee-sep" aria-hidden="true">✳</span>
           </div>
-          <!-- Accessible H1 visually integrated -->
           <h1 class="sr-only">Sujal Kumar — App Developer, AI/ML and Systems Engineer at NIT Jalandhar</h1>
         </div>
 
-        <!-- Hero Bottom Split Row -->
-        <div class="wrap hero-bottom-grid">
-          <div class="hero-intro-col">
-            <p class="hero-lead">
-              Mathematics &amp; Computing undergraduate at <strong>NIT Jalandhar</strong> (9.02 CGPA) crafting <strong>Flutter &amp; Dart</strong> apps, <strong>RAG / multi-agent AI</strong> pipelines, and <strong>C++</strong> systems.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="#projects" class="btn btn-primary">
-                Explore Projects
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-              <button type="button" class="btn btn-ghost" data-copy-email>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                <span>Copy Email</span>
-              </button>
-              <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                Web Résumé
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+        <!-- Hero Main Row: Sketchy OS Welcome Window + Taped Polaroid Photo -->
+        <div class="wrap hero-stage">
+          <!-- Left: Sketchy OS Window Card (jawadOS inspired) -->
+          <div class="os-window hero-window">
+            <div class="os-window-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="t-dot t-red"></span>
+                <span class="t-dot t-yel"></span>
+                <span class="t-dot t-grn"></span>
+              </div>
+              <span class="os-window-title">Finder — sujal-kumar.txt</span>
+              <span class="os-window-chip" id="heroLeetCodeCount">244+ LC</span>
             </div>
 
-            <div class="hero-socials" aria-label="Social links">
-              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub (@Sujal01go)" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </a>
-              <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LeetCode (@sujal01go)" aria-label="LeetCode">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              </a>
-              <a href="mailto:sg127952@gmail.com" class="social-icon" title="Email sg127952@gmail.com" aria-label="Email">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </a>
-              <span class="hero-social-meta" id="heroLeetCodeCount">239+ LC solved</span>
+            <div class="os-window-body">
+              <p class="hero-lead">
+                Hi, I'm <strong>Sujal Kumar</strong> — a Mathematics &amp; Computing student at <strong>NIT Jalandhar</strong> (9.02 CGPA). I craft <span class="marker-underline">Flutter apps</span>, <span class="marker-underline marker-blue">RAG &amp; multi-agent AI</span>, and low-level <span class="marker-underline">C++ systems</span>.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#projects" class="btn btn-ink">
+                  Explore Work
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+                <a href="#blog" class="btn btn-accent">
+                  Read Blog
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </a>
+                <button type="button" class="btn btn-paper" data-copy-email>
+                  Copy Email
+                </button>
+              </div>
+
+              <div class="hero-social-strip" aria-label="Social links">
+                <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="ink-icon" title="GitHub (@Sujal01go)" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="ink-icon" title="LinkedIn" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="ink-icon" title="LeetCode (@sujal01go)" aria-label="LeetCode">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </a>
+                <a href="mailto:sg127952@gmail.com" class="ink-icon" title="Email sg127952@gmail.com" aria-label="Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+                <span class="hero-location-inline">
+                  <span class="pin-dot" aria-hidden="true"></span>
+                  Jalandhar, IN · <strong id="heroLocalTime">--:-- IST</strong>
+                </span>
+              </div>
             </div>
           </div>
 
-          <!-- Right Column: Stylized Location Card + Removable Sticky Note -->
-          <div class="hero-meta-col">
-            <div class="location-card">
-              <div class="location-map-wrap" aria-hidden="true">
-                <!-- Stylized minimalist map outline of India with Jalandhar pin -->
-                <svg class="india-map" viewBox="0 0 160 180" fill="none">
-                  <path d="M58 14 L72 10 L82 22 L92 26 L90 38 L104 46 L122 50 L138 46 L146 58 L134 72 L120 72 L114 86 L98 96 L92 114 L82 134 L72 158 L64 166 L56 150 L50 132 L44 114 L42 98 L28 88 L22 72 L38 66 L44 52 L38 38 L46 28 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <!-- Coordinate crosshairs -->
-                  <line x1="12" y1="38" x2="148" y2="38" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 4"/>
-                  <line x1="60" y1="8" x2="60" y2="170" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 4"/>
-                  <!-- Jalandhar Pin -->
-                  <circle class="map-pin-ring" cx="60" cy="38" r="14"/>
-                  <circle class="map-pin-core" cx="60" cy="38" r="4.5"/>
-                </svg>
+          <!-- Right: Taped Polaroid Portrait + Post-it Note -->
+          <div class="hero-portrait-col">
+            <figure class="polaroid-card">
+              <span class="masking-tape" aria-hidden="true"></span>
+              <div class="polaroid-photo-wrap">
+                <img src="assets/images/sujal.jpg" alt="Portrait of Sujal Kumar" class="polaroid-photo" width="320" height="360">
               </div>
-              <div class="location-info">
-                <span class="location-kicker">Based in</span>
-                <strong class="location-city">Jalandhar, India</strong>
-                <span class="location-coords">31.3260° N, 75.5762° E</span>
-                <div class="location-live-time">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span id="heroLocalTime">--:-- IST</span>
-                </div>
-              </div>
-            </div>
+              <figcaption class="polaroid-caption">
+                <span>Sujal Kumar</span>
+                <small>NITJ · M&amp;C '29</small>
+              </figcaption>
+            </figure>
 
-            <!-- Playful Dismissible Sticky Note (jawadOS inspired) -->
-            <aside class="sticky-note" id="heroStickyNote" aria-label="Interactive tip">
-              <button type="button" class="sticky-dismiss" id="dismissStickyBtn" aria-label="Dismiss note" title="Dismiss">×</button>
-              <p class="sticky-text">Try pressing <strong>⌘K</strong> to jump around — or tap the <strong>pencil</strong> icon to doodle on the page!</p>
+            <!-- Playful Dismissible Yellow Sticky Note -->
+            <aside class="sticky-note" id="heroStickyNote" aria-label="Interactive note">
+              <button type="button" class="sticky-dismiss" id="dismissStickyBtn" aria-label="Dismiss note">×</button>
+              <p class="sticky-text">Everything here works! Press <strong>⌘K</strong> or grab the <strong>ink pen</strong> to doodle on the paper.</p>
               <div class="sticky-actions">
                 <button type="button" class="sticky-link" id="stickyDrawBtn">Draw on it</button>
                 <span aria-hidden="true">·</span>
@@ -240,48 +275,52 @@
         </div>
 
         <!-- Centered Scroll Indicator -->
-        <a href="#about" class="hero-scroll-cue" aria-label="Scroll to About section">
+        <a href="#about" class="hero-scroll-cue" aria-label="Scroll to About">
           <span class="scroll-line"></span>
         </a>
       </div>
     </section>
 
     <!-- ======================================================================
-         CURTAIN WRAPPER (Slides smoothly over sticky hero with wave horizon)
+         CURTAIN WRAPPER (Slides smoothly over sticky hero with ink wave edge)
          ====================================================================== -->
     <div class="curtain" id="curtain">
-      <!-- Animated Wave Horizon Divider -->
+      <!-- Hand-inked multi-layered Wave Horizon (munito.dev motion + ink stroke) -->
       <div class="wave-horizon" aria-hidden="true">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="wave-svg">
-          <path class="wave-back" d="M0,64 C180,18 360,108 540,68 C720,28 900,96 1080,58 C1260,20 1350,52 1440,42 L1440,120 L0,120 Z"></path>
-          <path class="wave-mid" d="M0,80 C200,36 400,112 640,74 C880,36 1080,102 1280,68 C1360,54 1400,60 1440,64 L1440,120 L0,120 Z"></path>
-          <path class="wave-front" d="M0,92 C240,60 480,116 720,86 C960,56 1200,108 1440,84 L1440,120 L0,120 Z"></path>
+          <path class="wave-back" d="M0,62 C180,16 360,104 540,66 C720,28 900,96 1080,58 C1260,20 1350,52 1440,42 L1440,120 L0,120 Z"/>
+          <path class="wave-mid" d="M0,80 C200,36 400,112 640,74 C880,36 1080,102 1280,68 C1360,54 1400,60 1440,64 L1440,120 L0,120 Z"/>
+          <path class="wave-front" d="M0,92 C240,58 480,114 720,84 C960,54 1200,106 1440,82 L1440,120 L0,120 Z"/>
+          <path class="wave-ink-stroke" d="M0,92 C240,58 480,114 720,84 C960,54 1200,106 1440,82"/>
         </svg>
         <canvas class="wave-particles" id="waveParticlesTop"></canvas>
       </div>
 
       <!-- ====================================================================
-           ABOUT SECTION (2-Column Sticky Editorial + Dot-Matrix Avatar)
+           ABOUT SECTION (munito.dev Dot-Matrix Photo Toggle + Scroll-Lit Prose)
            ==================================================================== -->
       <section class="section" id="about">
         <div class="wrap split-sticky">
           <div class="sticky-col">
             <h2 class="section-marker">About</h2>
-            <div class="halftone-card" title="Interactive dot-matrix SK monogram">
-              <canvas id="halftoneCanvas" class="halftone-canvas" aria-label="Interactive dot-matrix monogram for Sujal Kumar"></canvas>
-              <div class="halftone-caption">
-                <span>sujal@nitj-mc</span>
-                <span class="caption-mono">2025–2029</span>
+
+            <!-- Interactive Dot-Matrix Portrait generated live from sujal.jpg! -->
+            <div class="portrait-matrix-card os-window" id="portraitToggleCard" role="button" tabindex="0" aria-label="Toggle between dot-matrix ink portrait and real photo">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title" id="portraitModeLabel">halftone.png</span>
               </div>
-            </div>
-            <div class="quick-facts">
-              <div class="fact-item">
-                <span class="fact-val">9.02</span>
-                <span class="fact-label">CGPA · Top 10%</span>
+              <div class="matrix-stage">
+                <img src="assets/images/sujal.jpg" alt="Sujal Kumar" class="matrix-real-photo" id="matrixRealPhoto" crossorigin="anonymous">
+                <canvas id="halftoneCanvas" class="halftone-canvas" aria-hidden="true"></canvas>
               </div>
-              <div class="fact-item">
-                <span class="fact-val">NITJ</span>
-                <span class="fact-label">B.Tech M&amp;C</span>
+              <div class="matrix-foot">
+                <span class="hand-small">hover or tap to flip ↑</span>
+                <span class="mono-mini">9.02 CGPA</span>
               </div>
             </div>
           </div>
@@ -291,37 +330,43 @@
               I'm <strong>Sujal Kumar</strong>, a Mathematics &amp; Computing student who loves turning ideas into <span class="wavy-underline">clean, working software</span> — whether it lives on your phone, behind a FastAPI server, or inside a C++ order book.
             </p>
             <p class="editorial-p">
-              Most of my time goes into <span class="wavy-underline">cross-platform Flutter apps</span>, applied <strong>AI/ML pipelines</strong> (RAG, hybrid search, multi-agent LangGraph loops), and grinding algorithmic problem solving so the fundamentals stay razor sharp.
+              Most of my days go into <span class="wavy-underline">cross-platform Flutter apps</span>, applied <strong>AI/ML pipelines</strong> (RAG, hybrid search, multi-agent LangGraph loops), and grinding DSA so the fundamentals stay razor sharp.
             </p>
             <p class="editorial-p">
-              At campus, I build event-management software with <strong>Campus Node</strong>, contribute to open source through <strong>GSSoC</strong>, and help organize <strong>Utkansh</strong>. Right now I'm focused on benchmarking my C++ matching engine and looking for <span class="wavy-underline">Summer 2027 internships</span>.
+              On campus, I build event software with <strong>Campus Node</strong>, contribute to open source in <strong>GSSoC</strong>, and help organize <strong>Utkansh</strong>. Right now I'm benchmarking my C++ matching engine and looking for <span class="wavy-underline">Summer 2027 internships</span>.
             </p>
 
-            <!-- Focus Chips -->
-            <div class="about-focus-strip">
-              <span class="pill-chip pill-blue">Flutter &amp; Dart</span>
-              <span class="pill-chip pill-blue">AI/ML &amp; RAG</span>
-              <span class="pill-chip">C++ &amp; STL</span>
-              <span class="pill-chip">FastAPI &amp; PostgreSQL</span>
-              <span class="pill-chip">Firebase</span>
-              <span class="pill-chip">Docker</span>
-              <span class="pill-chip">LangGraph</span>
-              <span class="pill-chip" id="aboutLcPill">DSA (239+ LC)</span>
+            <div class="about-pills">
+              <span class="sketch-chip chip-blue">Flutter &amp; Dart</span>
+              <span class="sketch-chip chip-blue">AI/ML &amp; RAG</span>
+              <span class="sketch-chip">C++ &amp; STL</span>
+              <span class="sketch-chip">FastAPI &amp; PostgreSQL</span>
+              <span class="sketch-chip">Firebase</span>
+              <span class="sketch-chip">Docker</span>
+              <span class="sketch-chip">LangGraph</span>
+              <span class="sketch-chip" id="aboutLcPill">DSA (244+ LC)</span>
+            </div>
+
+            <!-- Playful jawadOS-inspired "Don't click" / Ambition note -->
+            <div class="note-callout">
+              <span class="note-hand-label">quick note →</span>
+              <p>Prefer honest build logs over buzzwords. Check the <a href="#blog" class="inline-ink-link">Blog</a> below for write-ups on how each system actually works — including the hard parts.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           MY JOURNEY SECTION (Interactive Milestone Tabs — munito.dev style)
+           MY JOURNEY (Interactive Timeline Tabs — munito.dev motion)
            ==================================================================== -->
-      <section class="section section-divider" id="journey">
+      <section class="section section-rule" id="journey">
         <div class="wrap">
-          <div class="section-head-row">
+          <div class="section-head">
             <div>
               <h2 class="section-marker">My Journey</h2>
-              <p class="section-desc">Key chapters from starting B.Tech M&amp;C to shipping apps, AI pipelines, and systems.</p>
+              <p class="section-desc">Chapters from joining NIT Jalandhar to shipping apps, AI systems, and open source.</p>
             </div>
+            <span class="hand-margin hide-mobile-xs">tap a chapter ↘</span>
           </div>
 
           <div class="timeline-shell">
@@ -329,46 +374,51 @@
               <div class="timeline-track" aria-hidden="true">
                 <div class="timeline-track-fill" id="timelineTrackFill"></div>
               </div>
-              <div class="timeline-tabs" role="tablist" aria-label="Journey timeline">
+              <div class="timeline-tabs" role="tablist" aria-label="Journey chapters">
                 <button type="button" class="timeline-tab active" role="tab" aria-selected="true" data-step="0">
-                  <span class="tab-dot"></span>
-                  <span class="tab-label">2025</span>
+                  <span class="tab-dot"></span><span class="tab-label">2025</span>
                 </button>
                 <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="1">
-                  <span class="tab-dot"></span>
-                  <span class="tab-label">Jan '26</span>
+                  <span class="tab-dot"></span><span class="tab-label">Jan '26</span>
                 </button>
                 <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="2">
-                  <span class="tab-dot"></span>
-                  <span class="tab-label">May '26</span>
+                  <span class="tab-dot"></span><span class="tab-label">May '26</span>
                 </button>
                 <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="3">
-                  <span class="tab-dot"></span>
-                  <span class="tab-label">Sep '26</span>
+                  <span class="tab-dot"></span><span class="tab-label">Sep '26</span>
                 </button>
                 <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="4">
-                  <span class="tab-dot"></span>
-                  <span class="tab-label">Now →</span>
+                  <span class="tab-dot"></span><span class="tab-label">Now →</span>
                 </button>
               </div>
             </div>
 
-            <div class="timeline-panel" id="timelinePanel" role="tabpanel" aria-live="polite">
-              <div class="timeline-big-num">
-                <span id="tlNumber">2025</span>
-                <small id="tlUnit">chapter 01</small>
+            <div class="timeline-panel os-window" id="timelinePanel" role="tabpanel" aria-live="polite">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title" id="tlFileTitle">notes/2025-foundations.md</span>
               </div>
-              <div class="timeline-content">
-                <div class="timeline-kicker" id="tlKicker">NIT Jalandhar · Foundations</div>
-                <h3 class="timeline-title" id="tlTitle">Started B.Tech in Mathematics &amp; Computing</h3>
-                <p class="timeline-body" id="tlBody">
-                  Joined NIT Jalandhar, built strong mathematical roots (Linear Algebra, Discrete Math, Probability), started C++ STL &amp; LeetCode problem solving, and earned a 9.02 CGPA (top 10% of the batch).
-                </p>
-                <div class="timeline-tags" id="tlTags">
-                  <span class="mono-tag">C++ STL</span>
-                  <span class="mono-tag">Python</span>
-                  <span class="mono-tag">9.02 CGPA</span>
-                  <span class="mono-tag">Discrete Math</span>
+              <div class="timeline-panel-body">
+                <div class="timeline-big-num">
+                  <span id="tlNumber">2025</span>
+                  <small id="tlUnit">chapter 01</small>
+                </div>
+                <div class="timeline-content">
+                  <div class="timeline-kicker" id="tlKicker">NIT Jalandhar · Foundations</div>
+                  <h3 class="timeline-title" id="tlTitle">Started B.Tech in Mathematics &amp; Computing</h3>
+                  <p class="timeline-body" id="tlBody">
+                    Joined NIT Jalandhar, built strong mathematical roots (Linear Algebra, Discrete Math, Probability), started C++ STL &amp; LeetCode problem solving, and earned a 9.02 CGPA (top 10% of the batch).
+                  </p>
+                  <div class="timeline-tags" id="tlTags">
+                    <span class="mono-tag">C++ STL</span>
+                    <span class="mono-tag">Python</span>
+                    <span class="mono-tag">9.02 CGPA</span>
+                    <span class="mono-tag">Discrete Math</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -377,55 +427,62 @@
       </section>
 
       <!-- ====================================================================
-           PROJECTS SECTION (Proof-of-Work Strip + 2-Col Live Sim Cards)
+           PROJECTS (Sketchy Window Cards + Blueprint Sims + Phase Progress)
            ==================================================================== -->
-      <section class="section section-divider" id="projects">
+      <section class="section section-rule" id="projects">
         <div class="wrap">
-          <div class="section-head-row">
+          <div class="section-head">
             <div>
               <h2 class="section-marker">Projects</h2>
-              <p class="section-desc">Interactive live simulations paired with honest build status and architecture deep dives.</p>
+              <p class="section-desc">Live hand-inked blueprint simulations, real phase progress, and deep-dive previews.</p>
             </div>
 
-            <div class="project-filters" role="group" aria-label="Filter projects">
+            <div class="filter-strip" role="group" aria-label="Filter projects">
               <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
-              <button type="button" class="filter-btn" data-filter="resume">Resume Core</button>
+              <button type="button" class="filter-btn" data-filter="resume">Core</button>
               <button type="button" class="filter-btn" data-filter="ai">AI &amp; ML</button>
-              <button type="button" class="filter-btn" data-filter="mobile">Mobile Apps</button>
-              <button type="button" class="filter-btn" data-filter="systems">C++ &amp; Systems</button>
+              <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
+              <button type="button" class="filter-btn" data-filter="systems">C++</button>
             </div>
           </div>
 
-          <!-- Aggregate Proof-of-Work Metrics Strip (munito.dev inspired) -->
+          <!-- Aggregate Proof-of-Work Metric Strip (munito.dev inspired) -->
           <div class="proof-strip">
             <div class="proof-item">
-              <strong class="proof-num" id="proofLcCount">239+</strong>
+              <strong class="proof-num" id="proofLcCount">244+</strong>
               <span class="proof-label">LeetCode DSA solved</span>
             </div>
             <div class="proof-item">
-              <strong class="proof-num" id="proofRepoCount">20</strong>
+              <strong class="proof-num" id="proofRepoCount">22</strong>
               <span class="proof-label">public GitHub repos</span>
             </div>
             <div class="proof-item">
               <strong class="proof-num">9.02</strong>
-              <span class="proof-label">CGPA at NIT Jalandhar</span>
+              <span class="proof-label">CGPA @ NIT Jalandhar</span>
             </div>
             <div class="proof-item">
               <strong class="proof-num">6</strong>
-              <span class="proof-label">featured builds &amp; sims</span>
+              <span class="proof-label">featured systems &amp; apps</span>
             </div>
           </div>
-          <p class="proof-footnote">Live stats auto-sync from GitHub &amp; LeetCode APIs (verified snapshots shown when offline). Click any project card to open its interactive preview window.</p>
+          <p class="proof-footnote">Live metrics sync from GitHub &amp; LeetCode APIs. Tap any window to open its interactive preview.</p>
 
-          <!-- 2-Column Project Cards Grid -->
           <div class="project-grid" id="projectGrid">
-
-            <!-- 01: Financial Intelligence & RAG Engine -->
-            <article class="project-card" data-category="resume ai systems" data-project-id="investintel">
-              <div class="card-media" data-project-trigger="investintel" role="button" tabindex="0" aria-label="Open preview for Financial Intelligence and RAG Engine">
+            <!-- 01: RAG Engine -->
+            <article class="project-card os-window" data-category="resume ai systems">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title">sim-01 · rag-engine</span>
+                <span class="os-window-chip chip-blue">100%</span>
+              </div>
+              <div class="card-media" data-project-trigger="investintel" role="button" tabindex="0" aria-label="Preview Financial Intelligence and RAG Engine">
                 <canvas class="project-specimen-canvas" data-anim="investintel"></canvas>
                 <div class="media-hud-top">
-                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 01 · RAG</span>
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> VECTOR SPACE</span>
                   <span class="hud-chip">k=5 chunks</span>
                 </div>
                 <div class="media-hud-bottom">
@@ -437,51 +494,39 @@
                 <div class="card-head">
                   <div>
                     <span class="card-kicker">AI / Backend · 2026</span>
-                    <h3 class="card-title">
-                      <a href="#" data-project-trigger="investintel">Financial Intelligence &amp; RAG Engine</a>
-                    </h3>
+                    <h3 class="card-title"><a href="#" data-project-trigger="investintel">Financial Intelligence &amp; RAG Engine</a></h3>
                   </div>
-                  <div class="phase-readout">
-                    <strong>100%</strong>
-                    <span>6 of 6 phases</span>
-                  </div>
+                  <span class="phase-mini">6/6 phases</span>
                 </div>
-                <p class="card-desc">
-                  Converts SEC 10-K/10-Q PDFs into structured Markdown, indexes disclosures for hybrid search, and extracts KPIs into PostgreSQL via FastAPI &amp; GPT-4o.
-                </p>
-                <div class="phase-bar" aria-label="6 of 6 phases completed">
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
+                <p class="card-desc">Converts SEC 10-K/10-Q PDFs into structured Markdown, runs hybrid BM25 + vector search, and extracts KPIs into PostgreSQL via FastAPI &amp; GPT-4o.</p>
+                <div class="phase-bar" aria-label="6 of 6 phases closed">
+                  <span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span>
                 </div>
                 <div class="card-tags">
-                  <span class="mono-tag">Python</span>
-                  <span class="mono-tag">FastAPI</span>
-                  <span class="mono-tag">Azure OpenAI</span>
-                  <span class="mono-tag">PostgreSQL</span>
-                  <span class="mono-tag">Docker</span>
+                  <span class="mono-tag">Python</span><span class="mono-tag">FastAPI</span><span class="mono-tag">Azure AI</span><span class="mono-tag">PostgreSQL</span><span class="mono-tag">Docker</span>
                 </div>
                 <div class="card-foot">
-                  <button type="button" class="card-action-primary" data-project-trigger="investintel">
-                    Open Preview
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </button>
-                  <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="card-action-link">
-                    GitHub ↗
-                  </a>
+                  <button type="button" class="card-action-primary" data-project-trigger="investintel">Inspect Window →</button>
+                  <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="card-action-link">GitHub ↗</a>
                 </div>
               </div>
             </article>
 
             <!-- 02: Exchange Matching Engine -->
-            <article class="project-card" data-category="resume systems" data-project-id="matching_engine">
-              <div class="card-media" data-project-trigger="matching_engine" role="button" tabindex="0" aria-label="Open preview for Exchange Matching Engine">
+            <article class="project-card os-window" data-category="resume systems">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title">sim-02 · l3-order-book</span>
+                <span class="os-window-chip chip-orange">WIP · 50%</span>
+              </div>
+              <div class="card-media" data-project-trigger="matching_engine" role="button" tabindex="0" aria-label="Preview Exchange Matching Engine">
                 <canvas class="project-specimen-canvas" data-anim="matching_engine"></canvas>
                 <div class="media-hud-top">
-                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 02 · L3 BOOK</span>
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> L3 BOOK</span>
                   <span class="hud-chip">FIFO PRIORITY</span>
                 </div>
                 <div class="media-hud-bottom">
@@ -493,51 +538,39 @@
                 <div class="card-head">
                   <div>
                     <span class="card-kicker">C++ / Systems · In Progress</span>
-                    <h3 class="card-title">
-                      <a href="#" data-project-trigger="matching_engine">Exchange Matching Engine</a>
-                    </h3>
+                    <h3 class="card-title"><a href="#" data-project-trigger="matching_engine">Exchange Matching Engine</a></h3>
                   </div>
-                  <div class="phase-readout">
-                    <strong>50%</strong>
-                    <span>3 of 6 phases</span>
-                  </div>
+                  <span class="phase-mini">3/6 phases</span>
                 </div>
-                <p class="card-desc">
-                  Modern C++ simulation of core exchange workflows: L3 order book management, price-time priority FIFO matching, and cache-conscious layouts.
-                </p>
-                <div class="phase-bar" aria-label="3 of 6 phases completed">
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg"></span>
-                  <span class="phase-seg"></span>
-                  <span class="phase-seg"></span>
+                <p class="card-desc">Modern C++ exchange simulation featuring L3 order-book management, price-time priority FIFO matching, and cache-conscious layouts.</p>
+                <div class="phase-bar" aria-label="3 of 6 phases closed">
+                  <span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg"></span><span class="phase-seg"></span><span class="phase-seg"></span>
                 </div>
                 <div class="card-tags">
-                  <span class="mono-tag">C++</span>
-                  <span class="mono-tag">STL</span>
-                  <span class="mono-tag">L3 Order Book</span>
-                  <span class="mono-tag">FIFO</span>
-                  <span class="mono-tag">CMake</span>
+                  <span class="mono-tag">C++</span><span class="mono-tag">STL</span><span class="mono-tag">Order Book</span><span class="mono-tag">FIFO</span><span class="mono-tag">CMake</span>
                 </div>
                 <div class="card-foot">
-                  <button type="button" class="card-action-primary" data-project-trigger="matching_engine">
-                    Open Preview
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </button>
-                  <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="card-action-link">
-                    GitHub ↗
-                  </a>
+                  <button type="button" class="card-action-primary" data-project-trigger="matching_engine">Inspect Window →</button>
+                  <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="card-action-link">GitHub ↗</a>
                 </div>
               </div>
             </article>
 
             <!-- 03: Sanjeevani -->
-            <article class="project-card" data-category="resume mobile" data-project-id="sanjeevani">
-              <div class="card-media" data-project-trigger="sanjeevani" role="button" tabindex="0" aria-label="Open preview for Sanjeevani Herbal Wellness App">
+            <article class="project-card os-window" data-category="resume mobile">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title">sim-03 · sanjeevani.app</span>
+                <span class="os-window-chip chip-blue">100%</span>
+              </div>
+              <div class="card-media" data-project-trigger="sanjeevani" role="button" tabindex="0" aria-label="Preview Sanjeevani Herbal Wellness App">
                 <canvas class="project-specimen-canvas" data-anim="sanjeevani"></canvas>
                 <div class="media-hud-top">
-                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 03 · K-GRAPH</span>
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> K-GRAPH</span>
                   <span class="hud-chip">Match: 98%</span>
                 </div>
                 <div class="media-hud-bottom">
@@ -549,104 +582,83 @@
                 <div class="card-head">
                   <div>
                     <span class="card-kicker">Mobile Dev · Jan–Feb 2026</span>
-                    <h3 class="card-title">
-                      <a href="#" data-project-trigger="sanjeevani">Sanjeevani — Herbal Wellness App</a>
-                    </h3>
+                    <h3 class="card-title"><a href="#" data-project-trigger="sanjeevani">Sanjeevani — Herbal Wellness App</a></h3>
                   </div>
-                  <div class="phase-readout">
-                    <strong>100%</strong>
-                    <span>5 of 5 phases</span>
-                  </div>
+                  <span class="phase-mini">5/5 phases</span>
                 </div>
-                <p class="card-desc">
-                  Cross-platform Flutter &amp; Material 3 app delivering symptom-based medicinal herb recommendations, Firebase Auth, profiles, and cart workflows.
-                </p>
-                <div class="phase-bar" aria-label="5 of 5 phases completed">
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
+                <p class="card-desc">Cross-platform Flutter &amp; Material 3 app delivering symptom-based herbal recommendations, Firebase Auth, profiles, and cart workflows.</p>
+                <div class="phase-bar" aria-label="5 of 5 phases closed">
+                  <span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span>
                 </div>
                 <div class="card-tags">
-                  <span class="mono-tag">Flutter</span>
-                  <span class="mono-tag">Dart</span>
-                  <span class="mono-tag">Firebase</span>
-                  <span class="mono-tag">Material 3</span>
-                  <span class="mono-tag">Android/iOS</span>
+                  <span class="mono-tag">Flutter</span><span class="mono-tag">Dart</span><span class="mono-tag">Firebase</span><span class="mono-tag">Material 3</span>
                 </div>
                 <div class="card-foot">
-                  <button type="button" class="card-action-primary" data-project-trigger="sanjeevani">
-                    Open Preview
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </button>
-                  <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="card-action-link">
-                    GitHub ↗
-                  </a>
+                  <button type="button" class="card-action-primary" data-project-trigger="sanjeevani">Inspect Window →</button>
+                  <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="card-action-link">GitHub ↗</a>
                 </div>
               </div>
             </article>
 
             <!-- 04: AstroTrack -->
-            <article class="project-card" data-category="mobile systems" data-project-id="astrotrack">
-              <div class="card-media" data-project-trigger="astrotrack" role="button" tabindex="0" aria-label="Open preview for AstroTrack Star Tracker">
+            <article class="project-card os-window" data-category="mobile systems">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title">sim-04 · astrotrack</span>
+                <span class="os-window-chip chip-blue">100%</span>
+              </div>
+              <div class="card-media" data-project-trigger="astrotrack" role="button" tabindex="0" aria-label="Preview AstroTrack Star Tracker">
                 <canvas class="project-specimen-canvas" data-anim="astrotrack"></canvas>
                 <div class="media-hud-top">
-                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 04 · CELESTIAL</span>
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> CELESTIAL</span>
                   <span class="hud-chip">Hipparcos J2000</span>
                 </div>
                 <div class="media-hud-bottom">
                   <span class="hud-chip">RA/Dec → Alt/Az</span>
-                  <span class="hud-chip hud-accent">60 FPS local</span>
+                  <span class="hud-chip hud-accent">Offline 60 FPS</span>
                 </div>
               </div>
               <div class="card-body">
                 <div class="card-head">
                   <div>
                     <span class="card-kicker">Applied Math / Mobile · Offline First</span>
-                    <h3 class="card-title">
-                      <a href="#" data-project-trigger="astrotrack">AstroTrack — Star Tracker Engine</a>
-                    </h3>
+                    <h3 class="card-title"><a href="#" data-project-trigger="astrotrack">AstroTrack — Star Tracker Engine</a></h3>
                   </div>
-                  <div class="phase-readout">
-                    <strong>100%</strong>
-                    <span>5 of 5 phases</span>
-                  </div>
+                  <span class="phase-mini">5/5 phases</span>
                 </div>
-                <p class="card-desc">
-                  Offline-first mobile astronomy engine transforming Hipparcos J2000 coordinates into real-time local Alt/Az positions via spherical trigonometry &amp; AR sensors.
-                </p>
-                <div class="phase-bar" aria-label="5 of 5 phases completed">
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
+                <p class="card-desc">Offline-first mobile astronomy engine transforming Hipparcos J2000 coordinates into real-time Alt/Az positions via spherical trig &amp; AR sensors.</p>
+                <div class="phase-bar" aria-label="5 of 5 phases closed">
+                  <span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span>
                 </div>
                 <div class="card-tags">
-                  <span class="mono-tag">Flutter</span>
-                  <span class="mono-tag">Dart</span>
-                  <span class="mono-tag">Spherical Trig</span>
-                  <span class="mono-tag">Hipparcos</span>
+                  <span class="mono-tag">Flutter</span><span class="mono-tag">Dart</span><span class="mono-tag">Spherical Trig</span><span class="mono-tag">Hipparcos</span>
                 </div>
                 <div class="card-foot">
-                  <button type="button" class="card-action-primary" data-project-trigger="astrotrack">
-                    Open Preview
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </button>
-                  <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="card-action-link">
-                    GitHub ↗
-                  </a>
+                  <button type="button" class="card-action-primary" data-project-trigger="astrotrack">Inspect Window →</button>
+                  <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="card-action-link">GitHub ↗</a>
                 </div>
               </div>
             </article>
 
-            <!-- 05: Autonomous Multi-Agent Team -->
-            <article class="project-card" data-category="ai" data-project-id="multiagent">
-              <div class="card-media" data-project-trigger="multiagent" role="button" tabindex="0" aria-label="Open preview for Autonomous Multi-Agent Engineering Team">
+            <!-- 05: Multi-Agent -->
+            <article class="project-card os-window" data-category="ai">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title">sim-05 · langgraph-team</span>
+                <span class="os-window-chip chip-blue">100%</span>
+              </div>
+              <div class="card-media" data-project-trigger="multiagent" role="button" tabindex="0" aria-label="Preview Multi-Agent Engineering Team">
                 <canvas class="project-specimen-canvas" data-anim="multiagent"></canvas>
                 <div class="media-hud-top">
-                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 05 · LANGGRAPH</span>
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> LANGGRAPH</span>
                   <span class="hud-chip">4 Agents</span>
                 </div>
                 <div class="media-hud-bottom">
@@ -658,48 +670,39 @@
                 <div class="card-head">
                   <div>
                     <span class="card-kicker">AI Agents · Flip the Switch Hackathon</span>
-                    <h3 class="card-title">
-                      <a href="#" data-project-trigger="multiagent">Multi-Agent Engineering Team</a>
-                    </h3>
+                    <h3 class="card-title"><a href="#" data-project-trigger="multiagent">Multi-Agent Engineering Team</a></h3>
                   </div>
-                  <div class="phase-readout">
-                    <strong>100%</strong>
-                    <span>4 of 4 phases</span>
-                  </div>
+                  <span class="phase-mini">4/4 phases</span>
                 </div>
-                <p class="card-desc">
-                  Autonomous AI developer collective (Planner, Coder, Reviewer, QA) coordinating over Telegram with LangGraph state machines and SQLite checkpointers.
-                </p>
-                <div class="phase-bar" aria-label="4 of 4 phases completed">
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
+                <p class="card-desc">Autonomous AI developer collective (Planner, Coder, Reviewer, QA) coordinating over Telegram with LangGraph &amp; SQLite checkpointers.</p>
+                <div class="phase-bar" aria-label="4 of 4 phases closed">
+                  <span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg filled"></span>
                 </div>
                 <div class="card-tags">
-                  <span class="mono-tag">Python</span>
-                  <span class="mono-tag">LangGraph</span>
-                  <span class="mono-tag">Switch Protocol</span>
-                  <span class="mono-tag">SQLite</span>
+                  <span class="mono-tag">Python</span><span class="mono-tag">LangGraph</span><span class="mono-tag">Switch</span><span class="mono-tag">SQLite</span>
                 </div>
                 <div class="card-foot">
-                  <button type="button" class="card-action-primary" data-project-trigger="multiagent">
-                    Open Preview
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </button>
-                  <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="card-action-link">
-                    GitHub ↗
-                  </a>
+                  <button type="button" class="card-action-primary" data-project-trigger="multiagent">Inspect Window →</button>
+                  <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="card-action-link">GitHub ↗</a>
                 </div>
               </div>
             </article>
 
-            <!-- 06: Aditya-L1 Solar Flare Forecasting -->
-            <article class="project-card" data-category="ai" data-project-id="aditya">
-              <div class="card-media" data-project-trigger="aditya" role="button" tabindex="0" aria-label="Open preview for Aditya-L1 Solar Flare Forecasting">
+            <!-- 06: Aditya-L1 -->
+            <article class="project-card os-window" data-category="ai">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span>
+                  <span class="t-dot t-yel"></span>
+                  <span class="t-dot t-grn"></span>
+                </div>
+                <span class="os-window-title">sim-06 · aditya-l1</span>
+                <span class="os-window-chip chip-orange">Research · 40%</span>
+              </div>
+              <div class="card-media" data-project-trigger="aditya" role="button" tabindex="0" aria-label="Preview Aditya-L1 Solar Flare Forecasting">
                 <canvas class="project-specimen-canvas" data-anim="aditya"></canvas>
                 <div class="media-hud-top">
-                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 06 · ADITYA-L1</span>
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> ADITYA-L1</span>
                   <span class="hud-chip">λ=0.1-0.8nm</span>
                 </div>
                 <div class="media-hud-bottom">
@@ -711,56 +714,108 @@
                 <div class="card-head">
                   <div>
                     <span class="card-kicker">ML Research · Space Science</span>
-                    <h3 class="card-title">
-                      <a href="#" data-project-trigger="aditya">Aditya-L1 Solar Flare Forecasting</a>
-                    </h3>
+                    <h3 class="card-title"><a href="#" data-project-trigger="aditya">Aditya-L1 Solar Flare Forecasting</a></h3>
                   </div>
-                  <div class="phase-readout">
-                    <strong>40%</strong>
-                    <span>2 of 5 phases</span>
-                  </div>
+                  <span class="phase-mini">2/5 phases</span>
                 </div>
-                <p class="card-desc">
-                  Deep learning research exploring solar flare nowcasting with temporal Transformers on multi-spectral X-ray data from ISRO's Aditya-L1 observatory.
-                </p>
-                <div class="phase-bar" aria-label="2 of 5 phases completed">
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg filled"></span>
-                  <span class="phase-seg"></span>
-                  <span class="phase-seg"></span>
-                  <span class="phase-seg"></span>
+                <p class="card-desc">Deep learning research exploring solar flare nowcasting with temporal Transformers on multi-spectral X-ray data from ISRO's Aditya-L1.</p>
+                <div class="phase-bar" aria-label="2 of 5 phases closed">
+                  <span class="phase-seg filled"></span><span class="phase-seg filled"></span><span class="phase-seg"></span><span class="phase-seg"></span><span class="phase-seg"></span>
                 </div>
                 <div class="card-tags">
-                  <span class="mono-tag">Python</span>
-                  <span class="mono-tag">Time-Series</span>
-                  <span class="mono-tag">Transformers</span>
-                  <span class="mono-tag">ISRO Data</span>
+                  <span class="mono-tag">Python</span><span class="mono-tag">Time-Series</span><span class="mono-tag">Transformers</span><span class="mono-tag">ISRO Data</span>
                 </div>
                 <div class="card-foot">
-                  <button type="button" class="card-action-primary" data-project-trigger="aditya">
-                    Open Preview
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </button>
-                  <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="card-action-link">
-                    GitHub ↗
-                  </a>
+                  <button type="button" class="card-action-primary" data-project-trigger="aditya">Inspect Window →</button>
+                  <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="card-action-link">GitHub ↗</a>
                 </div>
               </div>
             </article>
-
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           EXPERIENCE SECTION (Minimal Editorial Rows with Git Metadata)
+           BLOG & NOTES SECTION (NEW! munito.dev rows + jawadOS reader modal)
            ==================================================================== -->
-      <section class="section section-divider" id="experience">
+      <section class="section section-rule" id="blog">
         <div class="wrap">
-          <div class="section-head-row">
+          <div class="section-head">
+            <div>
+              <h2 class="section-marker">Blog &amp; Field Notes</h2>
+              <p class="section-desc">Short, honest write-ups on building RAG systems, C++ engines, math in mobile apps, and first-year lessons.</p>
+            </div>
+
+            <div class="filter-strip" role="group" aria-label="Filter blog posts">
+              <button type="button" class="blog-filter-btn active" data-blog-filter="all">All (4)</button>
+              <button type="button" class="blog-filter-btn" data-blog-filter="ai">AI</button>
+              <button type="button" class="blog-filter-btn" data-blog-filter="systems">Systems</button>
+              <button type="button" class="blog-filter-btn" data-blog-filter="mobile">Mobile</button>
+              <button type="button" class="blog-filter-btn" data-blog-filter="notes">Notes</button>
+            </div>
+          </div>
+
+          <div class="blog-list" id="blogList">
+            <article class="blog-row" data-blog-cat="ai" data-blog-trigger="rag-sec" role="button" tabindex="0">
+              <div class="blog-meta">
+                <span class="blog-date">Nov 2026</span>
+                <span class="sketch-chip chip-blue">AI / Backend</span>
+              </div>
+              <div class="blog-main">
+                <h3 class="blog-title">Building a Hybrid RAG Pipeline for SEC 10-K Filings</h3>
+                <p class="blog-excerpt">Why naive PDF text extraction wrecks financial tables — and how PyMuPDF4LLM, BM25 + vector retrieval, and PostgreSQL keep answers grounded.</p>
+              </div>
+              <div class="blog-arrow" aria-hidden="true">↗</div>
+            </article>
+
+            <article class="blog-row" data-blog-cat="systems" data-blog-trigger="cpp-orderbook" role="button" tabindex="0">
+              <div class="blog-meta">
+                <span class="blog-date">Oct 2026</span>
+                <span class="sketch-chip chip-orange">Systems</span>
+              </div>
+              <div class="blog-main">
+                <h3 class="blog-title">Why I'm Building an L3 Order Book in Modern C++</h3>
+                <p class="blog-excerpt">Price-time priority FIFO queues, memory layout trade-offs, and why I refuse to publish latency numbers until they are properly benchmarked.</p>
+              </div>
+              <div class="blog-arrow" aria-hidden="true">↗</div>
+            </article>
+
+            <article class="blog-row" data-blog-cat="mobile" data-blog-trigger="astrotrack-math" role="button" tabindex="0">
+              <div class="blog-meta">
+                <span class="blog-date">Aug 2026</span>
+                <span class="sketch-chip">Mobile / Math</span>
+              </div>
+              <div class="blog-main">
+                <h3 class="blog-title">Offline Spherical Trigonometry in Flutter (AstroTrack)</h3>
+                <p class="blog-excerpt">Converting Hipparcos J2000 right ascension &amp; declination into live local Altitude/Azimuth coordinates using pure Dart and phone sensors.</p>
+              </div>
+              <div class="blog-arrow" aria-hidden="true">↗</div>
+            </article>
+
+            <article class="blog-row" data-blog-cat="notes" data-blog-trigger="first-year-lessons" role="button" tabindex="0">
+              <div class="blog-meta">
+                <span class="blog-date">Jun 2026</span>
+                <span class="sketch-chip">Notes</span>
+              </div>
+              <div class="blog-main">
+                <h3 class="blog-title">What GSSoC, Campus Node &amp; Hackathons Taught Me Early</h3>
+                <p class="blog-excerpt">Shipping imperfect v1s, learning to love code reviews, coordinating autonomous agents at Flip the Switch, and placing Top 10 at BIS.</p>
+              </div>
+              <div class="blog-arrow" aria-hidden="true">↗</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           EXPERIENCE (Clean Git-Log Rows)
+           ==================================================================== -->
+      <section class="section section-rule" id="experience">
+        <div class="wrap">
+          <div class="section-head">
             <div>
               <h2 class="section-marker">Experience</h2>
-              <p class="section-desc">Campus engineering and open-source contribution workflows.</p>
+              <p class="section-desc">Campus software engineering and open-source collaboration.</p>
             </div>
           </div>
 
@@ -778,7 +833,7 @@
                   <li>Designing application workflows and features for managing campus events, organizers, and event information.</li>
                 </ul>
               </div>
-              <div class="exp-hash">7f8c21a</div>
+              <span class="exp-hash">7f8c21a</span>
             </article>
 
             <article class="exp-row">
@@ -793,36 +848,35 @@
                   <li>Collaborated with mentors and developers through Git/GitHub; resolved issues and implemented feature enhancements within code-review workflows.</li>
                 </ul>
               </div>
-              <div class="exp-hash">9e3b4d2</div>
+              <span class="exp-hash">9e3b4d2</span>
             </article>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           EDUCATION & LIVE TELEMETRY (LeetCode + GitHub)
+           EDUCATION & LIVE CODING TELEMETRY
            ==================================================================== -->
-      <section class="section section-divider" id="education">
+      <section class="section section-rule" id="education">
         <div class="wrap">
-          <div class="section-head-row">
+          <div class="section-head">
             <div>
               <h2 class="section-marker">Education &amp; Live Activity</h2>
-              <p class="section-desc">Academic credentials and real-time coding telemetry from LeetCode &amp; GitHub.</p>
+              <p class="section-desc">Academic credentials and real-time coding telemetry synced from LeetCode &amp; GitHub.</p>
             </div>
           </div>
 
-          <!-- Education Feature Row -->
-          <div class="edu-banner">
+          <div class="edu-banner os-window">
             <div class="edu-left">
               <div class="edu-badges">
-                <span class="pill-chip pill-blue">2025 – 2029</span>
-                <span class="pill-chip pill-green">9.02 CGPA · Top 10%</span>
+                <span class="sketch-chip chip-blue">2025 – 2029</span>
+                <span class="sketch-chip chip-green">9.02 CGPA · Top 10%</span>
               </div>
               <h3>National Institute of Technology (NIT), Jalandhar</h3>
               <p>B.Tech in Mathematics &amp; Computing · Jalandhar, Punjab, India</p>
             </div>
             <div class="edu-coursework">
-              <span class="mono-tag">Data Structures &amp; Algorithms</span>
+              <span class="mono-tag">DSA</span>
               <span class="mono-tag">Machine Learning</span>
               <span class="mono-tag">Linear Algebra</span>
               <span class="mono-tag">Discrete Math</span>
@@ -831,330 +885,255 @@
             </div>
           </div>
 
-          <!-- Live Telemetry Bento -->
           <div class="telemetry-grid">
-            <!-- LeetCode Live Card -->
-            <div class="telemetry-card">
-              <div class="telemetry-head">
-                <div class="telemetry-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                  <span>LeetCode <strong>@sujal01go</strong></span>
+            <!-- LeetCode Card -->
+            <div class="telemetry-card os-window">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span><span class="t-dot t-yel"></span><span class="t-dot t-grn"></span>
                 </div>
+                <span class="os-window-title">leetcode · @sujal01go</span>
                 <span class="live-tag"><span class="status-dot"></span> LIVE</span>
               </div>
-
-              <div class="lc-hero">
-                <div>
-                  <div class="big-stat" id="lcTotalSolved">239</div>
-                  <div class="stat-sub">problems solved</div>
+              <div class="telemetry-body">
+                <div class="lc-hero">
+                  <div>
+                    <div class="big-stat" id="lcTotalSolved">244</div>
+                    <div class="stat-sub">problems solved</div>
+                  </div>
+                  <div class="lc-acc">
+                    <strong id="lcAcceptance">72.5%</strong>
+                    <span>acceptance rate</span>
+                  </div>
                 </div>
-                <div class="lc-acc">
-                  <strong id="lcAcceptance">72.7%</strong>
-                  <span>acceptance rate</span>
+                <div class="lc-bar">
+                  <span class="lc-seg lc-easy" style="width:42.7%"></span>
+                  <span class="lc-seg lc-med" style="width:52.3%"></span>
+                  <span class="lc-seg lc-hard" style="width:5.0%"></span>
                 </div>
+                <div class="lc-diffs">
+                  <div class="diff-pill"><span class="dot easy"></span> Easy <strong id="lcEasyCount">102</strong></div>
+                  <div class="diff-pill"><span class="dot med"></span> Med <strong id="lcMediumCount">125</strong></div>
+                  <div class="diff-pill"><span class="dot hard"></span> Hard <strong id="lcHardCount">12</strong></div>
+                </div>
+                <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="telemetry-link">View LeetCode Profile ↗</a>
               </div>
-
-              <div class="lc-bar" aria-label="LeetCode difficulty distribution">
-                <span class="lc-seg lc-easy" style="width: 42.7%;" title="Easy: 102"></span>
-                <span class="lc-seg lc-med" style="width: 52.3%;" title="Medium: 125"></span>
-                <span class="lc-seg lc-hard" style="width: 5.0%;" title="Hard: 12"></span>
-              </div>
-
-              <div class="lc-diffs">
-                <div class="diff-pill"><span class="dot easy"></span> Easy <strong id="lcEasyCount">102</strong></div>
-                <div class="diff-pill"><span class="dot med"></span> Medium <strong id="lcMediumCount">125</strong></div>
-                <div class="diff-pill"><span class="dot hard"></span> Hard <strong id="lcHardCount">12</strong></div>
-              </div>
-
-              <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="telemetry-link">
-                View LeetCode Profile ↗
-              </a>
             </div>
 
-            <!-- GitHub Live Card -->
-            <div class="telemetry-card">
-              <div class="telemetry-head">
-                <div class="telemetry-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GitHub <strong>@Sujal01go</strong></span>
+            <!-- GitHub Card -->
+            <div class="telemetry-card os-window">
+              <div class="os-window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="t-dot t-red"></span><span class="t-dot t-yel"></span><span class="t-dot t-grn"></span>
                 </div>
+                <span class="os-window-title">github · @Sujal01go</span>
                 <span class="live-tag"><span class="status-dot"></span> LIVE</span>
               </div>
-
-              <div class="gh-mini-stats">
-                <div><strong id="ghRepoCount">20</strong><span>repos</span></div>
-                <div><strong id="ghStarCount">13</strong><span>stars</span></div>
-                <div><strong id="ghFollowersCount">6</strong><span>followers</span></div>
-                <div><strong>C++ / Py</strong><span>top langs</span></div>
+              <div class="telemetry-body">
+                <div class="gh-mini-stats">
+                  <div><strong id="ghRepoCount">22</strong><span>repos</span></div>
+                  <div><strong id="ghStarCount">13</strong><span>stars</span></div>
+                  <div><strong id="ghFollowersCount">6</strong><span>followers</span></div>
+                  <div><strong>C++/Py</strong><span>langs</span></div>
+                </div>
+                <div class="gh-heatmap-wrap">
+                  <img src="https://ghchart.rshah.org/2563eb/Sujal01go" alt="GitHub contribution heatmap for Sujal01go" class="gh-heatmap" loading="lazy">
+                </div>
+                <div class="gh-repos" id="ghRecentRepos">
+                  <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="repo-chip"><span>star-tracker</span><small>Dart</small></a>
+                  <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="repo-chip"><span>AI-Invester-intelligence-platform</span><small>Python</small></a>
+                  <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="repo-chip"><span>switch-hackathon</span><small>Python</small></a>
+                  <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="repo-chip"><span>sanjeevani</span><small>Dart</small></a>
+                </div>
+                <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="telemetry-link">Explore All Repositories ↗</a>
               </div>
-
-              <div class="gh-heatmap-wrap">
-                <img src="https://ghchart.rshah.org/3b82f6/Sujal01go" alt="GitHub contribution heatmap for Sujal01go" class="gh-heatmap" loading="lazy">
-              </div>
-
-              <div class="gh-repos" id="ghRecentRepos">
-                <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="repo-chip">
-                  <span>star-tracker</span><small>Dart</small>
-                </a>
-                <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="repo-chip">
-                  <span>AI-Invester-intelligence-platform</span><small>Python</small>
-                </a>
-                <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="repo-chip">
-                  <span>switch-hackathon</span><small>Python</small>
-                </a>
-                <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="repo-chip">
-                  <span>sanjeevani</span><small>Dart</small>
-                </a>
-              </div>
-
-              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="telemetry-link">
-                Explore All Repositories ↗
-              </a>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           SKILLS TOOLBOX (Compact Bento — jawadOS /uses inspired)
+           TOOLBOX & RECOGNITION
            ==================================================================== -->
-      <section class="section section-divider" id="skills">
+      <section class="section section-rule" id="skills">
         <div class="wrap">
-          <div class="section-head-row">
+          <div class="section-head">
             <div>
-              <h2 class="section-marker">Toolbox &amp; Skills</h2>
-              <p class="section-desc">Languages, frameworks, and tools I actually ship with.</p>
+              <h2 class="section-marker">Toolbox &amp; Recognition</h2>
+              <p class="section-desc">Tools I ship with, plus certifications &amp; hackathon highlights.</p>
             </div>
           </div>
 
           <div class="skills-grid">
-            <div class="skill-card skill-card-featured">
-              <div class="skill-card-head">
-                <span class="skill-idx">01</span>
-                <h3>Mobile &amp; App Dev</h3>
-              </div>
+            <div class="skill-card sketch-box">
+              <div class="skill-card-head"><span class="skill-idx">01</span><h3>Mobile &amp; App Dev</h3></div>
               <div class="skill-pills">
-                <span class="pill-chip pill-blue">Flutter</span>
-                <span class="pill-chip pill-blue">Dart</span>
-                <span class="pill-chip pill-blue">Firebase</span>
-                <span class="pill-chip">Material 3</span>
-                <span class="pill-chip">Offline-First</span>
-                <span class="pill-chip">Sensor Fusion</span>
-                <span class="pill-chip">Android / iOS / Web</span>
+                <span class="sketch-chip chip-blue">Flutter</span>
+                <span class="sketch-chip chip-blue">Dart</span>
+                <span class="sketch-chip chip-blue">Firebase</span>
+                <span class="sketch-chip">Material 3</span>
+                <span class="sketch-chip">Offline-First</span>
+                <span class="sketch-chip">Sensors</span>
               </div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-idx">02</span>
-                <h3>Languages</h3>
-              </div>
+            <div class="skill-card sketch-box">
+              <div class="skill-card-head"><span class="skill-idx">02</span><h3>Languages</h3></div>
               <div class="skill-pills">
-                <span class="pill-chip pill-blue">C++</span>
-                <span class="pill-chip pill-blue">Python</span>
-                <span class="pill-chip">Dart</span>
-                <span class="pill-chip">Java</span>
-                <span class="pill-chip">C</span>
-                <span class="pill-chip">SQL</span>
+                <span class="sketch-chip chip-blue">C++</span>
+                <span class="sketch-chip chip-blue">Python</span>
+                <span class="sketch-chip">Dart</span>
+                <span class="sketch-chip">Java</span>
+                <span class="sketch-chip">C</span>
+                <span class="sketch-chip">SQL</span>
               </div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-idx">03</span>
-                <h3>AI &amp; Machine Learning</h3>
-              </div>
+            <div class="skill-card sketch-box">
+              <div class="skill-card-head"><span class="skill-idx">03</span><h3>AI &amp; ML</h3></div>
               <div class="skill-pills">
-                <span class="pill-chip pill-blue">RAG &amp; Embeddings</span>
-                <span class="pill-chip pill-blue">LangGraph Agents</span>
-                <span class="pill-chip">Fine-Tuning</span>
-                <span class="pill-chip">Transformers</span>
-                <span class="pill-chip">TensorFlow</span>
-                <span class="pill-chip">Semantic Chunking</span>
+                <span class="sketch-chip chip-blue">RAG</span>
+                <span class="sketch-chip chip-blue">LangGraph</span>
+                <span class="sketch-chip">Fine-Tuning</span>
+                <span class="sketch-chip">Transformers</span>
+                <span class="sketch-chip">TensorFlow</span>
               </div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-idx">04</span>
-                <h3>Backend &amp; Cloud</h3>
-              </div>
+            <div class="skill-card sketch-box">
+              <div class="skill-card-head"><span class="skill-idx">04</span><h3>Backend &amp; Cloud</h3></div>
               <div class="skill-pills">
-                <span class="pill-chip pill-blue">FastAPI</span>
-                <span class="pill-chip">REST APIs</span>
-                <span class="pill-chip">PostgreSQL</span>
-                <span class="pill-chip">Docker</span>
-                <span class="pill-chip">SQLAlchemy</span>
-                <span class="pill-chip">Azure AI</span>
-                <span class="pill-chip">AWS (S3, EC2)</span>
+                <span class="sketch-chip chip-blue">FastAPI</span>
+                <span class="sketch-chip">PostgreSQL</span>
+                <span class="sketch-chip">Docker</span>
+                <span class="sketch-chip">SQLAlchemy</span>
+                <span class="sketch-chip">Azure AI</span>
+                <span class="sketch-chip">AWS</span>
               </div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-idx">05</span>
-                <h3>Core CS &amp; DSA</h3>
-              </div>
+            <div class="skill-card sketch-box">
+              <div class="skill-card-head"><span class="skill-idx">05</span><h3>Core CS &amp; DSA</h3></div>
               <div class="skill-pills">
-                <span class="pill-chip pill-blue">Data Structures</span>
-                <span class="pill-chip">Algorithms</span>
-                <span class="pill-chip">C++ STL</span>
-                <span class="pill-chip">OOP</span>
-                <span class="pill-chip">Dynamic Programming</span>
-                <span class="pill-chip">Graphs &amp; Trees</span>
+                <span class="sketch-chip chip-blue">Data Structures</span>
+                <span class="sketch-chip">Algorithms</span>
+                <span class="sketch-chip">C++ STL</span>
+                <span class="sketch-chip">OOP</span>
+                <span class="sketch-chip">DP &amp; Graphs</span>
               </div>
             </div>
-
-            <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-idx">06</span>
-                <h3>Workflow &amp; Tools</h3>
-              </div>
+            <div class="skill-card sketch-box">
+              <div class="skill-card-head"><span class="skill-idx">06</span><h3>Tools</h3></div>
               <div class="skill-pills">
-                <span class="pill-chip">Git &amp; GitHub</span>
-                <span class="pill-chip">GitHub Actions</span>
-                <span class="pill-chip">Android Studio</span>
-                <span class="pill-chip">VS Code</span>
-                <span class="pill-chip">Linux / Bash</span>
-                <span class="pill-chip">CMake</span>
-                <span class="pill-chip">Postman</span>
+                <span class="sketch-chip">Git &amp; GitHub</span>
+                <span class="sketch-chip">Actions CI/CD</span>
+                <span class="sketch-chip">Android Studio</span>
+                <span class="sketch-chip">VS Code</span>
+                <span class="sketch-chip">Linux / CMake</span>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ====================================================================
-           CERTIFICATIONS & RECOGNITION
-           ==================================================================== -->
-      <section class="section section-divider" id="certifications">
-        <div class="wrap">
-          <div class="section-head-row">
-            <div>
-              <h2 class="section-marker">Recognition</h2>
-              <p class="section-desc">Certifications, hackathons, and campus leadership.</p>
-            </div>
-          </div>
-
+          <!-- Recognition Rows -->
           <div class="rec-grid">
             <article class="rec-row">
               <span class="rec-year">Sep 2026</span>
               <div>
                 <h3>AI/ML for Geodata Analytics</h3>
-                <p>Indian Institute of Remote Sensing (IIRS), ISRO — applying AI/ML models to geospatial analytics.</p>
+                <p>Indian Institute of Remote Sensing (IIRS), ISRO — geospatial AI/ML certification.</p>
               </div>
-              <span class="pill-chip">Cert</span>
+              <span class="sketch-chip">Cert</span>
             </article>
-
             <article class="rec-row">
               <span class="rec-year">Nov 2026</span>
               <div>
                 <h3>Cyber Job Simulation</h3>
-                <p>Deloitte — hands-on simulation covering practical, role-oriented cybersecurity engineering workflows.</p>
+                <p>Deloitte — practical, role-oriented cybersecurity engineering simulation.</p>
               </div>
-              <span class="pill-chip">Cert</span>
+              <span class="sketch-chip">Cert</span>
             </article>
-
             <article class="rec-row">
               <span class="rec-year">National</span>
               <div>
                 <h3>Top 10 Team — BIS Innovation Hackathon</h3>
-                <p>Bureau of Indian Standards — ranked top 10 nationwide architecting automated standards-compliance workflows.</p>
+                <p>Bureau of Indian Standards — ranked top 10 nationwide for automated standards workflows.</p>
               </div>
-              <span class="pill-chip pill-blue">Top 10</span>
+              <span class="sketch-chip chip-orange">Top 10</span>
             </article>
-
             <article class="rec-row">
               <span class="rec-year">NITJ</span>
               <div>
                 <h3>Organizing Team Member — Utkansh Fest</h3>
-                <p>Supported event coordination, logistics, and campus management for NIT Jalandhar's flagship annual festival.</p>
+                <p>Supported event coordination &amp; management for NIT Jalandhar's annual cultural festival.</p>
               </div>
-              <span class="pill-chip">Campus</span>
+              <span class="sketch-chip">Campus</span>
             </article>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           TERMINAL FAQ (munito.dev signature component)
+           TERMINAL FAQ (munito.dev prompt style + jawadOS ink frames)
            ==================================================================== -->
-      <section class="section section-divider" id="faq">
+      <section class="section section-rule" id="faq">
         <div class="wrap split-sticky">
           <div class="sticky-col">
             <h2 class="section-marker">FAQ</h2>
             <p class="section-desc">Quick answers recruiters and collaborators usually ask.</p>
+            <span class="hand-margin">no fluff, just real answers ↘</span>
           </div>
 
           <div class="faq-stack">
             <article class="term-card">
               <div class="term-head">$ What roles are you looking for?</div>
-              <div class="term-body">
-                Software Engineering, Mobile App Development (Flutter/Dart), Backend / AI-ML, or C++ Systems internships for Summer 2027 — remote or on-site.
-              </div>
+              <div class="term-body">Software Engineering, Mobile App Dev (Flutter/Dart), Backend / AI-ML, or C++ Systems internships for Summer 2027 — remote or on-site.</div>
             </article>
-
             <article class="term-card">
-              <div class="term-head">$ What is your go-to tech stack?</div>
-              <div class="term-body">
-                Flutter &amp; Dart + Firebase for cross-platform apps; Python, FastAPI, PostgreSQL &amp; Azure/LangGraph for AI &amp; backend services; modern C++ (STL + CMake) for systems &amp; DSA.
-              </div>
+              <div class="term-head">$ What is your favorite stack to ship with?</div>
+              <div class="term-body">Flutter &amp; Dart + Firebase for cross-platform apps; Python, FastAPI, PostgreSQL &amp; LangGraph for AI/backend; modern C++ (STL + CMake) for systems &amp; DSA.</div>
             </article>
-
             <article class="term-card">
               <div class="term-head">$ Why is the Exchange Matching Engine at 50%?</div>
-              <div class="term-body">
-                Because I prefer honest progress over hype. Core order intake and FIFO matching are underway — latency numbers and benchmark claims stay omitted until properly measured and verified.
-              </div>
+              <div class="term-body">Honest build-in-public progress. Order intake and FIFO matching are underway — latency numbers stay omitted until benchmarked properly.</div>
             </article>
-
             <article class="term-card">
-              <div class="term-head">$ Are you open to collaborations or hackathons?</div>
-              <div class="term-body">
-                Always. Especially anything combining mobile UX, applied AI agents, or mathematical/systems problems. Reach out anytime!
-              </div>
+              <div class="term-head">$ Open to hackathons or collabs?</div>
+              <div class="term-body">Always — especially projects blending mobile UX, applied AI agents, or mathematical/systems ideas.</div>
             </article>
-
             <article class="term-card">
-              <div class="term-head">$ Location &amp; availability?</div>
-              <div class="term-body">
-                Based in Jalandhar, India (IST, UTC+5:30). Currently in B.Tech Mathematics &amp; Computing at NIT Jalandhar (Class of 2029). <span class="term-cursor" aria-hidden="true"></span>
-              </div>
+              <div class="term-head">$ Location &amp; timezone?</div>
+              <div class="term-body">Jalandhar, India (IST, UTC+5:30). B.Tech Mathematics &amp; Computing @ NIT Jalandhar (Class of 2029). <span class="term-cursor" aria-hidden="true"></span></div>
             </article>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           CLOSING CTA (High-whitespace editorial block — munito.dev style)
+           CLOSING CTA (munito.dev spacious typography + inked wave edge)
            ==================================================================== -->
       <section class="section closing-cta" id="contact">
         <div class="wrap">
-          <p class="cta-hand hand-note">Got an idea, role, or hackathon team?</p>
+          <p class="cta-hand">Got an idea, role, or hackathon team?</p>
           <h2 class="cta-headline">Shall we build<br>something?</h2>
           <a href="mailto:sg127952@gmail.com" class="cta-email">
             <span>sg127952@gmail.com</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
           </a>
-          <p class="cta-sub">I'm open to internships, open-source collaborations, and good engineering conversations.</p>
+          <p class="cta-sub">Open to internships, open-source collaborations, and good engineering conversations.</p>
         </div>
 
-        <!-- Subtle footer wave horizon -->
         <div class="wave-horizon wave-footer" aria-hidden="true">
-          <svg viewBox="0 0 1440 100" preserveAspectRatio="none" class="wave-svg">
-            <path class="wave-footer-path" d="M0,56 C220,16 440,86 720,46 C1000,8 1220,74 1440,38 L1440,100 L0,100 Z"></path>
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="wave-svg">
+            <path class="wave-footer-path" d="M0,48 C240,10 480,82 720,44 C960,6 1200,72 1440,36 L1440,90 L0,90 Z"/>
+            <path class="wave-ink-stroke" d="M0,48 C240,10 480,82 720,44 C960,6 1200,72 1440,36"/>
           </svg>
         </div>
       </section>
 
       <!-- ====================================================================
-           UTILITY FOOTER (Copy pills + Quick message + Live IST + Visitors)
+           UTILITY FOOTER (Circular Real Photo + Copy Pills + IST Clock)
            ==================================================================== -->
       <footer class="site-footer">
         <div class="wrap">
           <div class="footer-top">
             <div class="footer-id">
-              <div class="footer-avatar" aria-hidden="true">SK</div>
+              <img src="assets/images/sujal.jpg" alt="Sujal Kumar" class="footer-avatar-img" width="64" height="64">
               <div>
                 <h2 class="footer-title">Let's work together</h2>
                 <p class="footer-subtitle">Sujal Kumar · Mathematics &amp; Computing · NIT Jalandhar</p>
@@ -1172,7 +1151,7 @@
                 <strong>+91-7858040272</strong>
                 <span class="pill-action-icon">Call</span>
               </a>
-              <button type="button" class="pill-action pill-action-accent" id="openMessageBtn">
+              <button type="button" class="pill-action pill-action-ink" id="openMessageBtn">
                 <span class="pill-action-label">Message</span>
                 <strong>Send a quick note</strong>
                 <span class="pill-action-icon">Open form ↗</span>
@@ -1180,8 +1159,11 @@
             </div>
           </div>
 
-          <!-- Expandable Inline Quick Message Form -->
-          <div class="message-drawer" id="messageDrawer" hidden>
+          <div class="message-drawer os-window" id="messageDrawer" hidden>
+            <div class="os-window-bar">
+              <div class="traffic-lights" aria-hidden="true"><span class="t-dot t-red"></span><span class="t-dot t-yel"></span><span class="t-dot t-grn"></span></div>
+              <span class="os-window-title">Mail — New Message</span>
+            </div>
             <form id="contactForm" class="message-form">
               <div class="form-row">
                 <div class="form-field">
@@ -1195,33 +1177,30 @@
               </div>
               <div class="form-field">
                 <label for="msgBody">Message</label>
-                <textarea id="msgBody" name="message" rows="3" required placeholder="Hi Sujal, I saw your portfolio and wanted to chat about..."></textarea>
+                <textarea id="msgBody" name="message" rows="3" required placeholder="Hi Sujal, I checked out sujalOS and wanted to talk about..."></textarea>
               </div>
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Send via Email Client ↗</button>
-                <button type="button" class="btn btn-ghost" id="closeMessageBtn">Cancel</button>
+                <button type="submit" class="btn btn-ink">Send via Email Client ↗</button>
+                <button type="button" class="btn btn-paper" id="closeMessageBtn">Cancel</button>
               </div>
             </form>
           </div>
 
-          <!-- Social & Resume Pills -->
           <div class="footer-links-row">
             <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="footer-pill">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="footer-pill">LinkedIn ↗</a>
             <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="footer-pill">LeetCode ↗</a>
-            <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="footer-pill footer-pill-accent">Download Résumé (PDF) ↓</a>
-            <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="footer-pill">View Web Résumé ↗</a>
+            <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="footer-pill footer-pill-accent">Download Résumé ↓</a>
+            <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="footer-pill">Web Résumé ↗</a>
           </div>
 
-          <!-- Bottom Bar -->
           <div class="footer-bottom">
-            <p class="footer-copy">© 2026 Sujal Kumar · Built with craft in Jalandhar, India</p>
+            <p class="footer-copy">© 2026 Sujal Kumar · Hand-inked in Jalandhar, India</p>
             <div class="footer-meta">
-              <span class="meta-clock">Local time <strong id="footerLocalTime">--:--:-- IST</strong></span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-              <span class="visitor-wrap" id="visitorWrap">
-                <span>Visits</span>
-                <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&amp;label=views&amp;labelColor=%23181c26&amp;countColor=%233b82f6&amp;style=flat" alt="Live Visitor Count" class="visitor-badge-img" height="18" loading="lazy" onerror="var w=document.getElementById('visitorWrap');if(w)w.style.display='none';">
+              <span>Local time <strong id="footerLocalTime">--:--:-- IST</strong></span>
+              <span id="visitorWrap" class="visitor-wrap">
+                · Views
+                <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&amp;label=views&amp;labelColor=%23121212&amp;countColor=%232563eb&amp;style=flat" alt="Views" class="visitor-badge-img" height="18" loading="lazy" onerror="var w=document.getElementById('visitorWrap');if(w)w.style.display='none';">
               </span>
             </div>
           </div>
@@ -1231,71 +1210,61 @@
   </main>
 
   <!-- ========================================================================
-       FLOATING BOTTOM QUICK-DOCK (Desktop magnification + Mobile thumb bar)
+       SKETCHY BOTTOM MAGNIFICATION DOCK (jawadOS dock + mobile thumb bar)
        ======================================================================== -->
   <nav class="floating-dock" id="floatingDock" aria-label="Quick navigation dock">
     <a href="#home" class="dock-item active" data-tooltip="Home" aria-label="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Home</span>
     </a>
     <a href="#about" class="dock-item dock-desktop-only" data-tooltip="About" aria-label="About">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 1 0-16 0"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
       <span>About</span>
     </a>
     <a href="#projects" class="dock-item" data-tooltip="Projects" aria-label="Projects">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       <span>Work</span>
     </a>
+    <a href="#blog" class="dock-item" data-tooltip="Blog" aria-label="Blog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Blog</span>
+    </a>
     <button type="button" class="dock-item" id="dockSearchBtn" data-tooltip="Search (⌘K)" aria-label="Search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span>Search</span>
     </button>
-    <a href="#experience" class="dock-item dock-desktop-only" data-tooltip="Experience" aria-label="Experience">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
-      <span>Exp</span>
-    </a>
-    <a href="#skills" class="dock-item dock-mobile-only" data-tooltip="Skills" aria-label="Skills">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-      <span>Skills</span>
-    </a>
     <a href="#contact" class="dock-item" data-tooltip="Contact" aria-label="Contact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       <span>Contact</span>
     </a>
     <span class="dock-divider dock-desktop-only" aria-hidden="true"></span>
-    <button type="button" class="dock-item dock-desktop-only" id="dockDrawBtn" data-tooltip="Sketch mode" aria-label="Sketch mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    <button type="button" class="dock-item dock-desktop-only" id="dockDrawBtn" data-tooltip="Ink Pen" aria-label="Ink pen draw tool">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       <span>Draw</span>
     </button>
-    <button type="button" class="dock-item dock-desktop-only" id="dockThemeBtn" data-tooltip="Toggle theme" aria-label="Toggle theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <button type="button" class="dock-item dock-desktop-only" id="dockThemeBtn" data-tooltip="Paper / Night" aria-label="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <span>Theme</span>
     </button>
   </nav>
 
   <!-- ========================================================================
-       OS-STYLE PROJECT PREVIEW WINDOW MODAL (jawadOS Preview inspired)
+       OS PREVIEW MODAL (Shared sleek sketchy window for Projects & Blog!)
        ======================================================================== -->
-  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalWindowTitle">
-    <div class="modal-window">
-      <div class="modal-chrome">
-        <div class="window-dots" aria-hidden="true">
-          <button type="button" class="w-dot w-close" id="modalDotClose" aria-label="Close"></button>
-          <span class="w-dot w-min"></span>
-          <span class="w-dot w-max"></span>
+  <div class="modal-overlay" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalWindowTitle">
+    <div class="modal-window os-window">
+      <div class="os-window-bar">
+        <div class="traffic-lights">
+          <button type="button" class="t-dot t-red" id="modalDotClose" aria-label="Close window"></button>
+          <span class="t-dot t-yel" aria-hidden="true"></span>
+          <span class="t-dot t-grn" aria-hidden="true"></span>
         </div>
-        <div class="modal-chrome-title" id="modalWindowTitle">Preview — Project</div>
+        <div class="os-window-title" id="modalWindowTitle">Preview</div>
         <div class="modal-chrome-nav">
-          <button type="button" class="modal-nav-btn" id="modalPrevBtn" aria-label="Previous project" title="Previous (←)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button type="button" class="modal-nav-btn" id="modalNextBtn" aria-label="Next project" title="Next (→)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
+          <button type="button" class="modal-nav-btn" id="modalPrevBtn" aria-label="Previous item" title="Previous (←)">‹</button>
+          <button type="button" class="modal-nav-btn" id="modalNextBtn" aria-label="Next item" title="Next (→)">›</button>
+          <button type="button" class="modal-nav-btn" id="modalCloseBtn" aria-label="Close modal">×</button>
         </div>
       </div>
       <div class="modal-body" id="modalBody"></div>
@@ -1305,24 +1274,24 @@
   <!-- ========================================================================
        SPOTLIGHT / COMMAND PALETTE (⌘K / Ctrl+K)
        ======================================================================== -->
-  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="cmd-dialog">
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Search commands">
+    <div class="cmd-dialog os-window">
       <div class="cmd-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="cmdInput" placeholder="Search projects, jump to section, toggle theme..." autocomplete="off" spellcheck="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmdInput" placeholder="Search projects, blog posts, sections, or actions..." autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <div class="cmd-list" id="cmdList" role="listbox"></div>
       <div class="cmd-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-        <span><kbd>↵</kbd> select</span>
+        <span><kbd>↵</kbd> open</span>
         <span><kbd>Esc</kbd> close</span>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Toast -->
+  <div class="toast sketch-box" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>
