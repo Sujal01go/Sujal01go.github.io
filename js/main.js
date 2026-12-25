@@ -38,9 +38,9 @@ function getPalette() {
     dark,
     ink: dark ? '#f4f4f1' : '#121212',
     muted: dark ? '#a5a5a1' : '#4b5563',
-    accent: dark ? '#3b82f6' : '#2563eb',
-    accentSoft: dark ? 'rgba(59, 130, 246, 0.20)' : 'rgba(37, 99, 235, 0.12)',
-    orange: dark ? '#ff7a29' : '#ff6200',
+    accent: dark ? '#ff6d3b' : '#ff5a1f',
+    accentSoft: dark ? 'rgba(255, 109, 59, 0.22)' : 'rgba(255, 90, 31, 0.13)',
+    orange: dark ? '#fb7185' : '#e11d48',
     emerald: dark ? '#34d399' : '#059669',
     emeraldBg: dark ? 'rgba(52, 211, 153, 0.20)' : 'rgba(5, 150, 105, 0.16)',
     rose: dark ? '#fb7185' : '#e11d48',
@@ -285,17 +285,24 @@ function initHalftonePhotoPortrait() {
   const label = document.getElementById('portraitModeLabel');
   if (!card || !canvas || !photo) return;
 
+  const flipBtn = document.getElementById('flipPortraitBtn');
   let showingAvatar = false;
-  card.addEventListener('click', () => {
+
+  function togglePortraitMode() {
     showingAvatar = !showingAvatar;
     card.classList.toggle('show-photo', showingAvatar);
-    if (label) label.textContent = showingAvatar ? 'avatar.jpg' : 'halftone.live';
+    if (label) label.textContent = showingAvatar ? 'avatar.live' : 'halftone.live';
+    if (!showingAvatar) startLoop();
+  }
+
+  card.addEventListener('click', togglePortraitMode);
+  flipBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePortraitMode();
   });
   card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePortraitMode(); }
   });
-  card.addEventListener('pointerenter', () => { if (label) label.textContent = 'avatar.jpg'; });
-  card.addEventListener('pointerleave', () => { if (label) label.textContent = showingAvatar ? 'avatar.jpg' : 'halftone.live'; });
 
   const ptr = { x: -999, y: -999, active: false };
   let dots = [], cw = 296, ch = 296;
@@ -327,17 +334,16 @@ function initHalftonePhotoPortrait() {
           const i = (r * cols + c) * 4;
           const R = data[i], G = data[i + 1], B = data[i + 2];
           const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
-          const isBlue = (B - R > 42 && B - G > 16);
+          const isAccentPin = (R - B > 38 && R - G > 16);
           const darkness = Math.min(1, Math.max(0, 1 - Math.pow(lum, 0.9)));
-          // Keep background crisp — only populate meaningful dots (skip pure white empty border)
-          if (darkness < 0.08 && !isBlue) continue;
+          if (darkness < 0.08 && !isAccentPin) continue;
           dots.push({
             x: c * cell + cell / 2,
             y: r * cell + cell / 2,
             rNorm: r / rows,
             cNorm: c / cols,
-            darkness: isBlue ? Math.max(darkness, 0.58) : darkness,
-            isBlue,
+            darkness: isAccentPin ? Math.max(darkness, 0.62) : darkness,
+            isAccent: isAccentPin,
             maxR: cell * 0.45,
             phase: (r * 0.24) + (c * 0.19) + (Math.random() * 0.4),
             twinkle: Math.random() * Math.PI * 2
@@ -359,9 +365,9 @@ function initHalftonePhotoPortrait() {
     // Subtle plotter scanline sweeping smoothly top-to-bottom
     const scanY = ((t * 0.22) % 1.35 - 0.15) * ch;
     const scanGrad = ctx.createLinearGradient(0, scanY - 26, 0, scanY + 26);
-    scanGrad.addColorStop(0, 'rgba(37, 99, 235, 0)');
-    scanGrad.addColorStop(0.5, p.dark ? 'rgba(59, 130, 246, 0.16)' : 'rgba(37, 99, 235, 0.10)');
-    scanGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+    scanGrad.addColorStop(0, 'rgba(255, 90, 31, 0)');
+    scanGrad.addColorStop(0.5, p.dark ? 'rgba(255, 109, 59, 0.20)' : 'rgba(255, 90, 31, 0.14)');
+    scanGrad.addColorStop(1, 'rgba(255, 90, 31, 0)');
     ctx.fillStyle = scanGrad;
     ctx.fillRect(0, scanY - 26, cw, 52);
 
@@ -379,7 +385,7 @@ function initHalftonePhotoPortrait() {
       // Diagonal breathing ripple wave
       const wave = prefersReduced ? 0 : Math.sin(t * 2.2 - d.phase) * 0.18;
       // Gentle sparkle pulse on cobalt dots
-      const sparkle = d.isBlue && !prefersReduced ? Math.sin(t * 3.1 + d.twinkle) * 0.16 : 0;
+      const sparkle = d.isAccent && !prefersReduced ? Math.sin(t * 3.1 + d.twinkle) * 0.16 : 0;
       // Distance to scanline boost
       const scanDist = Math.abs(d.y - scanY);
       const scanBoost = !prefersReduced && scanDist < 28 ? (1 - scanDist / 28) * 0.42 : 0;
@@ -404,9 +410,9 @@ function initHalftonePhotoPortrait() {
       ctx.beginPath();
       ctx.arc(d.x + ox, d.y + oy, rad, 0, Math.PI * 2);
 
-      if (ptrBoost > 0.22 || scanBoost > 0.22 || d.isBlue) {
+      if (ptrBoost > 0.22 || scanBoost > 0.22 || d.isAccent) {
         ctx.fillStyle = p.accent;
-        ctx.globalAlpha = d.isBlue ? 0.88 + sparkle * 0.4 : 0.92;
+        ctx.globalAlpha = d.isAccent ? 0.92 : 0.92;
       } else {
         ctx.fillStyle = p.ink;
         ctx.globalAlpha = 0.88;
@@ -1042,7 +1048,7 @@ function initVisitorCounter() {
     return;
   }
   const img = document.querySelector('.visitor-badge-img');
-  if (img) img.src = `https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&label=views&labelColor=%23121212&countColor=%232563eb&style=flat&_t=${Date.now()}`;
+  if (img) img.src = `https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&label=views&labelColor=%23121212&countColor=%23ff5a1f&style=flat&_t=${Date.now()}`;
 }
 
 async function initLiveCodingStats() {

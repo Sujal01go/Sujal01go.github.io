@@ -61,9 +61,9 @@
     <span class="doodle-label">Ink pen</span>
     <div class="doodle-colors">
       <button type="button" class="doodle-swatch active" data-color="auto" aria-label="Ink black/white"></button>
-      <button type="button" class="doodle-swatch" data-color="#2563eb" style="--swatch:#2563eb" aria-label="Cobalt ink"></button>
-      <button type="button" class="doodle-swatch" data-color="#ff6200" style="--swatch:#ff6200" aria-label="Orange ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#ff5a1f" style="--swatch:#ff5a1f" aria-label="Signal orange ink"></button>
       <button type="button" class="doodle-swatch" data-color="#059669" style="--swatch:#059669" aria-label="Green ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#7c3aed" style="--swatch:#7c3aed" aria-label="Violet ink"></button>
       <button type="button" class="doodle-swatch" data-color="#facc15" style="--swatch:#facc15" aria-label="Highlighter yellow"></button>
     </div>
     <button type="button" class="doodle-action" id="doodleClearBtn">Clear</button>
@@ -253,7 +253,8 @@
             <figure class="polaroid-card">
               <span class="masking-tape" aria-hidden="true"></span>
               <div class="polaroid-photo-wrap">
-                <img src="assets/images/avatar-sujal.jpg" alt="Hand-inked avatar illustration of Sujal Kumar" class="polaroid-photo" width="320" height="320">
+                <div class="avatar-halo-ring" aria-hidden="true"></div>
+                <img src="assets/images/avatar-sujal.jpg" alt="Hand-inked avatar illustration of Sujal Kumar" class="polaroid-photo avatar-alive" width="320" height="320">
               </div>
               <figcaption class="polaroid-caption">
                 <span>Sujal Kumar</span>
@@ -315,12 +316,20 @@
                 <span class="os-window-title" id="portraitModeLabel">halftone.live</span>
               </div>
               <div class="matrix-stage">
-                <img src="assets/images/avatar-sujal.jpg" alt="Illustrated avatar of Sujal Kumar" class="matrix-real-photo" id="matrixRealPhoto">
+                <div class="matrix-doodle-orbit" aria-hidden="true">
+                  <svg viewBox="0 0 300 300" fill="none">
+                    <circle class="orbit-ring" cx="150" cy="150" r="126" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 9"/>
+                    <path class="orbit-star s1" d="M276 150 l5 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 z" fill="currentColor"/>
+                    <circle class="orbit-dot d1" cx="46" cy="84" r="4.5" fill="currentColor"/>
+                    <circle class="orbit-dot d2" cx="242" cy="236" r="3.5" fill="currentColor"/>
+                  </svg>
+                </div>
+                <img src="assets/images/avatar-sujal.jpg" alt="Illustrated avatar of Sujal Kumar" class="matrix-real-photo avatar-alive" id="matrixRealPhoto">
                 <canvas id="halftoneCanvas" class="halftone-canvas" aria-hidden="true"></canvas>
               </div>
               <div class="matrix-foot">
-                <span class="hand-small">move cursor / tap ↑</span>
-                <span class="mono-mini">60 FPS</span>
+                <span class="hand-small">move cursor · click to flip ↑</span>
+                <button type="button" class="flip-pill" id="flipPortraitBtn">Flip</button>
               </div>
             </div>
           </div>
@@ -937,7 +946,7 @@
                   <div><strong>C++/Py</strong><span>langs</span></div>
                 </div>
                 <div class="gh-heatmap-wrap">
-                  <img src="https://ghchart.rshah.org/2563eb/Sujal01go" alt="GitHub contribution heatmap for Sujal01go" class="gh-heatmap" loading="lazy">
+                  <img src="https://ghchart.rshah.org/ff5a1f/Sujal01go" alt="GitHub contribution heatmap for Sujal01go" class="gh-heatmap" loading="lazy">
                 </div>
                 <div class="gh-repos" id="ghRecentRepos">
                   <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="repo-chip"><span>star-tracker</span><small>Dart</small></a>
@@ -1200,7 +1209,7 @@
               <span>Local time <strong id="footerLocalTime">--:--:-- IST</strong></span>
               <span id="visitorWrap" class="visitor-wrap">
                 · Views
-                <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&amp;label=views&amp;labelColor=%23121212&amp;countColor=%232563eb&amp;style=flat" alt="Views" class="visitor-badge-img" height="18" loading="lazy" onerror="var w=document.getElementById('visitorWrap');if(w)w.style.display='none';">
+                <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&amp;label=views&amp;labelColor=%23121212&amp;countColor=%23ff5a1f&amp;style=flat" alt="Views" class="visitor-badge-img" height="18" loading="lazy" onerror="var w=document.getElementById('visitorWrap');if(w)w.style.display='none';">
               </span>
             </div>
           </div>

@@ -9,7 +9,7 @@
   - Subtle SVG displacement wobbling borders (`#sketch-wobble-soft`), diagonal pen cross-hatching drop shadows, taped Polaroid portrait, yellow Post-it sticky note, and bespoke vector ink-sketch campus backdrop (`assets/images/hero-sketch.svg`).
 - **Custom Hand-Inked Avatar (`assets/images/avatar-sujal.jpg`)**:
   - Framed taped **Polaroid** in the Hero.
-  - **Animated Halftone Dot-Matrix Portrait (`halftone.live`)** in About with continuous diagonal wave shimmer, plotter scanline sweep, cobalt dot sparkles, and magnetic cursor ripple — hover or tap to flip to the crisp illustrated avatar.
+  - **Animated Halftone Dot-Matrix Portrait (`halftone.live`)** in About with continuous diagonal wave shimmer, vermilion plotter scanline sweep, orbiting sketch stars, and magnetic cursor ripple — click or tap **Flip** to switch to the gently floating illustrated avatar.
   - Circular inked avatar in the Footer.
 - **Animations & Signature Mechanics (`munito.dev`)**:
   - Top-edge cobalt scroll progress bar, full-bleed liquid-fill marquee, sticky hero with animated ink wave curtain & particles, drifting bird animation, scroll-illuminated About prose with wavy underlines, interactive 5-chapter Journey timeline, segmented project phase progress bars, 6 live 60 FPS blueprint Canvas simulations, and terminal-styled FAQ cards.
