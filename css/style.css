@@ -129,6 +129,11 @@ a:focus:not(:focus-visible) { outline: none; }
   border-radius: 10px;
 }
 
+.os-window > * {
+  position: relative;
+  z-index: 1;
+}
+
 .os-window::before {
   content: "";
   position: absolute;
@@ -151,7 +156,7 @@ a:focus:not(:focus-visible) { outline: none; }
   background: var(--hatch-shadow);
   z-index: -1;
   pointer-events: none;
-  transition: transform 0.22s var(--ease-spring);
+  transition: top 0.22s var(--ease-spring), left 0.22s var(--ease-spring), right 0.22s var(--ease-spring), bottom 0.22s var(--ease-spring);
 }
 
 .os-window-bar {
@@ -664,7 +669,7 @@ html[data-theme="dark"] .hero-subnote { background: rgba(18, 18, 18, 0.68); }
   gap: clamp(1.5rem, 4vw, 3.2rem);
 }
 
-.os-window-body { padding: clamp(1.1rem, 2.5vw, 1.55rem); }
+.os-window-body { padding: clamp(1.1rem, 2.5vw, 1.55rem); background: var(--paper); border-radius: 0 0 10px 10px; }
 
 .hero-lead {
   margin: 0 0 1.15rem 0;
@@ -1089,6 +1094,8 @@ html[data-theme="dark"] .polaroid-photo {
   gap: clamp(1.2rem, 3vw, 2.2rem);
   align-items: center;
   padding: clamp(1.3rem, 3vw, 2rem);
+  background: var(--paper);
+  border-radius: 0 0 10px 10px;
   transition: opacity 0.18s ease, transform 0.18s var(--ease-out);
 }
 .timeline-panel.is-switching .timeline-panel-body { opacity: 0; transform: translateY(6px); }
@@ -1142,7 +1149,7 @@ html[data-theme="dark"] .polaroid-photo {
 
 .project-card { display: flex; flex-direction: column; transition: transform 0.22s var(--ease-spring); }
 .project-card:hover { transform: translate(-2px, -3px); }
-.project-card:hover::after { transform: translate(3px, 3px); }
+.project-card:hover::after { top: 10px; left: 10px; right: -10px; bottom: -10px; }
 .project-card.is-hidden { display: none; }
 
 .card-media {
@@ -1179,7 +1186,7 @@ html[data-theme="dark"] .polaroid-photo {
 .hud-live, .hud-accent { border-color: var(--accent); color: var(--accent); }
 .hud-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulseDot 2s infinite; }
 
-.card-body { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.15rem 1.25rem 1.25rem; flex: 1; }
+.card-body { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.15rem 1.25rem 1.25rem; flex: 1; background: var(--paper); border-radius: 0 0 10px 10px; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
 .card-kicker { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--dim); margin-bottom: 0.15rem; }
 .card-title { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
@@ -1278,13 +1285,16 @@ html[data-theme="dark"] .polaroid-photo {
   padding: 1.35rem 1.5rem;
   margin-bottom: 1.6rem;
 }
+.edu-banner::before { z-index: 4; }
+.edu-banner > * { position: relative; z-index: 1; }
+.edu-left, .edu-coursework { background: var(--paper); }
 .edu-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
 .edu-left h3 { margin: 0 0 0.2rem 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 700; }
 .edu-left p { margin: 0; color: var(--dim); font-size: 0.9rem; }
 .edu-coursework { display: flex; flex-wrap: wrap; gap: 0.36rem; max-width: 420px; }
 
 .telemetry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
-.telemetry-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; }
+.telemetry-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; background: var(--paper); border-radius: 0 0 10px 10px; }
 .live-tag {
   display: inline-flex; align-items: center; gap: 0.32rem;
   font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: var(--green);
@@ -1524,7 +1534,7 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
 }
 .modal-nav-btn:hover { background: var(--ink); color: var(--paper); }
 
-.modal-body { padding: 1.45rem; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.modal-body { padding: 1.45rem; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--paper); border-radius: 0 0 10px 10px; }
 
 .modal-canvas-box {
   position: relative; height: 220px; margin-bottom: 1.25rem;
