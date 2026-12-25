@@ -7,9 +7,9 @@
 
 - **White Sketchy Ink-on-Paper UI (Default)** with toggleable **Night Ink Mode**:
   - Subtle SVG displacement wobbling borders (`#sketch-wobble-soft`), diagonal pen cross-hatching drop shadows, taped Polaroid portrait, yellow Post-it sticky note, and bespoke vector ink-sketch campus backdrop (`assets/images/hero-sketch.svg`).
-- **Your Real Photo (`assets/images/sujal.jpg`)**:
+- **Custom Hand-Inked Avatar (`assets/images/avatar-sujal.jpg`)**:
   - Framed taped **Polaroid** in the Hero.
-  - **Interactive Halftone Dot-Matrix Portrait** in About (computed live in Canvas from your photo pixels — hover or tap to flip between dot-matrix ink and full-color photo).
+  - **Animated Halftone Dot-Matrix Portrait (`halftone.live`)** in About with continuous diagonal wave shimmer, plotter scanline sweep, cobalt dot sparkles, and magnetic cursor ripple — hover or tap to flip to the crisp illustrated avatar.
   - Circular inked avatar in the Footer.
 - **Animations & Signature Mechanics (`munito.dev`)**:
   - Top-edge cobalt scroll progress bar, full-bleed liquid-fill marquee, sticky hero with animated ink wave curtain & particles, drifting bird animation, scroll-illuminated About prose with wavy underlines, interactive 5-chapter Journey timeline, segmented project phase progress bars, 6 live 60 FPS blueprint Canvas simulations, and terminal-styled FAQ cards.

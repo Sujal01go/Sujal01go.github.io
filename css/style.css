@@ -745,17 +745,17 @@ html[data-theme="dark"] .marker-underline { background: linear-gradient(180deg, 
 }
 
 .polaroid-photo-wrap {
-  aspect-ratio: 4 / 4.2;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border: 1.6px solid var(--ink);
-  background: var(--wash);
+  background: #ffffff;
 }
 
 .polaroid-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center center;
   transition: transform 0.4s var(--ease-out);
 }
 .polaroid-card:hover .polaroid-photo { transform: scale(1.04); }
@@ -900,9 +900,13 @@ html[data-theme="dark"] .marker-underline { background: linear-gradient(180deg, 
 
 .matrix-stage {
   position: relative;
-  aspect-ratio: 4 / 4.2;
-  background: var(--paper);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
   overflow: hidden;
+}
+
+html[data-theme="dark"] .matrix-stage {
+  background: #141413;
 }
 
 .matrix-real-photo {
@@ -911,9 +915,11 @@ html[data-theme="dark"] .marker-underline { background: linear-gradient(180deg, 
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center center;
+  background: #ffffff;
   opacity: 0;
-  transition: opacity 0.32s ease;
+  transform: scale(0.96);
+  transition: opacity 0.34s var(--ease-out), transform 0.34s var(--ease-spring);
 }
 
 .halftone-canvas {
@@ -922,13 +928,13 @@ html[data-theme="dark"] .marker-underline { background: linear-gradient(180deg, 
   width: 100%;
   height: 100%;
   display: block;
-  transition: opacity 0.32s ease;
+  transition: opacity 0.34s var(--ease-out), transform 0.34s var(--ease-spring);
 }
 
 .portrait-matrix-card:hover .matrix-real-photo,
-.portrait-matrix-card.show-photo .matrix-real-photo { opacity: 1; }
+.portrait-matrix-card.show-photo .matrix-real-photo { opacity: 1; transform: scale(1); }
 .portrait-matrix-card:hover .halftone-canvas,
-.portrait-matrix-card.show-photo .halftone-canvas { opacity: 0; }
+.portrait-matrix-card.show-photo .halftone-canvas { opacity: 0; transform: scale(1.04); }
 
 .matrix-foot {
   display: flex;
@@ -1320,7 +1326,8 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
   width: 64px; height: 64px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 35%;
+  background: #ffffff;
   border: 2.2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--accent);
   flex-shrink: 0;

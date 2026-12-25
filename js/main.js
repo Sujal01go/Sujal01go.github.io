@@ -269,9 +269,14 @@ function initWaveParticles() {
 }
 
 /* ==========================================================================
-   HALFTONE DOT-MATRIX PORTRAIT FROM REAL PHOTO (munito.dev signature!)
-   Converts assets/images/sujal.jpg into a crisp interactive dot-matrix portrait
-   that flips smoothly to the real photo on hover or tap!
+   ANIMATED HALFTONE DOT-MATRIX PORTRAIT (sampled from custom avatar)
+   Features:
+    - Real cobalt-blue circle wash + ink halftone color fidelity
+    - Continuous breathing diagonal wave ripple across all dots
+    - Soft plotter scanline sweep gliding top-to-bottom
+    - Subtle sparkling cobalt dots
+    - Magnetic spring cursor/touch displacement & cobalt glow
+    - Smooth click/hover flip to full illustrated avatar
    ========================================================================== */
 function initHalftonePhotoPortrait() {
   const card = document.getElementById('portraitToggleCard');
@@ -280,49 +285,39 @@ function initHalftonePhotoPortrait() {
   const label = document.getElementById('portraitModeLabel');
   if (!card || !canvas || !photo) return;
 
-  let showingPhoto = false;
+  let showingAvatar = false;
   card.addEventListener('click', () => {
-    showingPhoto = !showingPhoto;
-    card.classList.toggle('show-photo', showingPhoto);
-    if (label) label.textContent = showingPhoto ? 'sujal.jpg' : 'halftone.png';
+    showingAvatar = !showingAvatar;
+    card.classList.toggle('show-photo', showingAvatar);
+    if (label) label.textContent = showingAvatar ? 'avatar.jpg' : 'halftone.live';
   });
   card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
   });
-  card.addEventListener('pointerenter', () => { if (label) label.textContent = 'sujal.jpg'; });
-  card.addEventListener('pointerleave', () => { if (label) label.textContent = showingPhoto ? 'sujal.jpg' : 'halftone.png'; });
+  card.addEventListener('pointerenter', () => { if (label) label.textContent = 'avatar.jpg'; });
+  card.addEventListener('pointerleave', () => { if (label) label.textContent = showingAvatar ? 'avatar.jpg' : 'halftone.live'; });
 
-  const ptr = { x: -999, y: -999 };
-  let dots = [], cw = 280, ch = 294;
+  const ptr = { x: -999, y: -999, active: false };
+  let dots = [], cw = 296, ch = 296;
+  let rafId = null, isVisible = true;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function samplePhoto() {
+  function sampleAvatar() {
     if (!photo.complete || !photo.naturalWidth) return;
     const rect = canvas.parentElement.getBoundingClientRect();
-    cw = rect.width || 280;
-    ch = rect.height || 294;
+    cw = rect.width || 296;
+    ch = rect.height || 296;
     setupDpiCanvas(canvas, cw, ch);
 
-    const cols = 42;
+    const cols = 44;
     const cell = cw / cols;
-    const rows = Math.floor(ch / cell);
+    const rows = Math.round(ch / cell);
 
     const off = document.createElement('canvas');
     off.width = cols;
     off.height = rows;
     const octx = off.getContext('2d');
-
-    // Crop photo cleanly like object-fit: cover at center 20%
-    const imgRatio = photo.naturalWidth / photo.naturalHeight;
-    const targetRatio = cols / rows;
-    let sx = 0, sy = 0, sw = photo.naturalWidth, sh = photo.naturalHeight;
-    if (imgRatio > targetRatio) {
-      sw = photo.naturalHeight * targetRatio;
-      sx = (photo.naturalWidth - sw) / 2;
-    } else {
-      sh = photo.naturalWidth / targetRatio;
-      sy = (photo.naturalHeight - sh) * 0.2;
-    }
-    octx.drawImage(photo, sx, sy, sw, sh, 0, 0, cols, rows);
+    octx.drawImage(photo, 0, 0, cols, rows);
 
     try {
       const data = octx.getImageData(0, 0, cols, rows).data;
@@ -330,57 +325,144 @@ function initHalftonePhotoPortrait() {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = (r * cols + c) * 4;
-          const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-          // Boost contrast nicely for editorial newspaper halftone look
-          const darkness = Math.min(1, Math.max(0, 1 - Math.pow(lum, 0.92)));
+          const R = data[i], G = data[i + 1], B = data[i + 2];
+          const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+          const isBlue = (B - R > 42 && B - G > 16);
+          const darkness = Math.min(1, Math.max(0, 1 - Math.pow(lum, 0.9)));
+          // Keep background crisp — only populate meaningful dots (skip pure white empty border)
+          if (darkness < 0.08 && !isBlue) continue;
           dots.push({
             x: c * cell + cell / 2,
             y: r * cell + cell / 2,
-            darkness,
-            maxR: cell * 0.46,
-            blueTint: (c + r) % 11 === 0 && darkness > 0.35
+            rNorm: r / rows,
+            cNorm: c / cols,
+            darkness: isBlue ? Math.max(darkness, 0.58) : darkness,
+            isBlue,
+            maxR: cell * 0.45,
+            phase: (r * 0.24) + (c * 0.19) + (Math.random() * 0.4),
+            twinkle: Math.random() * Math.PI * 2
           });
         }
       }
-      render();
+      renderFrame(performance.now());
     } catch (e) {
-      // Fallback: show real photo cleanly if canvas read is restricted
       card.classList.add('show-photo');
     }
   }
 
-  function render() {
+  function renderFrame(ts) {
     const ctx = canvas.getContext('2d');
     const p = getPalette();
+    const t = ts * 0.001;
     ctx.clearRect(0, 0, cw, ch);
 
+    // Subtle plotter scanline sweeping smoothly top-to-bottom
+    const scanY = ((t * 0.22) % 1.35 - 0.15) * ch;
+    const scanGrad = ctx.createLinearGradient(0, scanY - 26, 0, scanY + 26);
+    scanGrad.addColorStop(0, 'rgba(37, 99, 235, 0)');
+    scanGrad.addColorStop(0.5, p.dark ? 'rgba(59, 130, 246, 0.16)' : 'rgba(37, 99, 235, 0.10)');
+    scanGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+    ctx.fillStyle = scanGrad;
+    ctx.fillRect(0, scanY - 26, cw, 52);
+
+    // Crisp drifting scan hairline
+    ctx.strokeStyle = p.accent;
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, scanY);
+    ctx.lineTo(cw, scanY);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
     for (const d of dots) {
-      const dist = Math.hypot(d.x - ptr.x, d.y - ptr.y);
-      const bump = dist < 56 ? (1 - dist / 56) * 1.4 : 0;
-      const rad = p.dark
-        ? (1 - d.darkness) * d.maxR * 0.95 + bump * 0.7
-        : d.darkness * d.maxR * 1.05 + bump * 0.7;
-      if (rad < 0.4) continue;
+      // Diagonal breathing ripple wave
+      const wave = prefersReduced ? 0 : Math.sin(t * 2.2 - d.phase) * 0.18;
+      // Gentle sparkle pulse on cobalt dots
+      const sparkle = d.isBlue && !prefersReduced ? Math.sin(t * 3.1 + d.twinkle) * 0.16 : 0;
+      // Distance to scanline boost
+      const scanDist = Math.abs(d.y - scanY);
+      const scanBoost = !prefersReduced && scanDist < 28 ? (1 - scanDist / 28) * 0.42 : 0;
+
+      // Magnetic cursor repulsion + swell
+      let ox = 0, oy = 0, ptrBoost = 0;
+      if (ptr.active) {
+        const dx = d.x - ptr.x;
+        const dy = d.y - ptr.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 68 && dist > 0.1) {
+          const pull = 1 - dist / 68;
+          ox = (dx / dist) * pull * 5.2;
+          oy = (dy / dist) * pull * 5.2;
+          ptrBoost = pull * 0.55;
+        }
+      }
+
+      const baseScale = d.darkness * (1 + wave + sparkle);
+      const rad = Math.max(0.55, d.maxR * Math.min(1.22, baseScale + scanBoost * 0.45 + ptrBoost * 0.45));
+
       ctx.beginPath();
-      ctx.arc(d.x, d.y, rad, 0, Math.PI * 2);
-      ctx.fillStyle = d.blueTint ? p.accent : p.ink;
+      ctx.arc(d.x + ox, d.y + oy, rad, 0, Math.PI * 2);
+
+      if (ptrBoost > 0.22 || scanBoost > 0.22 || d.isBlue) {
+        ctx.fillStyle = p.accent;
+        ctx.globalAlpha = d.isBlue ? 0.88 + sparkle * 0.4 : 0.92;
+      } else {
+        ctx.fillStyle = p.ink;
+        ctx.globalAlpha = 0.88;
+      }
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
   }
 
-  if (photo.complete && photo.naturalWidth) samplePhoto();
-  photo.addEventListener('load', samplePhoto);
-  window.addEventListener('portfolio-theme-change', render);
-  if ('ResizeObserver' in window) new ResizeObserver(samplePhoto).observe(canvas.parentElement);
+  function loop(ts) {
+    if (!isVisible || showingAvatar) {
+      rafId = null;
+      return;
+    }
+    renderFrame(ts);
+    rafId = requestAnimationFrame(loop);
+  }
 
-  canvas.addEventListener('pointermove', (e) => {
+  function startLoop() {
+    if (prefersReduced || rafId !== null || !isVisible || showingAvatar) return;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  if (photo.complete && photo.naturalWidth) {
+    sampleAvatar();
+    startLoop();
+  }
+  photo.addEventListener('load', () => {
+    sampleAvatar();
+    startLoop();
+  });
+
+  window.addEventListener('portfolio-theme-change', () => renderFrame(performance.now()));
+  if ('ResizeObserver' in window) new ResizeObserver(() => { sampleAvatar(); }).observe(canvas.parentElement);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible) startLoop();
+    }, { threshold: 0.05 }).observe(card);
+  }
+
+  card.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
     ptr.x = e.clientX - r.left;
     ptr.y = e.clientY - r.top;
-    render();
+    ptr.active = true;
+    startLoop();
   });
-  canvas.addEventListener('pointerleave', () => {
-    ptr.x = -999; ptr.y = -999; render();
+  card.addEventListener('pointerleave', () => {
+    ptr.active = false;
+    ptr.x = -999; ptr.y = -999;
+  });
+
+  card.addEventListener('click', () => {
+    if (!showingAvatar) startLoop();
   });
 }
 
