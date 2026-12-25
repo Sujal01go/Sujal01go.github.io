@@ -1,1144 +1,1328 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Sujal Kumar — App Developer, AI/ML &amp; Software Systems</title>
-  <meta name="description" content="Sujal Kumar is a Mathematics &amp; Computing undergraduate at NIT Jalandhar specializing in Mobile &amp; App Development (Flutter), AI/ML, and Software Engineering.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1015" id="metaThemeColor">
+  <title>Sujal Kumar — App Developer, AI/ML &amp; Systems</title>
+  <meta name="description" content="Sujal Kumar is a Mathematics &amp; Computing undergraduate at NIT Jalandhar building cross-platform mobile apps (Flutter/Dart), applied AI/ML systems, and low-level C++ software.">
   <link rel="icon" type="image/svg+xml" href="assets/images/avatar.svg">
-  
+
   <!-- OpenGraph -->
-  <meta property="og:title" content="Sujal Kumar — App Developer, AI/ML &amp; Software Systems">
-  <meta property="og:description" content="Mathematics &amp; Computing student at NIT Jalandhar building cross-platform mobile apps (Flutter/Dart), applied AI/ML systems, and backend services.">
+  <meta property="og:title" content="Sujal Kumar — App Developer, AI/ML &amp; Systems">
+  <meta property="og:description" content="Mathematics &amp; Computing student at NIT Jalandhar building cross-platform mobile apps (Flutter/Dart), applied AI/ML systems, and C++ engines.">
   <meta property="og:type" content="website">
-  
+
+  <!-- Typography: Space Grotesk (display) + Plus Jakarta Sans (UI/body) + JetBrains Mono (code/terminal) + Caveat (handwritten notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // Apply saved theme immediately to prevent flash of wrong theme
+    (function () {
+      try {
+        var saved = localStorage.getItem('sujal-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.getElementById('metaThemeColor');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#fafaf8' : '#0e1015');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Optional Interactive Doodle / Sketch Layer (jawadOS inspired) -->
+  <canvas id="doodleCanvas" class="doodle-canvas" aria-hidden="true"></canvas>
+  <div id="doodleToolbar" class="doodle-toolbar" role="toolbar" aria-label="Drawing tools" hidden>
+    <span class="doodle-label">Sketch mode</span>
+    <div class="doodle-colors">
+      <button type="button" class="doodle-swatch active" data-color="#3b82f6" style="--swatch: #3b82f6" aria-label="Blue ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#10b981" style="--swatch: #10b981" aria-label="Emerald ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#f59e0b" style="--swatch: #f59e0b" aria-label="Amber ink"></button>
+      <button type="button" class="doodle-swatch" data-color="#f43f5e" style="--swatch: #f43f5e" aria-label="Coral ink"></button>
+      <button type="button" class="doodle-swatch doodle-swatch-ink" data-color="auto" aria-label="Ink color"></button>
+    </div>
+    <button type="button" class="doodle-action" id="doodleClearBtn" title="Clear drawing">Clear</button>
+    <button type="button" class="doodle-action doodle-close" id="doodleCloseBtn" title="Exit sketch mode (Esc)">Done</button>
+  </div>
+
   <!-- ========================================================================
-       SITE HEADER & NAVIGATION (Exclusively Light Mode)
+       ADAPTIVE STICKY HEADER
        ======================================================================== -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="wrap site-nav">
       <a href="#home" class="nav-brand" aria-label="Sujal Kumar Home">
-        Sujal Kumar<span class="brand-badge">M&amp;C</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Sujal Kumar</span>
+        <span class="brand-badge">M&amp;C</span>
       </a>
 
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links">
-          <li><a href="#home" class="active">Overview</a></li>
+      <nav class="nav-primary" aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#journey">Journey</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#certifications">Recognition</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- Social Links -->
-        <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="GitHub Profile" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="LinkedIn Profile" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-            <rect x="2" y="9" width="4" height="12"></rect>
-            <circle cx="4" cy="4" r="2"></circle>
-          </svg>
-        </a>
-        <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="LeetCode Profile (250+ Solved)" aria-label="LeetCode">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
+        <button type="button" class="icon-btn" id="cmdTriggerBtn" aria-label="Search and commands (Ctrl+K)" title="Search &amp; commands (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn hide-mobile-xs" id="doodleToggleBtn" aria-label="Toggle sketch mode" title="Draw on page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Night / Paper theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="nav-resume-btn">
+          <span>Résumé</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         </a>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Open Navigation Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+        <button type="button" class="nav-collapse-btn" id="navCollapseBtn" aria-label="Expand navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobileNav" class="mobile-nav">
-      <a href="#home">Overview</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Technical Skills</a>
-      <a href="#certifications">Recognition</a>
-      <a href="#contact">Contact</a>
-      <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" style="color: var(--accent); font-weight: 700;">📥 Download Résumé (PDF)</a>
-      <a href="assets/resume/resume.html" target="_blank">📄 View Web Résumé</a>
+    <!-- Mobile / Collapsed Navigation Drawer -->
+    <div id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav-grid">
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Recognition</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="mobile-nav-footer">
+        <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="btn btn-primary btn-sm">Download Résumé (PDF)</a>
+        <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Web Résumé ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="mobileDoodleBtn">Sketch Mode</button>
+      </div>
     </div>
   </header>
 
-  <!-- ========================================================================
-       HERO SECTION (Original & Distinctive for Sujal Kumar)
-       ======================================================================== -->
-  <section class="section hero" id="home">
-    <div class="wrap hero-grid">
-      <!-- Left Column: High-Impact Engineering Introduction -->
-      <div class="hero-content">
-        <div class="hero-status-bar">
-          <span class="status-dot"></span>
-          <span class="hero-status-text">NIT JALANDHAR • B.TECH MATHEMATICS &amp; COMPUTING</span>
-        </div>
+  <main>
+    <!-- ======================================================================
+         STICKY HERO SECTION (munito.dev kinetic marquee + jawadOS charm)
+         ====================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-ambient" aria-hidden="true"></div>
 
-        <h1 class="hero-headline">
-          Hi, I'm Sujal Kumar<span style="color: var(--accent);">.</span>
-        </h1>
-        
-        <p class="hero-lead">
-          I'm a <strong>Developer</strong> and Mathematics &amp; Computing student at <strong>NIT Jalandhar</strong>, building cross-platform mobile applications, applied AI/ML systems, and robust backend services.
-        </p>
-
-        <p class="hero-note">
-          "Passionate about mobile app development, data structures &amp; algorithms, applied AI/ML, and building scalable, reliable applications from first principles."
-        </p>
-
-        <!-- Focus Tags -->
-        <div class="hero-focus-tags">
-          <span class="focus-chip highlight-green">App Development (Flutter &amp; Dart)</span>
-          <span class="focus-chip highlight">AI &amp; Machine Learning</span>
-          <span class="focus-chip highlight">Data Structures &amp; Algorithms</span>
-          <span class="focus-chip highlight-green">Firebase &amp; Cloud Workflows</span>
-          <span class="focus-chip">Backend (FastAPI &amp; REST)</span>
-          <span class="focus-chip">C++ &amp; Python</span>
-          <span class="focus-chip">PostgreSQL &amp; Docker</span>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="hero-actions">
-          <a href="#projects" class="button button-primary">
-            Explore Projects
-            <svg xmlns="http://www.w3.org/2000/svg" class="arrow-out" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path>
-            </svg>
-          </a>
-          <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="button">
-            Download Résumé (PDF)
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
-          </a>
-          <a href="#contact" class="button">
-            Contact Me
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Right Column: Interactive Systems & Architecture Console -->
-      <div class="systems-console">
-        <div class="console-header">
-          <div class="console-window-dots">
-            <span class="dot-red"></span>
-            <span class="dot-yellow"></span>
-            <span class="dot-green"></span>
-          </div>
-          <span class="console-title">sujal@nitj-systems:~</span>
-          <span style="font-size: 0.72rem; color: #34d399; font-weight: 700;">LIVE</span>
-        </div>
-
-        <div class="console-body">
-          <div class="console-prompt-line">
-            <span class="user">sujal</span>@<span class="path">nitj-mc</span>:~$ sysctl --status -v
+      <div class="hero-inner">
+        <div class="wrap hero-top-row">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open for Summer 2027 Internships · NIT Jalandhar</span>
           </div>
 
-          <table class="console-table">
-            <tr>
-              <td class="key">STUDENT</td>
-              <td class="val"><strong>Sujal Kumar</strong></td>
-            </tr>
-            <tr>
-              <td class="key">INSTITUTION</td>
-              <td class="val">NIT Jalandhar (2025–2029)</td>
-            </tr>
-            <tr>
-              <td class="key">DISCIPLINE</td>
-              <td class="val">B.Tech Mathematics &amp; Computing</td>
-            </tr>
-            <tr>
-              <td class="key">APP DEV</td>
-              <td class="val"><strong style="color: #34d399;">Flutter, Dart, Firebase (Android/iOS)</strong></td>
-            </tr>
-            <tr>
-              <td class="key">PROBLEM SOLV</td>
-              <td class="val"><strong id="heroLeetCodeCount">239+ LeetCode DSA</strong> Solved</td>
-            </tr>
-            <tr>
-              <td class="key">AI &amp; BACKEND</td>
-              <td class="val">AI/ML, RAG, FastAPI, PostgreSQL, Docker</td>
-            </tr>
-            <tr>
-              <td class="key">LANGUAGES</td>
-              <td class="val">C++, Python, Dart, Java, C</td>
-            </tr>
-            <tr>
-              <td class="key">CAMPUS ROLE</td>
-              <td class="val">Software Dev @ Campus Node (NITJ)</td>
-            </tr>
-          </table>
+          <p class="hero-tagline">
+            I build cross-platform apps, applied AI/ML &amp; fast systems — <span class="hand-note">from first principles.</span>
+          </p>
+        </div>
 
-          <div class="console-pills-row">
-            <span class="console-pill" style="color: #34d399; border-color: rgba(52, 211, 153, 0.4);">Flutter</span>
-            <span class="console-pill" style="color: #34d399; border-color: rgba(52, 211, 153, 0.4);">Dart</span>
-            <span class="console-pill" style="color: #34d399; border-color: rgba(52, 211, 153, 0.4);">Firebase</span>
-            <span class="console-pill">AI/ML</span>
-            <span class="console-pill">FastAPI</span>
-            <span class="console-pill">C++</span>
-            <span class="console-pill">Python</span>
-            <span class="console-pill">PostgreSQL</span>
+        <!-- Full-bleed Giant Liquid-Fill Marquee -->
+        <div class="hero-marquee" aria-label="Sujal Kumar">
+          <div class="marquee-track">
+            <span class="marquee-text">Sujal Kumar</span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-text marquee-outline" aria-hidden="true">App Dev &amp; AI/ML</span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-text" aria-hidden="true">Sujal Kumar</span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
+            <span class="marquee-text marquee-outline" aria-hidden="true">App Dev &amp; AI/ML</span>
+            <span class="marquee-sep" aria-hidden="true">·</span>
           </div>
+          <!-- Accessible H1 visually integrated -->
+          <h1 class="sr-only">Sujal Kumar — App Developer, AI/ML and Systems Engineer at NIT Jalandhar</h1>
         </div>
 
-        <div class="console-telemetry-bar">
-          <span class="active-node">
-            <span class="status-dot"></span> Available for Summer 2027 Internships
-          </span>
-          <span>Jalandhar, IN</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       PROJECTS SECTION
-       ======================================================================== -->
-  <section class="section section-soft" id="projects">
-    <div class="wrap-wide">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Engineering Projects</h2>
-          <p class="section-subtitle">Real-world applications, intelligent systems, and software engineering projects.</p>
-        </div>
-
-        <!-- Filter Tabs -->
-        <div class="project-filters">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="resume">Resume Core</button>
-          <button class="filter-btn" data-filter="systems">C++ &amp; Systems</button>
-          <button class="filter-btn" data-filter="ai">AI &amp; Machine Learning</button>
-          <button class="filter-btn" data-filter="mobile">Mobile &amp; App Dev</button>
-        </div>
-      </div>
-
-      <div class="project-grid">
-        
-        <!-- PROJECT 01: Financial Intelligence & RAG Engine -->
-        <article class="project-tile tech-bracketed" data-category="resume ai">
-          <a href="#" class="project-cover-link" data-project-trigger="investintel" aria-label="View Financial Intelligence & RAG Engine">
-            <div class="project-specimen-wrap">
-              <canvas class="project-specimen-canvas" data-anim="investintel" aria-label="RAG Vector Space Simulation"></canvas>
-              <div class="specimen-hud-bar specimen-hud-top">
-                <span class="specimen-hud-pill highlight"><span class="specimen-hud-pulse"></span> SIM 01 · RAG</span>
-                <span class="specimen-hud-pill">k=5 chunks</span>
-              </div>
-              <div class="specimen-hud-bar specimen-hud-bottom">
-                <span class="specimen-hud-pill">BM25 + Cosine</span>
-                <span class="specimen-hud-pill">cos(θ)=0.94</span>
-              </div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <div class="project-meta-top">
-              <span class="project-category">AI / Backend Engineering</span>
-              <span class="badge badge-blue">Resume Core • 2026</span>
-            </div>
-            <h3 class="project-title">
-              <a href="#" data-project-trigger="investintel">Financial Intelligence &amp; RAG Engine</a>
-            </h3>
-            <p class="project-desc">
-              An AI-powered financial platform that converts SEC 10-K/10-Q filings into structured data, indexes disclosures for hybrid search, and extracts financial KPIs via FastAPI.
+        <!-- Hero Bottom Split Row -->
+        <div class="wrap hero-bottom-grid">
+          <div class="hero-intro-col">
+            <p class="hero-lead">
+              Mathematics &amp; Computing undergraduate at <strong>NIT Jalandhar</strong> (9.02 CGPA) crafting <strong>Flutter &amp; Dart</strong> apps, <strong>RAG / multi-agent AI</strong> pipelines, and <strong>C++</strong> systems.
             </p>
-            <div class="project-tech-stack">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">Azure OpenAI</span>
-              <span class="tech-tag">Azure AI Search</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Docker</span>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <button type="button" class="btn btn-ghost" data-copy-email>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>Copy Email</span>
+              </button>
+              <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Web Résumé
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                GitHub Repository
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
+
+            <div class="hero-socials" aria-label="Social links">
+              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub (@Sujal01go)" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
               </a>
-              <a href="#" data-project-trigger="investintel" class="project-link-btn">
-                System Details
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
+              <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
+              <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LeetCode (@sujal01go)" aria-label="LeetCode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </a>
+              <a href="mailto:sg127952@gmail.com" class="social-icon" title="Email sg127952@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </a>
+              <span class="hero-social-meta" id="heroLeetCodeCount">239+ LC solved</span>
             </div>
           </div>
-        </article>
 
-        <!-- PROJECT 02: Exchange Matching Engine -->
-        <article class="project-tile tech-bracketed" data-category="resume systems">
-          <a href="#" class="project-cover-link" data-project-trigger="matching_engine" aria-label="View Matching Engine">
-            <div class="project-specimen-wrap">
-              <canvas class="project-specimen-canvas" data-anim="matching_engine" aria-label="L3 Order Book Simulation"></canvas>
-              <div class="specimen-hud-bar specimen-hud-top">
-                <span class="specimen-hud-pill highlight"><span class="specimen-hud-pulse"></span> SIM 02 · L3 BOOK</span>
-                <span class="specimen-hud-pill">FIFO PRIORITY</span>
-              </div>
-              <div class="specimen-hud-bar specimen-hud-bottom">
-                <span class="specimen-hud-pill">BBO: 104.25 / 104.30</span>
-                <span class="specimen-hud-pill highlight">MATCH @ 104.28</span>
-              </div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <div class="project-meta-top">
-              <span class="project-category">C++ / Systems Programming</span>
-              <span class="badge badge-purple">Resume Core • In Progress</span>
-            </div>
-            <h3 class="project-title">
-              <a href="#" data-project-trigger="matching_engine">Exchange Matching Engine</a>
-            </h3>
-            <p class="project-desc">
-              A C++ simulation of financial exchange operations featuring an L3 order book, price-time priority matching, and efficient order processing workflows.
-            </p>
-            <div class="project-tech-stack">
-              <span class="tech-tag">C++</span>
-              <span class="tech-tag">STL</span>
-              <span class="tech-tag">Order Book</span>
-              <span class="tech-tag">Price-Time Priority</span>
-              <span class="tech-tag">CMake</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                GitHub Profile
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-              <a href="#" data-project-trigger="matching_engine" class="project-link-btn">
-                System Details
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 03: Sanjeevani Herbal Wellness Application -->
-        <article class="project-tile tech-bracketed" data-category="resume mobile">
-          <a href="#" class="project-cover-link" data-project-trigger="sanjeevani" aria-label="View Sanjeevani">
-            <div class="project-specimen-wrap">
-              <canvas class="project-specimen-canvas" data-anim="sanjeevani" aria-label="Symptom Knowledge Graph Simulation"></canvas>
-              <div class="specimen-hud-bar specimen-hud-top">
-                <span class="specimen-hud-pill highlight"><span class="specimen-hud-pulse"></span> SIM 03 · K-GRAPH</span>
-                <span class="specimen-hud-pill">Match: 98%</span>
-              </div>
-              <div class="specimen-hud-bar specimen-hud-bottom">
-                <span class="specimen-hud-pill">Symptoms → Herbs</span>
-                <span class="specimen-hud-pill">Material 3</span>
-              </div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <div class="project-meta-top">
-              <span class="project-category">Mobile Dev / Healthcare</span>
-              <span class="badge badge-green">Resume Core • Jan–Feb 2026</span>
-            </div>
-            <h3 class="project-title">
-              <a href="#" data-project-trigger="sanjeevani">Sanjeevani — Herbal Wellness Application</a>
-            </h3>
-            <p class="project-desc">
-              A cross-platform Flutter application providing symptom-based medicinal herb recommendations, secure authentication, and profile workflows backed by Firebase.
-            </p>
-            <div class="project-tech-stack">
-              <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">Dart</span>
-              <span class="tech-tag">Firebase</span>
-              <span class="tech-tag">Material Design 3</span>
-              <span class="tech-tag">Cross-Platform</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                GitHub Repository
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-              <a href="#" data-project-trigger="sanjeevani" class="project-link-btn">
-                App Overview
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 04: AstroTrack Astronomy Engine -->
-        <article class="project-tile tech-bracketed" data-category="systems mobile">
-          <a href="#" class="project-cover-link" data-project-trigger="astrotrack" aria-label="View AstroTrack">
-            <div class="project-specimen-wrap">
-              <canvas class="project-specimen-canvas" data-anim="astrotrack" aria-label="Celestial Sphere Simulation"></canvas>
-              <div class="specimen-hud-bar specimen-hud-top">
-                <span class="specimen-hud-pill highlight"><span class="specimen-hud-pulse"></span> SIM 04 · CELESTIAL</span>
-                <span class="specimen-hud-pill">Hipparcos J2000</span>
-              </div>
-              <div class="specimen-hud-bar specimen-hud-bottom">
-                <span class="specimen-hud-pill">RA/Dec → Alt/Az</span>
-                <span class="specimen-hud-pill highlight">60 FPS local</span>
-              </div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <div class="project-meta-top">
-              <span class="project-category">Applied Math / Mobile Systems</span>
-              <span class="badge badge-blue">Offline First</span>
-            </div>
-            <h3 class="project-title">
-              <a href="#" data-project-trigger="astrotrack">AstroTrack — Astronomy &amp; Star Tracker</a>
-            </h3>
-            <p class="project-desc">
-              An offline-first mobile astronomy engine converting celestial coordinates into real-time local horizon positions via spherical trigonometry and device sensors.
-            </p>
-            <div class="project-tech-stack">
-              <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">Dart</span>
-              <span class="tech-tag">Spherical Trig</span>
-              <span class="tech-tag">Hipparcos Catalog</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                GitHub Repo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-              <a href="#" data-project-trigger="astrotrack" class="project-link-btn">
-                Math Engine Specs
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 05: Multi-Agent Team -->
-        <article class="project-tile tech-bracketed" data-category="ai">
-          <a href="#" class="project-cover-link" data-project-trigger="multiagent" aria-label="View Multi-Agent Team">
-            <div class="project-specimen-wrap">
-              <canvas class="project-specimen-canvas" data-anim="multiagent" aria-label="LangGraph State Machine Simulation"></canvas>
-              <div class="specimen-hud-bar specimen-hud-top">
-                <span class="specimen-hud-pill highlight"><span class="specimen-hud-pulse"></span> SIM 05 · LANGGRAPH</span>
-                <span class="specimen-hud-pill">4 Agents Active</span>
-              </div>
-              <div class="specimen-hud-bar specimen-hud-bottom">
-                <span class="specimen-hud-pill">Switch Protocol</span>
-                <span class="specimen-hud-pill highlight">SQLite Checkpt</span>
-              </div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <div class="project-meta-top">
-              <span class="project-category">AI Multi-Agent Systems</span>
-              <span class="badge badge-amber">Flip the Switch Hackathon</span>
-            </div>
-            <h3 class="project-title">
-              <a href="#" data-project-trigger="multiagent">Autonomous Multi-Agent Engineering Team</a>
-            </h3>
-            <p class="project-desc">
-              A collaborative developer collective where autonomous AI agents (Planner, Coder, Reviewer, QA) coordinate over Telegram orchestrated with LangGraph state machines.
-            </p>
-            <div class="project-tech-stack">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">LangGraph</span>
-              <span class="tech-tag">Switch Protocol</span>
-              <span class="tech-tag">SQLite</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                GitHub Repo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-              <a href="#" data-project-trigger="multiagent" class="project-link-btn">
-                Architecture Specs
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 06: Aditya-L1 ML -->
-        <article class="project-tile tech-bracketed" data-category="ai">
-          <a href="#" class="project-cover-link" data-project-trigger="aditya" aria-label="View Aditya-L1 ML">
-            <div class="project-specimen-wrap">
-              <canvas class="project-specimen-canvas" data-anim="aditya" aria-label="Aditya-L1 Solar Waveform Simulation"></canvas>
-              <div class="specimen-hud-bar specimen-hud-top">
-                <span class="specimen-hud-pill highlight"><span class="specimen-hud-pulse"></span> SIM 06 · ADITYA-L1</span>
-                <span class="specimen-hud-pill">λ=0.1-0.8nm</span>
-              </div>
-              <div class="specimen-hud-bar specimen-hud-bottom">
-                <span class="specimen-hud-pill">Temporal Attention</span>
-                <span class="specimen-hud-pill highlight">M-Class Flare</span>
-              </div>
-            </div>
-          </a>
-          <div class="project-copy">
-            <div class="project-meta-top">
-              <span class="project-category">Machine Learning / Space Science</span>
-              <span class="badge badge-purple">Research Interest</span>
-            </div>
-            <h3 class="project-title">
-              <a href="#" data-project-trigger="aditya">Aditya-L1 Solar Flare Forecasting System</a>
-            </h3>
-            <p class="project-desc">
-              A deep learning research project exploring solar flare nowcasting and prediction using multi-instrument X-ray time-series observations from ISRO's Aditya-L1 observatory.
-            </p>
-            <div class="project-tech-stack">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Time-Series</span>
-              <span class="tech-tag">Transformers</span>
-              <span class="tech-tag">ISRO Data</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                GitHub Profile
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-              <a href="#" data-project-trigger="aditya" class="project-link-btn">
-                Research Details
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       EXPERIENCE SECTION (Campus Node & GSSoC)
-       ======================================================================== -->
-  <section class="section" id="experience">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Experience</h2>
-          <p class="section-subtitle">Software engineering and open-source contributions.</p>
-        </div>
-      </div>
-
-      <div class="experience-list">
-
-        <!-- Exp 1: Campus Node -->
-        <article class="experience-row tech-bracketed">
-          <div class="org-avatar">CN</div>
-          <div class="experience-copy">
-            <div class="exp-header-line">
-              <h3 class="exp-title">Software Developer — Campus Node</h3>
-              <span class="exp-time">2026 – Present</span>
-            </div>
-            <div class="exp-org">NIT Jalandhar • Jalandhar, India</div>
-            <div class="exp-git-meta">
-              <span class="git-hash">commit: 7f8c21a</span>
-              <span class="git-branch">branch: main</span>
-              <span class="git-branch">nitj/campus-node</span>
-            </div>
-            <ul class="exp-bullets">
-              <li>Developing a campus event-management application to centralize event discovery, organizer workflows, and student participation.</li>
-              <li>Designing application workflows and features for managing campus events, organizers, and event information.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Exp 2: GirlScript Summer of Code -->
-        <article class="experience-row tech-bracketed">
-          <div class="org-avatar">GSS</div>
-          <div class="experience-copy">
-            <div class="exp-header-line">
-              <h3 class="exp-title">Open Source Contributor — GirlScript Summer of Code</h3>
-              <span class="exp-time">May – July 2026</span>
-            </div>
-            <div class="exp-org">GirlScript Foundation • Jalandhar, India</div>
-            <div class="exp-git-meta">
-              <span class="git-hash">commit: 9e3b4d2</span>
-              <span class="git-branch">branch: gssoc-26</span>
-              <span class="git-branch">girlscript/open-source</span>
-            </div>
-            <ul class="exp-bullets">
-              <li>Collaborated with mentors and developers through Git/GitHub; resolved issues and implemented feature enhancements within contribution and review workflows.</li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       EDUCATION & PROBLEM SOLVING SECTION
-       ======================================================================== -->
-  <section class="section section-soft" id="education">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Education &amp; Problem Solving</h2>
-          <p class="section-subtitle">Academic record at NIT Jalandhar and algorithmic practice.</p>
-        </div>
-      </div>
-
-      <div class="academics-grid">
-        
-        <!-- Academic Credentials Card -->
-        <div class="academic-card tech-bracketed">
-          <div>
-            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
-              <span class="badge badge-blue">2025–2029</span>
-              <span class="badge badge-green">9.02 CGPA</span>
-            </div>
-            <h3 class="academic-degree" style="margin-top: 0.5rem;">National Institute of Technology (NIT), Jalandhar</h3>
-            <p class="academic-dept">B.Tech, Mathematics &amp; Computing</p>
-            <p class="academic-inst">Jalandhar, Punjab, India</p>
-          </div>
-
-          <div class="academic-highlights">
-            <h4>Academic Standing &amp; Coursework</h4>
-            <p style="font-size: 0.94rem; color: var(--text); margin-bottom: 0.75rem;">
-              <strong>9.02 CGPA</strong>.
-            </p>
-            <div class="coursework-tags">
-              <span class="tag-pill">Python</span>
-              <span class="tag-pill">Machine Learning</span>
-              <span class="tag-pill">Data Structures &amp; Algorithms</span>
-              <span class="tag-pill">Object-Oriented Programming (OOP)</span>
-              <span class="tag-pill">Linear Algebra</span>
-              <span class="tag-pill">Discrete Mathematics</span>
-              <span class="tag-pill">Probability &amp; Statistics</span>
-              <span class="tag-pill">Standard Template Library (STL)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Problem Solving & LeetCode Live Telemetry Widget -->
-        <div class="academic-card lc-card tech-bracketed" style="justify-content: space-between;">
-          <div>
-            <div class="card-telemetry-header">
-              <div style="display: flex; gap: 0.5rem; align-items: center;">
-                <svg class="telemetry-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
+          <!-- Right Column: Stylized Location Card + Removable Sticky Note -->
+          <div class="hero-meta-col">
+            <div class="location-card">
+              <div class="location-map-wrap" aria-hidden="true">
+                <!-- Stylized minimalist map outline of India with Jalandhar pin -->
+                <svg class="india-map" viewBox="0 0 160 180" fill="none">
+                  <path d="M58 14 L72 10 L82 22 L92 26 L90 38 L104 46 L122 50 L138 46 L146 58 L134 72 L120 72 L114 86 L98 96 L92 114 L82 134 L72 158 L64 166 L56 150 L50 132 L44 114 L42 98 L28 88 L22 72 L38 66 L44 52 L38 38 L46 28 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- Coordinate crosshairs -->
+                  <line x1="12" y1="38" x2="148" y2="38" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 4"/>
+                  <line x1="60" y1="8" x2="60" y2="170" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 4"/>
+                  <!-- Jalandhar Pin -->
+                  <circle class="map-pin-ring" cx="60" cy="38" r="14"/>
+                  <circle class="map-pin-core" cx="60" cy="38" r="4.5"/>
                 </svg>
-                <span class="badge badge-amber">LeetCode Problem Solving</span>
               </div>
-              <span class="live-pill"><span class="live-pulse"></span> LIVE SYNC</span>
-            </div>
-
-            <div class="lc-stats-hero">
-              <div class="lc-big-stat">
-                <span class="lc-number" id="lcTotalSolved">239</span>
-                <span class="lc-label">Problems Solved</span>
-              </div>
-              <div class="lc-acceptance">
-                <span class="lc-acc-rate" id="lcAcceptance">72.7%</span>
-                <span class="lc-acc-label">Acceptance (274 / 377)</span>
+              <div class="location-info">
+                <span class="location-kicker">Based in</span>
+                <strong class="location-city">Jalandhar, India</strong>
+                <span class="location-coords">31.3260° N, 75.5762° E</span>
+                <div class="location-live-time">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="heroLocalTime">--:-- IST</span>
+                </div>
               </div>
             </div>
 
-            <!-- Dynamic Difficulty Progress Bar -->
-            <div class="lc-breakdown-bar">
-              <div class="bar-segment bar-easy" style="width: 42.7%;" title="Easy: 102"></div>
-              <div class="bar-segment bar-medium" style="width: 52.3%;" title="Medium: 125"></div>
-              <div class="bar-segment bar-hard" style="width: 5.0%;" title="Hard: 12"></div>
-            </div>
-
-            <!-- Difficulty Pills -->
-            <div class="lc-difficulty-row">
-              <div class="diff-badge easy">
-                <span class="diff-dot easy"></span>
-                <span class="diff-name">Easy</span>
-                <strong id="lcEasyCount">102</strong>
+            <!-- Playful Dismissible Sticky Note (jawadOS inspired) -->
+            <aside class="sticky-note" id="heroStickyNote" aria-label="Interactive tip">
+              <button type="button" class="sticky-dismiss" id="dismissStickyBtn" aria-label="Dismiss note" title="Dismiss">×</button>
+              <p class="sticky-text">Try pressing <strong>⌘K</strong> to jump around — or tap the <strong>pencil</strong> icon to doodle on the page!</p>
+              <div class="sticky-actions">
+                <button type="button" class="sticky-link" id="stickyDrawBtn">Draw on it</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="sticky-link" id="stickyCmdBtn">Open ⌘K</button>
               </div>
-              <div class="diff-badge medium">
-                <span class="diff-dot medium"></span>
-                <span class="diff-name">Med</span>
-                <strong id="lcMediumCount">125</strong>
-              </div>
-              <div class="diff-badge hard">
-                <span class="diff-dot hard"></span>
-                <span class="diff-name">Hard</span>
-                <strong id="lcHardCount">12</strong>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--rule);">
-            <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="button button-telemetry">
-              View LeetCode Profile (@sujal01go)
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px;"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-            </a>
+            </aside>
           </div>
         </div>
 
-        <!-- GitHub Live Activity & Contribution Telemetry Card -->
-        <div class="academic-card gh-telemetry-card tech-bracketed">
-          <div class="card-telemetry-header">
-            <div style="display: flex; gap: 0.6rem; align-items: center;">
-              <svg class="telemetry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-              <span class="badge badge-blue">GitHub Activity &amp; Repositories</span>
-              <span class="gh-handle">@Sujal01go</span>
-            </div>
-            <span class="live-pill"><span class="live-pulse"></span> LIVE SYNC</span>
-          </div>
-
-          <!-- GitHub Key Stats Grid -->
-          <div class="gh-stats-grid">
-            <div class="gh-stat-box">
-              <span class="gh-stat-val" id="ghRepoCount">20</span>
-              <span class="gh-stat-label">Public Repos</span>
-            </div>
-            <div class="gh-stat-box">
-              <span class="gh-stat-val" id="ghStarCount">13</span>
-              <span class="gh-stat-label">Total Stars</span>
-            </div>
-            <div class="gh-stat-box">
-              <span class="gh-stat-val" id="ghFollowersCount">6</span>
-              <span class="gh-stat-label">Followers</span>
-            </div>
-            <div class="gh-stat-box">
-              <span class="gh-stat-val">C++ &amp; Python</span>
-              <span class="gh-stat-label">Top Languages</span>
-            </div>
-          </div>
-
-          <!-- Real-Time GitHub Contribution Activity Heatmap -->
-          <div class="gh-heatmap-container">
-            <div class="gh-heatmap-header">
-              <span>Contribution Activity Heatmap</span>
-              <span>GitHub API</span>
-            </div>
-            <div class="gh-heatmap-scroll">
-              <img src="https://ghchart.rshah.org/1e40af/Sujal01go" alt="Sujal01go GitHub Contribution Heatmap" class="gh-heatmap-img" loading="lazy">
-            </div>
-          </div>
-
-          <!-- Dynamic Recent Repositories Container -->
-          <div class="gh-recent-repos" id="ghRecentRepos">
-            <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="gh-repo-chip">
-              <span class="repo-name">star-tracker</span>
-              <span class="repo-lang">Dart</span>
-            </a>
-            <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="gh-repo-chip">
-              <span class="repo-name">AI-Invester-intelligence-platform</span>
-              <span class="repo-lang">Python</span>
-            </a>
-            <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="gh-repo-chip">
-              <span class="repo-name">switch-hackathon</span>
-              <span class="repo-lang">Python</span>
-            </a>
-            <a href="https://github.com/Sujal01go/prompt-wars-5" target="_blank" rel="noopener noreferrer" class="gh-repo-chip">
-              <span class="repo-name">prompt-wars-5</span>
-              <span class="repo-lang">TypeScript</span>
-            </a>
-          </div>
-
-          <div style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--rule);">
-            <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="button button-telemetry">
-              Explore All 20 Repositories on GitHub
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px;"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-            </a>
-          </div>
-        </div>
-
+        <!-- Centered Scroll Indicator -->
+        <a href="#about" class="hero-scroll-cue" aria-label="Scroll to About section">
+          <span class="scroll-line"></span>
+        </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========================================================================
-       TECHNICAL SKILLS MATRIX (Exact Resume Skills)
-       ======================================================================== -->
-  <section class="section" id="skills">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Technical Skills</h2>
-          <p class="section-subtitle">Core competencies across mobile &amp; app development, AI/ML, backend systems, and algorithmic problem solving.</p>
-        </div>
-      </div>
-
-      <div class="skills-matrix">
-
-        <!-- Card 1: Mobile & App Development (Highlighted) -->
-        <div class="skill-category-card tech-bracketed">
-          <div class="skill-cat-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            <h3 class="skill-cat-title">Mobile &amp; App Development</h3>
-          </div>
-          <div class="skill-badges-list">
-            <span class="skill-pill highlight-green">Flutter</span>
-            <span class="skill-pill highlight-green">Dart</span>
-            <span class="skill-pill highlight-green">Firebase (Auth &amp; Firestore)</span>
-            <span class="skill-pill highlight-green">Cross-Platform (Android / iOS / Web)</span>
-            <span class="skill-pill highlight">Material Design 3</span>
-            <span class="skill-pill">State Management</span>
-            <span class="skill-pill">Offline-First Architecture</span>
-            <span class="skill-pill">Device Sensor Fusion</span>
-            <span class="skill-pill">REST API Client Integration</span>
-            <span class="skill-pill">Mobile UI/UX Workflows</span>
-          </div>
-        </div>
-
-        <!-- Card 2: Programming Languages -->
-        <div class="skill-category-card tech-bracketed">
-          <div class="skill-cat-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <h3 class="skill-cat-title">Programming Languages</h3>
-          </div>
-          <div class="skill-badges-list">
-            <span class="skill-pill highlight">C++</span>
-            <span class="skill-pill highlight">Python</span>
-            <span class="skill-pill highlight-green">Dart</span>
-            <span class="skill-pill highlight">Java</span>
-            <span class="skill-pill">C</span>
-            <span class="skill-pill">SQL</span>
-          </div>
-        </div>
-
-        <!-- Card 3: AI & Machine Learning -->
-        <div class="skill-category-card tech-bracketed">
-          <div class="skill-cat-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>
-            <h3 class="skill-cat-title">AI &amp; Machine Learning</h3>
-          </div>
-          <div class="skill-badges-list">
-            <span class="skill-pill highlight">Machine Learning</span>
-            <span class="skill-pill highlight">Model Fine-Tuning</span>
-            <span class="skill-pill highlight">Optimized Inferencing</span>
-            <span class="skill-pill highlight">Agent Loops (LangGraph)</span>
-            <span class="skill-pill">RAG &amp; Vector Embeddings</span>
-            <span class="skill-pill">Semantic Chunking</span>
-            <span class="skill-pill">Transformers &amp; Time-Series</span>
-            <span class="skill-pill">TensorFlow</span>
-          </div>
-        </div>
-
-        <!-- Card 4: Backend & Cloud Infrastructure -->
-        <div class="skill-category-card tech-bracketed">
-          <div class="skill-cat-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            <h3 class="skill-cat-title">Backend &amp; Cloud Systems</h3>
-          </div>
-          <div class="skill-badges-list">
-            <span class="skill-pill highlight">FastAPI</span>
-            <span class="skill-pill highlight">REST APIs</span>
-            <span class="skill-pill highlight">PostgreSQL</span>
-            <span class="skill-pill highlight">Docker</span>
-            <span class="skill-pill">SQLAlchemy</span>
-            <span class="skill-pill">Relational Data Modelling</span>
-            <span class="skill-pill">Azure OpenAI &amp; AI Search</span>
-            <span class="skill-pill">AWS (S3, EC2)</span>
-          </div>
-        </div>
-
-        <!-- Card 5: Problem Solving & Core Computer Science -->
-        <div class="skill-category-card tech-bracketed">
-          <div class="skill-cat-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            <h3 class="skill-cat-title">Problem Solving &amp; Core CS</h3>
-          </div>
-          <div class="skill-badges-list">
-            <span class="skill-pill highlight">Data Structures &amp; Algorithms</span>
-            <span class="skill-pill highlight">239+ LeetCode Solved</span>
-            <span class="skill-pill highlight">Object-Oriented Programming (OOP)</span>
-            <span class="skill-pill highlight">C++ Standard Template Library (STL)</span>
-            <span class="skill-pill">Dynamic Programming</span>
-            <span class="skill-pill">Graph Traversals &amp; Trees</span>
-            <span class="skill-pill">Binary Search &amp; Two-Pointer</span>
-          </div>
-        </div>
-
-        <!-- Card 6: Developer Tools & Workflows -->
-        <div class="skill-category-card tech-bracketed">
-          <div class="skill-cat-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            <h3 class="skill-cat-title">Developer Tools &amp; Workflows</h3>
-          </div>
-          <div class="skill-badges-list">
-            <span class="skill-pill highlight">Git &amp; GitHub</span>
-            <span class="skill-pill highlight">Android Studio</span>
-            <span class="skill-pill highlight">VS Code</span>
-            <span class="skill-pill highlight">Docker</span>
-            <span class="skill-pill">GitHub Actions &amp; CI/CD</span>
-            <span class="skill-pill">Postman API Client</span>
-            <span class="skill-pill">Linux / Bash CLI</span>
-            <span class="skill-pill">CMake</span>
-            <span class="skill-pill">Jupyter Notebooks</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       CERTIFICATIONS & RECOGNITION SECTION
-       ======================================================================== -->
-  <section class="section section-soft" id="certifications">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Certifications &amp; Recognition</h2>
-          <p class="section-subtitle">Verified programs and national competition distinctions.</p>
-        </div>
-      </div>
-
-      <div class="cert-grid">
-
-        <!-- Cert 1: ISRO IIRS -->
-        <div class="cert-card">
-          <div class="cert-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-          </div>
-          <div class="cert-content">
-            <h4>AI/ML for Geodata Analytics</h4>
-            <div class="cert-org">Indian Institute of Remote Sensing (IIRS), ISRO • Sep 2026</div>
-            <p class="cert-desc">Completed specialized training focused on applying artificial intelligence and machine learning techniques to geospatial data and analytics.</p>
-          </div>
-        </div>
-
-        <!-- Cert 2: Deloitte -->
-        <div class="cert-card">
-          <div class="cert-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          </div>
-          <div class="cert-content">
-            <h4>Cyber Job Simulation</h4>
-            <div class="cert-org">Deloitte • Nov 2026</div>
-            <p class="cert-desc">Completed a simulated cybersecurity job experience, gaining exposure to practical, role-oriented cybersecurity engineering workflows.</p>
-          </div>
-        </div>
-
-        <!-- Achievement 1: BIS Hackathon -->
-        <div class="cert-card">
-          <div class="cert-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7v2h10v-2h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 4H6v7a6 6 0 0 0 12 0V4z"></path></svg>
-          </div>
-          <div class="cert-content">
-            <h4>Top 10 Team — BIS Innovation Hackathon</h4>
-            <div class="cert-org">Bureau of Indian Standards</div>
-            <p class="cert-desc">Ranked among the top 10 teams nationwide, architecting solutions for real-world standards compliance and automated workflows.</p>
-          </div>
-        </div>
-
-        <!-- Achievement 2: Utkansh -->
-        <div class="cert-card">
-          <div class="cert-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          </div>
-          <div class="cert-content">
-            <h4>Organizing Team Member — Utkansh Fest</h4>
-            <div class="cert-org">NIT Jalandhar Cultural Festival</div>
-            <p class="cert-desc">Supported event coordination, campus management, and student participation for the institute's largest annual festival.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       CONTACT SECTION
-       ======================================================================== -->
-  <section class="section" id="contact">
-    <div class="wrap contact-container">
-      
-      <!-- Left: Contact Details & One-Click Copy -->
-      <div class="contact-info-block">
-        <h2 class="contact-headline">Let's Connect<span style="color: var(--accent);">.</span></h2>
-        
-        <p class="contact-intro">
-          I'm actively looking for software engineering, systems/C++, backend, and AI/ML internship opportunities. Feel free to reach out directly via email or phone.
-        </p>
-
-        <!-- Direct Contact Cards -->
-        <div class="copy-email-box">
-          <span class="copy-email-text">sg127952@gmail.com</span>
-          <button class="copy-btn" data-copy-email>Copy Email</button>
-        </div>
-
-        <div class="copy-email-box">
-          <span class="copy-email-text">+91-7858040272</span>
-          <a href="tel:+917858040272" class="copy-btn" style="text-decoration: none;">Call Now</a>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
-          <a href="mailto:sg127952@gmail.com" class="button button-primary">
-            Send an Email
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-out"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-          </a>
-          <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="button">
-            Download Résumé (PDF)
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-          </a>
-        </div>
-
-        <!-- Social Row -->
-        <div class="contact-social-row" style="margin-top: 1rem;">
-          <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            LinkedIn
-          </a>
-          <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            LeetCode
-          </a>
-        </div>
-      </div>
-
-      <!-- Right: Quick Message Form -->
-      <div class="contact-card">
-        <h3 style="margin: 0 0 1.25rem 0; font-size: 1.15rem; font-weight: 800;">Send a Quick Note</h3>
-        <form id="contactForm" class="contact-form">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" required class="form-input" placeholder="e.g. Alex Sharma">
-          </div>
-          <div class="form-group">
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" required class="form-input" placeholder="alex@company.com">
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required class="form-textarea" placeholder="Hello Sujal, I reviewed your C++ matching engine and AI/ML work..."></textarea>
-          </div>
-          <button type="submit" class="button button-primary" style="margin-top: 0.5rem; width: 100%;">
-            Send Message
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-          </button>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       FOOTER (Exclusive Light Theme)
-       ======================================================================== -->
-  <footer class="site-footer">
-    <div class="wrap">
-      
-      <div class="footer-heading">
-        <div>
-          <h2 class="footer-title">Sujal Kumar<span class="dot">.</span></h2>
-          <p class="footer-intro">Mathematics &amp; Computing • NIT Jalandhar • App Development &amp; AI/ML</p>
-        </div>
-        <div style="display: flex; gap: 0.5rem;">
-          <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="button" style="border-radius: 9999px;">
-            📥 Download Résumé (PDF)
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-columns">
-        
-        <!-- Column 1: Navigation -->
-        <nav class="footer-group" aria-label="Explore">
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="#home">Overview</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Technical Skills</a></li>
-            <li><a href="#certifications">Recognition</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <!-- Column 2: Elsewhere -->
-        <nav class="footer-group" aria-label="Elsewhere">
-          <h3>Elsewhere</h3>
-          <ul>
-            <li>
-              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer">
-                GitHub
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer">
-                LeetCode Profile (250+)
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:sg127952@gmail.com">
-                sg127952@gmail.com
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <!-- Column 3: Positioning -->
-        <div class="footer-group">
-          <h3>Core Positioning</h3>
-          <ul>
-            <li><span style="color: var(--text);">Cross-Platform App Dev (Flutter/Dart)</span></li>
-            <li><span style="color: var(--text);">Applied AI/ML &amp; Backend Systems</span></li>
-            <li><span style="color: var(--text);">Data Structures &amp; Algorithms (250+ LC)</span></li>
-            <li><span style="color: var(--text);">Campus Node (NIT Jalandhar)</span></li>
-            <li><span style="color: var(--text);">B.Tech Mathematics &amp; Computing (NITJ)</span></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Footer Signoff -->
-      <div class="footer-signoff">
-        <p class="signoff">
-          Made with <span class="heart">❤️</span> in Jalandhar • Sujal Kumar
-        </p>
-
-        <div class="visitor-counter">
-          <span>Live Visitors:</span>
-          <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&label=visitors&labelColor=%230f172a&countColor=%231e40af&style=flat" alt="Live Visitors" class="visitor-badge-img" height="20" loading="lazy">
-        </div>
-      </div>
-
-    </div>
-  </footer>
-
-  <!-- ========================================================================
-       PROJECT DEEP DIVE MODAL
-       ======================================================================== -->
-  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-label="Project Details">
-    <div class="modal-content">
-      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
+    <!-- ======================================================================
+         CURTAIN WRAPPER (Slides smoothly over sticky hero with wave horizon)
+         ====================================================================== -->
+    <div class="curtain" id="curtain">
+      <!-- Animated Wave Horizon Divider -->
+      <div class="wave-horizon" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="wave-svg">
+          <path class="wave-back" d="M0,64 C180,18 360,108 540,68 C720,28 900,96 1080,58 C1260,20 1350,52 1440,42 L1440,120 L0,120 Z"></path>
+          <path class="wave-mid" d="M0,80 C200,36 400,112 640,74 C880,36 1080,102 1280,68 C1360,54 1400,60 1440,64 L1440,120 L0,120 Z"></path>
+          <path class="wave-front" d="M0,92 C240,60 480,116 720,86 C960,56 1200,108 1440,84 L1440,120 L0,120 Z"></path>
         </svg>
-      </button>
-      <div id="modalBody">
-        <!-- Dynamically injected via JavaScript -->
+        <canvas class="wave-particles" id="waveParticlesTop"></canvas>
+      </div>
+
+      <!-- ====================================================================
+           ABOUT SECTION (2-Column Sticky Editorial + Dot-Matrix Avatar)
+           ==================================================================== -->
+      <section class="section" id="about">
+        <div class="wrap split-sticky">
+          <div class="sticky-col">
+            <h2 class="section-marker">About</h2>
+            <div class="halftone-card" title="Interactive dot-matrix SK monogram">
+              <canvas id="halftoneCanvas" class="halftone-canvas" aria-label="Interactive dot-matrix monogram for Sujal Kumar"></canvas>
+              <div class="halftone-caption">
+                <span>sujal@nitj-mc</span>
+                <span class="caption-mono">2025–2029</span>
+              </div>
+            </div>
+            <div class="quick-facts">
+              <div class="fact-item">
+                <span class="fact-val">9.02</span>
+                <span class="fact-label">CGPA · Top 10%</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-val">NITJ</span>
+                <span class="fact-label">B.Tech M&amp;C</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-col" id="editorialAbout">
+            <p class="editorial-p is-lit">
+              I'm <strong>Sujal Kumar</strong>, a Mathematics &amp; Computing student who loves turning ideas into <span class="wavy-underline">clean, working software</span> — whether it lives on your phone, behind a FastAPI server, or inside a C++ order book.
+            </p>
+            <p class="editorial-p">
+              Most of my time goes into <span class="wavy-underline">cross-platform Flutter apps</span>, applied <strong>AI/ML pipelines</strong> (RAG, hybrid search, multi-agent LangGraph loops), and grinding algorithmic problem solving so the fundamentals stay razor sharp.
+            </p>
+            <p class="editorial-p">
+              At campus, I build event-management software with <strong>Campus Node</strong>, contribute to open source through <strong>GSSoC</strong>, and help organize <strong>Utkansh</strong>. Right now I'm focused on benchmarking my C++ matching engine and looking for <span class="wavy-underline">Summer 2027 internships</span>.
+            </p>
+
+            <!-- Focus Chips -->
+            <div class="about-focus-strip">
+              <span class="pill-chip pill-blue">Flutter &amp; Dart</span>
+              <span class="pill-chip pill-blue">AI/ML &amp; RAG</span>
+              <span class="pill-chip">C++ &amp; STL</span>
+              <span class="pill-chip">FastAPI &amp; PostgreSQL</span>
+              <span class="pill-chip">Firebase</span>
+              <span class="pill-chip">Docker</span>
+              <span class="pill-chip">LangGraph</span>
+              <span class="pill-chip" id="aboutLcPill">DSA (239+ LC)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MY JOURNEY SECTION (Interactive Milestone Tabs — munito.dev style)
+           ==================================================================== -->
+      <section class="section section-divider" id="journey">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-marker">My Journey</h2>
+              <p class="section-desc">Key chapters from starting B.Tech M&amp;C to shipping apps, AI pipelines, and systems.</p>
+            </div>
+          </div>
+
+          <div class="timeline-shell">
+            <div class="timeline-track-wrap">
+              <div class="timeline-track" aria-hidden="true">
+                <div class="timeline-track-fill" id="timelineTrackFill"></div>
+              </div>
+              <div class="timeline-tabs" role="tablist" aria-label="Journey timeline">
+                <button type="button" class="timeline-tab active" role="tab" aria-selected="true" data-step="0">
+                  <span class="tab-dot"></span>
+                  <span class="tab-label">2025</span>
+                </button>
+                <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="1">
+                  <span class="tab-dot"></span>
+                  <span class="tab-label">Jan '26</span>
+                </button>
+                <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="2">
+                  <span class="tab-dot"></span>
+                  <span class="tab-label">May '26</span>
+                </button>
+                <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="3">
+                  <span class="tab-dot"></span>
+                  <span class="tab-label">Sep '26</span>
+                </button>
+                <button type="button" class="timeline-tab" role="tab" aria-selected="false" data-step="4">
+                  <span class="tab-dot"></span>
+                  <span class="tab-label">Now →</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="timeline-panel" id="timelinePanel" role="tabpanel" aria-live="polite">
+              <div class="timeline-big-num">
+                <span id="tlNumber">2025</span>
+                <small id="tlUnit">chapter 01</small>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-kicker" id="tlKicker">NIT Jalandhar · Foundations</div>
+                <h3 class="timeline-title" id="tlTitle">Started B.Tech in Mathematics &amp; Computing</h3>
+                <p class="timeline-body" id="tlBody">
+                  Joined NIT Jalandhar, built strong mathematical roots (Linear Algebra, Discrete Math, Probability), started C++ STL &amp; LeetCode problem solving, and earned a 9.02 CGPA (top 10% of the batch).
+                </p>
+                <div class="timeline-tags" id="tlTags">
+                  <span class="mono-tag">C++ STL</span>
+                  <span class="mono-tag">Python</span>
+                  <span class="mono-tag">9.02 CGPA</span>
+                  <span class="mono-tag">Discrete Math</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PROJECTS SECTION (Proof-of-Work Strip + 2-Col Live Sim Cards)
+           ==================================================================== -->
+      <section class="section section-divider" id="projects">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-marker">Projects</h2>
+              <p class="section-desc">Interactive live simulations paired with honest build status and architecture deep dives.</p>
+            </div>
+
+            <div class="project-filters" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+              <button type="button" class="filter-btn" data-filter="resume">Resume Core</button>
+              <button type="button" class="filter-btn" data-filter="ai">AI &amp; ML</button>
+              <button type="button" class="filter-btn" data-filter="mobile">Mobile Apps</button>
+              <button type="button" class="filter-btn" data-filter="systems">C++ &amp; Systems</button>
+            </div>
+          </div>
+
+          <!-- Aggregate Proof-of-Work Metrics Strip (munito.dev inspired) -->
+          <div class="proof-strip">
+            <div class="proof-item">
+              <strong class="proof-num" id="proofLcCount">239+</strong>
+              <span class="proof-label">LeetCode DSA solved</span>
+            </div>
+            <div class="proof-item">
+              <strong class="proof-num" id="proofRepoCount">20</strong>
+              <span class="proof-label">public GitHub repos</span>
+            </div>
+            <div class="proof-item">
+              <strong class="proof-num">9.02</strong>
+              <span class="proof-label">CGPA at NIT Jalandhar</span>
+            </div>
+            <div class="proof-item">
+              <strong class="proof-num">6</strong>
+              <span class="proof-label">featured builds &amp; sims</span>
+            </div>
+          </div>
+          <p class="proof-footnote">Live stats auto-sync from GitHub &amp; LeetCode APIs (verified snapshots shown when offline). Click any project card to open its interactive preview window.</p>
+
+          <!-- 2-Column Project Cards Grid -->
+          <div class="project-grid" id="projectGrid">
+
+            <!-- 01: Financial Intelligence & RAG Engine -->
+            <article class="project-card" data-category="resume ai systems" data-project-id="investintel">
+              <div class="card-media" data-project-trigger="investintel" role="button" tabindex="0" aria-label="Open preview for Financial Intelligence and RAG Engine">
+                <canvas class="project-specimen-canvas" data-anim="investintel"></canvas>
+                <div class="media-hud-top">
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 01 · RAG</span>
+                  <span class="hud-chip">k=5 chunks</span>
+                </div>
+                <div class="media-hud-bottom">
+                  <span class="hud-chip">BM25 + Cosine</span>
+                  <span class="hud-chip">cos(θ)=0.94</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <span class="card-kicker">AI / Backend · 2026</span>
+                    <h3 class="card-title">
+                      <a href="#" data-project-trigger="investintel">Financial Intelligence &amp; RAG Engine</a>
+                    </h3>
+                  </div>
+                  <div class="phase-readout">
+                    <strong>100%</strong>
+                    <span>6 of 6 phases</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Converts SEC 10-K/10-Q PDFs into structured Markdown, indexes disclosures for hybrid search, and extracts KPIs into PostgreSQL via FastAPI &amp; GPT-4o.
+                </p>
+                <div class="phase-bar" aria-label="6 of 6 phases completed">
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                </div>
+                <div class="card-tags">
+                  <span class="mono-tag">Python</span>
+                  <span class="mono-tag">FastAPI</span>
+                  <span class="mono-tag">Azure OpenAI</span>
+                  <span class="mono-tag">PostgreSQL</span>
+                  <span class="mono-tag">Docker</span>
+                </div>
+                <div class="card-foot">
+                  <button type="button" class="card-action-primary" data-project-trigger="investintel">
+                    Open Preview
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                  <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="card-action-link">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02: Exchange Matching Engine -->
+            <article class="project-card" data-category="resume systems" data-project-id="matching_engine">
+              <div class="card-media" data-project-trigger="matching_engine" role="button" tabindex="0" aria-label="Open preview for Exchange Matching Engine">
+                <canvas class="project-specimen-canvas" data-anim="matching_engine"></canvas>
+                <div class="media-hud-top">
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 02 · L3 BOOK</span>
+                  <span class="hud-chip">FIFO PRIORITY</span>
+                </div>
+                <div class="media-hud-bottom">
+                  <span class="hud-chip">BBO: 104.25 / 104.30</span>
+                  <span class="hud-chip hud-accent">MATCH @ 104.28</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <span class="card-kicker">C++ / Systems · In Progress</span>
+                    <h3 class="card-title">
+                      <a href="#" data-project-trigger="matching_engine">Exchange Matching Engine</a>
+                    </h3>
+                  </div>
+                  <div class="phase-readout">
+                    <strong>50%</strong>
+                    <span>3 of 6 phases</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Modern C++ simulation of core exchange workflows: L3 order book management, price-time priority FIFO matching, and cache-conscious layouts.
+                </p>
+                <div class="phase-bar" aria-label="3 of 6 phases completed">
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg"></span>
+                  <span class="phase-seg"></span>
+                  <span class="phase-seg"></span>
+                </div>
+                <div class="card-tags">
+                  <span class="mono-tag">C++</span>
+                  <span class="mono-tag">STL</span>
+                  <span class="mono-tag">L3 Order Book</span>
+                  <span class="mono-tag">FIFO</span>
+                  <span class="mono-tag">CMake</span>
+                </div>
+                <div class="card-foot">
+                  <button type="button" class="card-action-primary" data-project-trigger="matching_engine">
+                    Open Preview
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                  <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="card-action-link">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03: Sanjeevani -->
+            <article class="project-card" data-category="resume mobile" data-project-id="sanjeevani">
+              <div class="card-media" data-project-trigger="sanjeevani" role="button" tabindex="0" aria-label="Open preview for Sanjeevani Herbal Wellness App">
+                <canvas class="project-specimen-canvas" data-anim="sanjeevani"></canvas>
+                <div class="media-hud-top">
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 03 · K-GRAPH</span>
+                  <span class="hud-chip">Match: 98%</span>
+                </div>
+                <div class="media-hud-bottom">
+                  <span class="hud-chip">Symptoms → Herbs</span>
+                  <span class="hud-chip">Material 3</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <span class="card-kicker">Mobile Dev · Jan–Feb 2026</span>
+                    <h3 class="card-title">
+                      <a href="#" data-project-trigger="sanjeevani">Sanjeevani — Herbal Wellness App</a>
+                    </h3>
+                  </div>
+                  <div class="phase-readout">
+                    <strong>100%</strong>
+                    <span>5 of 5 phases</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Cross-platform Flutter &amp; Material 3 app delivering symptom-based medicinal herb recommendations, Firebase Auth, profiles, and cart workflows.
+                </p>
+                <div class="phase-bar" aria-label="5 of 5 phases completed">
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                </div>
+                <div class="card-tags">
+                  <span class="mono-tag">Flutter</span>
+                  <span class="mono-tag">Dart</span>
+                  <span class="mono-tag">Firebase</span>
+                  <span class="mono-tag">Material 3</span>
+                  <span class="mono-tag">Android/iOS</span>
+                </div>
+                <div class="card-foot">
+                  <button type="button" class="card-action-primary" data-project-trigger="sanjeevani">
+                    Open Preview
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                  <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="card-action-link">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04: AstroTrack -->
+            <article class="project-card" data-category="mobile systems" data-project-id="astrotrack">
+              <div class="card-media" data-project-trigger="astrotrack" role="button" tabindex="0" aria-label="Open preview for AstroTrack Star Tracker">
+                <canvas class="project-specimen-canvas" data-anim="astrotrack"></canvas>
+                <div class="media-hud-top">
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 04 · CELESTIAL</span>
+                  <span class="hud-chip">Hipparcos J2000</span>
+                </div>
+                <div class="media-hud-bottom">
+                  <span class="hud-chip">RA/Dec → Alt/Az</span>
+                  <span class="hud-chip hud-accent">60 FPS local</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <span class="card-kicker">Applied Math / Mobile · Offline First</span>
+                    <h3 class="card-title">
+                      <a href="#" data-project-trigger="astrotrack">AstroTrack — Star Tracker Engine</a>
+                    </h3>
+                  </div>
+                  <div class="phase-readout">
+                    <strong>100%</strong>
+                    <span>5 of 5 phases</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Offline-first mobile astronomy engine transforming Hipparcos J2000 coordinates into real-time local Alt/Az positions via spherical trigonometry &amp; AR sensors.
+                </p>
+                <div class="phase-bar" aria-label="5 of 5 phases completed">
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                </div>
+                <div class="card-tags">
+                  <span class="mono-tag">Flutter</span>
+                  <span class="mono-tag">Dart</span>
+                  <span class="mono-tag">Spherical Trig</span>
+                  <span class="mono-tag">Hipparcos</span>
+                </div>
+                <div class="card-foot">
+                  <button type="button" class="card-action-primary" data-project-trigger="astrotrack">
+                    Open Preview
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                  <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="card-action-link">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05: Autonomous Multi-Agent Team -->
+            <article class="project-card" data-category="ai" data-project-id="multiagent">
+              <div class="card-media" data-project-trigger="multiagent" role="button" tabindex="0" aria-label="Open preview for Autonomous Multi-Agent Engineering Team">
+                <canvas class="project-specimen-canvas" data-anim="multiagent"></canvas>
+                <div class="media-hud-top">
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 05 · LANGGRAPH</span>
+                  <span class="hud-chip">4 Agents</span>
+                </div>
+                <div class="media-hud-bottom">
+                  <span class="hud-chip">Switch Protocol</span>
+                  <span class="hud-chip hud-accent">SQLite Checkpt</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <span class="card-kicker">AI Agents · Flip the Switch Hackathon</span>
+                    <h3 class="card-title">
+                      <a href="#" data-project-trigger="multiagent">Multi-Agent Engineering Team</a>
+                    </h3>
+                  </div>
+                  <div class="phase-readout">
+                    <strong>100%</strong>
+                    <span>4 of 4 phases</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Autonomous AI developer collective (Planner, Coder, Reviewer, QA) coordinating over Telegram with LangGraph state machines and SQLite checkpointers.
+                </p>
+                <div class="phase-bar" aria-label="4 of 4 phases completed">
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                </div>
+                <div class="card-tags">
+                  <span class="mono-tag">Python</span>
+                  <span class="mono-tag">LangGraph</span>
+                  <span class="mono-tag">Switch Protocol</span>
+                  <span class="mono-tag">SQLite</span>
+                </div>
+                <div class="card-foot">
+                  <button type="button" class="card-action-primary" data-project-trigger="multiagent">
+                    Open Preview
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                  <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="card-action-link">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06: Aditya-L1 Solar Flare Forecasting -->
+            <article class="project-card" data-category="ai" data-project-id="aditya">
+              <div class="card-media" data-project-trigger="aditya" role="button" tabindex="0" aria-label="Open preview for Aditya-L1 Solar Flare Forecasting">
+                <canvas class="project-specimen-canvas" data-anim="aditya"></canvas>
+                <div class="media-hud-top">
+                  <span class="hud-chip hud-live"><span class="hud-dot"></span> SIM 06 · ADITYA-L1</span>
+                  <span class="hud-chip">λ=0.1-0.8nm</span>
+                </div>
+                <div class="media-hud-bottom">
+                  <span class="hud-chip">Temporal Attention</span>
+                  <span class="hud-chip hud-accent">M-Class Flare</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-head">
+                  <div>
+                    <span class="card-kicker">ML Research · Space Science</span>
+                    <h3 class="card-title">
+                      <a href="#" data-project-trigger="aditya">Aditya-L1 Solar Flare Forecasting</a>
+                    </h3>
+                  </div>
+                  <div class="phase-readout">
+                    <strong>40%</strong>
+                    <span>2 of 5 phases</span>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Deep learning research exploring solar flare nowcasting with temporal Transformers on multi-spectral X-ray data from ISRO's Aditya-L1 observatory.
+                </p>
+                <div class="phase-bar" aria-label="2 of 5 phases completed">
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg filled"></span>
+                  <span class="phase-seg"></span>
+                  <span class="phase-seg"></span>
+                  <span class="phase-seg"></span>
+                </div>
+                <div class="card-tags">
+                  <span class="mono-tag">Python</span>
+                  <span class="mono-tag">Time-Series</span>
+                  <span class="mono-tag">Transformers</span>
+                  <span class="mono-tag">ISRO Data</span>
+                </div>
+                <div class="card-foot">
+                  <button type="button" class="card-action-primary" data-project-trigger="aditya">
+                    Open Preview
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                  <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="card-action-link">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           EXPERIENCE SECTION (Minimal Editorial Rows with Git Metadata)
+           ==================================================================== -->
+      <section class="section section-divider" id="experience">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-marker">Experience</h2>
+              <p class="section-desc">Campus engineering and open-source contribution workflows.</p>
+            </div>
+          </div>
+
+          <div class="exp-list">
+            <article class="exp-row">
+              <div class="exp-date">2026 — Present</div>
+              <div class="exp-main">
+                <div class="exp-top">
+                  <h3>Software Developer — Campus Node</h3>
+                  <span class="mono-tag">branch: main</span>
+                </div>
+                <div class="exp-org">NIT Jalandhar · Jalandhar, India</div>
+                <ul>
+                  <li>Developing a campus event-management application to centralize event discovery, organizer workflows, and student participation.</li>
+                  <li>Designing application workflows and features for managing campus events, organizers, and event information.</li>
+                </ul>
+              </div>
+              <div class="exp-hash">7f8c21a</div>
+            </article>
+
+            <article class="exp-row">
+              <div class="exp-date">May — Jul 2026</div>
+              <div class="exp-main">
+                <div class="exp-top">
+                  <h3>Open Source Contributor — GirlScript Summer of Code</h3>
+                  <span class="mono-tag">branch: gssoc-26</span>
+                </div>
+                <div class="exp-org">GirlScript Foundation · Remote / Jalandhar</div>
+                <ul>
+                  <li>Collaborated with mentors and developers through Git/GitHub; resolved issues and implemented feature enhancements within code-review workflows.</li>
+                </ul>
+              </div>
+              <div class="exp-hash">9e3b4d2</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           EDUCATION & LIVE TELEMETRY (LeetCode + GitHub)
+           ==================================================================== -->
+      <section class="section section-divider" id="education">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-marker">Education &amp; Live Activity</h2>
+              <p class="section-desc">Academic credentials and real-time coding telemetry from LeetCode &amp; GitHub.</p>
+            </div>
+          </div>
+
+          <!-- Education Feature Row -->
+          <div class="edu-banner">
+            <div class="edu-left">
+              <div class="edu-badges">
+                <span class="pill-chip pill-blue">2025 – 2029</span>
+                <span class="pill-chip pill-green">9.02 CGPA · Top 10%</span>
+              </div>
+              <h3>National Institute of Technology (NIT), Jalandhar</h3>
+              <p>B.Tech in Mathematics &amp; Computing · Jalandhar, Punjab, India</p>
+            </div>
+            <div class="edu-coursework">
+              <span class="mono-tag">Data Structures &amp; Algorithms</span>
+              <span class="mono-tag">Machine Learning</span>
+              <span class="mono-tag">Linear Algebra</span>
+              <span class="mono-tag">Discrete Math</span>
+              <span class="mono-tag">Probability &amp; Stats</span>
+              <span class="mono-tag">OOP &amp; STL</span>
+            </div>
+          </div>
+
+          <!-- Live Telemetry Bento -->
+          <div class="telemetry-grid">
+            <!-- LeetCode Live Card -->
+            <div class="telemetry-card">
+              <div class="telemetry-head">
+                <div class="telemetry-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  <span>LeetCode <strong>@sujal01go</strong></span>
+                </div>
+                <span class="live-tag"><span class="status-dot"></span> LIVE</span>
+              </div>
+
+              <div class="lc-hero">
+                <div>
+                  <div class="big-stat" id="lcTotalSolved">239</div>
+                  <div class="stat-sub">problems solved</div>
+                </div>
+                <div class="lc-acc">
+                  <strong id="lcAcceptance">72.7%</strong>
+                  <span>acceptance rate</span>
+                </div>
+              </div>
+
+              <div class="lc-bar" aria-label="LeetCode difficulty distribution">
+                <span class="lc-seg lc-easy" style="width: 42.7%;" title="Easy: 102"></span>
+                <span class="lc-seg lc-med" style="width: 52.3%;" title="Medium: 125"></span>
+                <span class="lc-seg lc-hard" style="width: 5.0%;" title="Hard: 12"></span>
+              </div>
+
+              <div class="lc-diffs">
+                <div class="diff-pill"><span class="dot easy"></span> Easy <strong id="lcEasyCount">102</strong></div>
+                <div class="diff-pill"><span class="dot med"></span> Medium <strong id="lcMediumCount">125</strong></div>
+                <div class="diff-pill"><span class="dot hard"></span> Hard <strong id="lcHardCount">12</strong></div>
+              </div>
+
+              <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="telemetry-link">
+                View LeetCode Profile ↗
+              </a>
+            </div>
+
+            <!-- GitHub Live Card -->
+            <div class="telemetry-card">
+              <div class="telemetry-head">
+                <div class="telemetry-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  <span>GitHub <strong>@Sujal01go</strong></span>
+                </div>
+                <span class="live-tag"><span class="status-dot"></span> LIVE</span>
+              </div>
+
+              <div class="gh-mini-stats">
+                <div><strong id="ghRepoCount">20</strong><span>repos</span></div>
+                <div><strong id="ghStarCount">13</strong><span>stars</span></div>
+                <div><strong id="ghFollowersCount">6</strong><span>followers</span></div>
+                <div><strong>C++ / Py</strong><span>top langs</span></div>
+              </div>
+
+              <div class="gh-heatmap-wrap">
+                <img src="https://ghchart.rshah.org/3b82f6/Sujal01go" alt="GitHub contribution heatmap for Sujal01go" class="gh-heatmap" loading="lazy">
+              </div>
+
+              <div class="gh-repos" id="ghRecentRepos">
+                <a href="https://github.com/Sujal01go/star-tracker" target="_blank" rel="noopener noreferrer" class="repo-chip">
+                  <span>star-tracker</span><small>Dart</small>
+                </a>
+                <a href="https://github.com/Sujal01go/AI-Invester-intelligence-platform" target="_blank" rel="noopener noreferrer" class="repo-chip">
+                  <span>AI-Invester-intelligence-platform</span><small>Python</small>
+                </a>
+                <a href="https://github.com/Sujal01go/switch-hackathon" target="_blank" rel="noopener noreferrer" class="repo-chip">
+                  <span>switch-hackathon</span><small>Python</small>
+                </a>
+                <a href="https://github.com/Sujal01go/sanjeevani" target="_blank" rel="noopener noreferrer" class="repo-chip">
+                  <span>sanjeevani</span><small>Dart</small>
+                </a>
+              </div>
+
+              <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="telemetry-link">
+                Explore All Repositories ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SKILLS TOOLBOX (Compact Bento — jawadOS /uses inspired)
+           ==================================================================== -->
+      <section class="section section-divider" id="skills">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-marker">Toolbox &amp; Skills</h2>
+              <p class="section-desc">Languages, frameworks, and tools I actually ship with.</p>
+            </div>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card skill-card-featured">
+              <div class="skill-card-head">
+                <span class="skill-idx">01</span>
+                <h3>Mobile &amp; App Dev</h3>
+              </div>
+              <div class="skill-pills">
+                <span class="pill-chip pill-blue">Flutter</span>
+                <span class="pill-chip pill-blue">Dart</span>
+                <span class="pill-chip pill-blue">Firebase</span>
+                <span class="pill-chip">Material 3</span>
+                <span class="pill-chip">Offline-First</span>
+                <span class="pill-chip">Sensor Fusion</span>
+                <span class="pill-chip">Android / iOS / Web</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-card-head">
+                <span class="skill-idx">02</span>
+                <h3>Languages</h3>
+              </div>
+              <div class="skill-pills">
+                <span class="pill-chip pill-blue">C++</span>
+                <span class="pill-chip pill-blue">Python</span>
+                <span class="pill-chip">Dart</span>
+                <span class="pill-chip">Java</span>
+                <span class="pill-chip">C</span>
+                <span class="pill-chip">SQL</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-card-head">
+                <span class="skill-idx">03</span>
+                <h3>AI &amp; Machine Learning</h3>
+              </div>
+              <div class="skill-pills">
+                <span class="pill-chip pill-blue">RAG &amp; Embeddings</span>
+                <span class="pill-chip pill-blue">LangGraph Agents</span>
+                <span class="pill-chip">Fine-Tuning</span>
+                <span class="pill-chip">Transformers</span>
+                <span class="pill-chip">TensorFlow</span>
+                <span class="pill-chip">Semantic Chunking</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-card-head">
+                <span class="skill-idx">04</span>
+                <h3>Backend &amp; Cloud</h3>
+              </div>
+              <div class="skill-pills">
+                <span class="pill-chip pill-blue">FastAPI</span>
+                <span class="pill-chip">REST APIs</span>
+                <span class="pill-chip">PostgreSQL</span>
+                <span class="pill-chip">Docker</span>
+                <span class="pill-chip">SQLAlchemy</span>
+                <span class="pill-chip">Azure AI</span>
+                <span class="pill-chip">AWS (S3, EC2)</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-card-head">
+                <span class="skill-idx">05</span>
+                <h3>Core CS &amp; DSA</h3>
+              </div>
+              <div class="skill-pills">
+                <span class="pill-chip pill-blue">Data Structures</span>
+                <span class="pill-chip">Algorithms</span>
+                <span class="pill-chip">C++ STL</span>
+                <span class="pill-chip">OOP</span>
+                <span class="pill-chip">Dynamic Programming</span>
+                <span class="pill-chip">Graphs &amp; Trees</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-card-head">
+                <span class="skill-idx">06</span>
+                <h3>Workflow &amp; Tools</h3>
+              </div>
+              <div class="skill-pills">
+                <span class="pill-chip">Git &amp; GitHub</span>
+                <span class="pill-chip">GitHub Actions</span>
+                <span class="pill-chip">Android Studio</span>
+                <span class="pill-chip">VS Code</span>
+                <span class="pill-chip">Linux / Bash</span>
+                <span class="pill-chip">CMake</span>
+                <span class="pill-chip">Postman</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CERTIFICATIONS & RECOGNITION
+           ==================================================================== -->
+      <section class="section section-divider" id="certifications">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-marker">Recognition</h2>
+              <p class="section-desc">Certifications, hackathons, and campus leadership.</p>
+            </div>
+          </div>
+
+          <div class="rec-grid">
+            <article class="rec-row">
+              <span class="rec-year">Sep 2026</span>
+              <div>
+                <h3>AI/ML for Geodata Analytics</h3>
+                <p>Indian Institute of Remote Sensing (IIRS), ISRO — applying AI/ML models to geospatial analytics.</p>
+              </div>
+              <span class="pill-chip">Cert</span>
+            </article>
+
+            <article class="rec-row">
+              <span class="rec-year">Nov 2026</span>
+              <div>
+                <h3>Cyber Job Simulation</h3>
+                <p>Deloitte — hands-on simulation covering practical, role-oriented cybersecurity engineering workflows.</p>
+              </div>
+              <span class="pill-chip">Cert</span>
+            </article>
+
+            <article class="rec-row">
+              <span class="rec-year">National</span>
+              <div>
+                <h3>Top 10 Team — BIS Innovation Hackathon</h3>
+                <p>Bureau of Indian Standards — ranked top 10 nationwide architecting automated standards-compliance workflows.</p>
+              </div>
+              <span class="pill-chip pill-blue">Top 10</span>
+            </article>
+
+            <article class="rec-row">
+              <span class="rec-year">NITJ</span>
+              <div>
+                <h3>Organizing Team Member — Utkansh Fest</h3>
+                <p>Supported event coordination, logistics, and campus management for NIT Jalandhar's flagship annual festival.</p>
+              </div>
+              <span class="pill-chip">Campus</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TERMINAL FAQ (munito.dev signature component)
+           ==================================================================== -->
+      <section class="section section-divider" id="faq">
+        <div class="wrap split-sticky">
+          <div class="sticky-col">
+            <h2 class="section-marker">FAQ</h2>
+            <p class="section-desc">Quick answers recruiters and collaborators usually ask.</p>
+          </div>
+
+          <div class="faq-stack">
+            <article class="term-card">
+              <div class="term-head">$ What roles are you looking for?</div>
+              <div class="term-body">
+                Software Engineering, Mobile App Development (Flutter/Dart), Backend / AI-ML, or C++ Systems internships for Summer 2027 — remote or on-site.
+              </div>
+            </article>
+
+            <article class="term-card">
+              <div class="term-head">$ What is your go-to tech stack?</div>
+              <div class="term-body">
+                Flutter &amp; Dart + Firebase for cross-platform apps; Python, FastAPI, PostgreSQL &amp; Azure/LangGraph for AI &amp; backend services; modern C++ (STL + CMake) for systems &amp; DSA.
+              </div>
+            </article>
+
+            <article class="term-card">
+              <div class="term-head">$ Why is the Exchange Matching Engine at 50%?</div>
+              <div class="term-body">
+                Because I prefer honest progress over hype. Core order intake and FIFO matching are underway — latency numbers and benchmark claims stay omitted until properly measured and verified.
+              </div>
+            </article>
+
+            <article class="term-card">
+              <div class="term-head">$ Are you open to collaborations or hackathons?</div>
+              <div class="term-body">
+                Always. Especially anything combining mobile UX, applied AI agents, or mathematical/systems problems. Reach out anytime!
+              </div>
+            </article>
+
+            <article class="term-card">
+              <div class="term-head">$ Location &amp; availability?</div>
+              <div class="term-body">
+                Based in Jalandhar, India (IST, UTC+5:30). Currently in B.Tech Mathematics &amp; Computing at NIT Jalandhar (Class of 2029). <span class="term-cursor" aria-hidden="true"></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CLOSING CTA (High-whitespace editorial block — munito.dev style)
+           ==================================================================== -->
+      <section class="section closing-cta" id="contact">
+        <div class="wrap">
+          <p class="cta-hand hand-note">Got an idea, role, or hackathon team?</p>
+          <h2 class="cta-headline">Shall we build<br>something?</h2>
+          <a href="mailto:sg127952@gmail.com" class="cta-email">
+            <span>sg127952@gmail.com</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+          <p class="cta-sub">I'm open to internships, open-source collaborations, and good engineering conversations.</p>
+        </div>
+
+        <!-- Subtle footer wave horizon -->
+        <div class="wave-horizon wave-footer" aria-hidden="true">
+          <svg viewBox="0 0 1440 100" preserveAspectRatio="none" class="wave-svg">
+            <path class="wave-footer-path" d="M0,56 C220,16 440,86 720,46 C1000,8 1220,74 1440,38 L1440,100 L0,100 Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           UTILITY FOOTER (Copy pills + Quick message + Live IST + Visitors)
+           ==================================================================== -->
+      <footer class="site-footer">
+        <div class="wrap">
+          <div class="footer-top">
+            <div class="footer-id">
+              <div class="footer-avatar" aria-hidden="true">SK</div>
+              <div>
+                <h2 class="footer-title">Let's work together</h2>
+                <p class="footer-subtitle">Sujal Kumar · Mathematics &amp; Computing · NIT Jalandhar</p>
+              </div>
+            </div>
+
+            <div class="footer-quick-actions">
+              <button type="button" class="pill-action" data-copy-email>
+                <span class="pill-action-label">Email</span>
+                <strong>sg127952@gmail.com</strong>
+                <span class="pill-action-icon">Copy</span>
+              </button>
+              <a href="tel:+917858040272" class="pill-action">
+                <span class="pill-action-label">Phone</span>
+                <strong>+91-7858040272</strong>
+                <span class="pill-action-icon">Call</span>
+              </a>
+              <button type="button" class="pill-action pill-action-accent" id="openMessageBtn">
+                <span class="pill-action-label">Message</span>
+                <strong>Send a quick note</strong>
+                <span class="pill-action-icon">Open form ↗</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expandable Inline Quick Message Form -->
+          <div class="message-drawer" id="messageDrawer" hidden>
+            <form id="contactForm" class="message-form">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="msgName">Your Name</label>
+                  <input type="text" id="msgName" name="name" required placeholder="e.g. Alex Sharma">
+                </div>
+                <div class="form-field">
+                  <label for="msgEmail">Your Email</label>
+                  <input type="email" id="msgEmail" name="email" required placeholder="alex@company.com">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="msgBody">Message</label>
+                <textarea id="msgBody" name="message" rows="3" required placeholder="Hi Sujal, I saw your portfolio and wanted to chat about..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Send via Email Client ↗</button>
+                <button type="button" class="btn btn-ghost" id="closeMessageBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Social & Resume Pills -->
+          <div class="footer-links-row">
+            <a href="https://github.com/Sujal01go" target="_blank" rel="noopener noreferrer" class="footer-pill">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/sujal-gupta-4198b9368/" target="_blank" rel="noopener noreferrer" class="footer-pill">LinkedIn ↗</a>
+            <a href="https://leetcode.com/u/sujal01go/" target="_blank" rel="noopener noreferrer" class="footer-pill">LeetCode ↗</a>
+            <a href="assets/resume/Sujal_Kumar_Resume.pdf" download="Sujal_Kumar_Resume.pdf" class="footer-pill footer-pill-accent">Download Résumé (PDF) ↓</a>
+            <a href="assets/resume/resume.html" target="_blank" rel="noopener noreferrer" class="footer-pill">View Web Résumé ↗</a>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Sujal Kumar · Built with craft in Jalandhar, India</p>
+            <div class="footer-meta">
+              <span class="meta-clock">Local time <strong id="footerLocalTime">--:--:-- IST</strong></span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="visitor-wrap" id="visitorWrap">
+                <span>Visits</span>
+                <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsujal01go.github.io&amp;label=views&amp;labelColor=%23181c26&amp;countColor=%233b82f6&amp;style=flat" alt="Live Visitor Count" class="visitor-badge-img" height="18" loading="lazy" onerror="var w=document.getElementById('visitorWrap');if(w)w.style.display='none';">
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div><!-- /.curtain -->
+  </main>
+
+  <!-- ========================================================================
+       FLOATING BOTTOM QUICK-DOCK (Desktop magnification + Mobile thumb bar)
+       ======================================================================== -->
+  <nav class="floating-dock" id="floatingDock" aria-label="Quick navigation dock">
+    <a href="#home" class="dock-item active" data-tooltip="Home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="#about" class="dock-item dock-desktop-only" data-tooltip="About" aria-label="About">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 1 0-16 0"></path></svg>
+      <span>About</span>
+    </a>
+    <a href="#projects" class="dock-item" data-tooltip="Projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+      <span>Work</span>
+    </a>
+    <button type="button" class="dock-item" id="dockSearchBtn" data-tooltip="Search (⌘K)" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <span>Search</span>
+    </button>
+    <a href="#experience" class="dock-item dock-desktop-only" data-tooltip="Experience" aria-label="Experience">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+      <span>Exp</span>
+    </a>
+    <a href="#skills" class="dock-item dock-mobile-only" data-tooltip="Skills" aria-label="Skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      <span>Skills</span>
+    </a>
+    <a href="#contact" class="dock-item" data-tooltip="Contact" aria-label="Contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <span>Contact</span>
+    </a>
+    <span class="dock-divider dock-desktop-only" aria-hidden="true"></span>
+    <button type="button" class="dock-item dock-desktop-only" id="dockDrawBtn" data-tooltip="Sketch mode" aria-label="Sketch mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+      <span>Draw</span>
+    </button>
+    <button type="button" class="dock-item dock-desktop-only" id="dockThemeBtn" data-tooltip="Toggle theme" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <span>Theme</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       OS-STYLE PROJECT PREVIEW WINDOW MODAL (jawadOS Preview inspired)
+       ======================================================================== -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalWindowTitle">
+    <div class="modal-window">
+      <div class="modal-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <button type="button" class="w-dot w-close" id="modalDotClose" aria-label="Close"></button>
+          <span class="w-dot w-min"></span>
+          <span class="w-dot w-max"></span>
+        </div>
+        <div class="modal-chrome-title" id="modalWindowTitle">Preview — Project</div>
+        <div class="modal-chrome-nav">
+          <button type="button" class="modal-nav-btn" id="modalPrevBtn" aria-label="Previous project" title="Previous (←)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="modal-nav-btn" id="modalNextBtn" aria-label="Next project" title="Next (→)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SPOTLIGHT / COMMAND PALETTE (⌘K / Ctrl+K)
+       ======================================================================== -->
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmdInput" placeholder="Search projects, jump to section, toggle theme..." autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>Esc</kbd> close</span>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>
