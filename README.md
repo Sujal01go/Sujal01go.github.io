@@ -1,4 +1,4 @@
-# Sujal Kumar — sujalOS Portfolio
+# Sujal Kumar — Personal Portfolio
 
 > **App Development, AI/ML & Systems**  
 > A hand-inked white-paper portfolio combining **jawadjalal.com**'s sketchy OS chrome & personality with **munito.dev**'s kinetic marquee, wave curtain, dot-matrix portrait, interactive timeline, and terminal FAQ.

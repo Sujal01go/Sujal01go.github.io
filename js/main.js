@@ -1,5 +1,5 @@
 /**
- * SUJAL KUMAR — sujalOS Interactive Engine
+ * SUJAL KUMAR — Portfolio Interactive Engine
  * White Sketchy Ink-on-Paper (jawadOS) + Liquid Motion & Dot-Matrix (munito.dev)
  */
 
@@ -1033,7 +1033,7 @@ function initContactControls() {
   document.getElementById('contactForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target;
-    const subj = encodeURIComponent(`sujalOS Inquiry from ${f.name.value.trim()}`);
+    const subj = encodeURIComponent(`Portfolio Inquiry from ${f.name.value.trim()}`);
     const body = encodeURIComponent(`Hi Sujal,\n\n${f.message.value.trim()}\n\nFrom: ${f.name.value.trim()} (${f.email.value.trim()})`);
     showToast('Opening your email client...');
     setTimeout(() => { window.location.href = `mailto:sg127952@gmail.com?subject=${subj}&body=${body}`; }, 350);
