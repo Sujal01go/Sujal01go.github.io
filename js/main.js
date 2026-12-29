@@ -567,14 +567,51 @@ function initJourneyTimeline() {
 function initProjectFilters() {
   const btns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-card');
+  const moreWrap = document.getElementById('projectsMoreWrap');
+  const moreBtn = document.getElementById('toggleMoreProjectsBtn');
+  let expanded = false;
+  let activeFilter = 'all';
+
+  function applyVisibility() {
+    cards.forEach(card => {
+      const cats = card.getAttribute('data-category') || '';
+      const isExtra = card.hasAttribute('data-extra-project');
+      const matchesFilter = activeFilter === 'all' || cats.includes(activeFilter);
+      card.classList.toggle('is-hidden', !matchesFilter);
+      card.classList.toggle('is-collapsed', activeFilter === 'all' && isExtra && !expanded);
+    });
+
+    if (moreWrap && moreBtn) {
+      moreWrap.hidden = activeFilter !== 'all';
+      moreBtn.setAttribute('aria-expanded', String(expanded));
+      moreBtn.textContent = expanded ? 'Show Less ↑' : 'Show 2 More Projects ↓';
+    }
+  }
+
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
       btns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const f = btn.getAttribute('data-filter');
-      cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && !(c.getAttribute('data-category') || '').includes(f)));
+      activeFilter = btn.getAttribute('data-filter');
+      applyVisibility();
     });
   });
+
+  moreBtn?.addEventListener('click', () => {
+    expanded = !expanded;
+    applyVisibility();
+    if (expanded) {
+      // Ensure newly revealed simulation canvases start smoothly
+      cards.forEach(card => {
+        if (card.hasAttribute('data-extra-project')) {
+          const canvas = card.querySelector('.project-specimen-canvas');
+          if (canvas) startSpecimen(canvas);
+        }
+      });
+    }
+  });
+
+  applyVisibility();
 }
 
 function initBlogFilters() {
