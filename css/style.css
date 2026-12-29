@@ -1625,7 +1625,7 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
   /* Remove duplicate Polaroid + desktop-only ⌘K sticky note on mobile/tablet so Hero stays clean */
   .hero-portrait-col { display: none; }
   .split-sticky { grid-template-columns: 1fr; gap: 1.5rem; }
-  .sticky-col { position: static; max-width: 280px; }
+  .sticky-col { position: static; width: 100%; max-width: 280px; margin-inline: auto; align-items: center; text-align: center; }
   .nav-primary { display: none; }
   .nav-collapse-btn { display: inline-flex; }
   .exp-row { grid-template-columns: 1fr; gap: 0.45rem; }
@@ -1651,19 +1651,50 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
   .status-tag { font-size: 0.65rem; padding: 0.28rem 0.65rem; text-align: center; }
   .hero-cta-row { flex-direction: column; gap: 0.55rem; }
   .hero-cta-row .btn { width: 100%; min-height: 44px; }
-  .hero-location-inline { margin-left: 0; width: 100%; margin-top: 0.25rem; }
+  /* Phone: show clean static illustrated avatar instead of halftone.live */
+  .halftone-canvas,
+  .matrix-doodle-orbit,
+  .flip-pill { display: none !important; }
+  .matrix-real-photo { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .matrix-foot { justify-content: center; }
+  .matrix-foot .hand-small { display: none; }
+  .matrix-foot::after { content: "Sujal Kumar · NITJ"; font-family: var(--font-hand); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  #portraitModeLabel { font-size: 0; }
+  #portraitModeLabel::after { content: "avatar.jpg"; font-size: 0.72rem; }
+  .portrait-matrix-card { width: 100%; max-width: 260px; margin-inline: auto; pointer-events: none; }
+
+  /* Centered, symmetrical mobile rhythm */
+  .section-head { flex-direction: column; align-items: center; text-align: center; }
+  .section-marker { margin-inline: auto; }
+  .section-desc { margin-inline: auto; text-align: center; }
+  .editorial-col { align-items: center; text-align: center; }
+  .about-pills { justify-content: center; }
+  .hero-window .os-window-body { text-align: center; }
+  .hero-social-strip { justify-content: center; }
+  .hero-location-inline { margin-left: 0; width: 100%; margin-top: 0.35rem; justify-content: center; }
   .hero-scroll-cue { display: none; }
 
-  .filter-strip { flex-wrap: wrap; overflow-x: visible; width: 100%; padding: 2px 4px 6px 2px; gap: 0.42rem; }
+  .filter-strip { flex-wrap: wrap; overflow-x: visible; justify-content: center; width: 100%; padding: 2px 4px 6px; gap: 0.42rem; }
   .filter-btn, .blog-filter-btn { flex-shrink: 0; padding: 0.34rem 0.72rem; font-size: 0.75rem; }
 
-  .timeline-tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 10px 4px 4px; }
+  .timeline-tabs { display: flex; justify-content: center; overflow-x: auto; scrollbar-width: none; padding: 10px 4px 4px; }
   .timeline-tabs::-webkit-scrollbar { display: none; }
-  .timeline-tab { flex: 0 0 74px; }
+  .timeline-tab { flex: 0 0 68px; }
   .timeline-track { display: none; }
-  .timeline-panel-body { grid-template-columns: 1fr; gap: 0.85rem; padding: 1rem; }
+  .timeline-panel-body { grid-template-columns: 1fr; gap: 0.85rem; padding: 1rem; text-align: center; }
+  .timeline-tags { justify-content: center; }
 
-  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+  .proof-footnote { text-align: center; }
+  .edu-banner { justify-content: center; text-align: center; }
+  .edu-badges, .edu-coursework { justify-content: center; }
+  .closing-cta { text-align: center; }
+  .cta-email { justify-content: center; }
+  .footer-top { justify-content: center; text-align: center; }
+  .footer-id { flex-direction: column; text-align: center; }
+  .footer-links-row { justify-content: center; }
+  .footer-bottom { justify-content: center; text-align: center; }
+  .footer-meta { justify-content: center; }
   .project-grid, .telemetry-grid, .skills-grid, .form-row { grid-template-columns: 1fr; }
   .card-media { height: 175px; }
 
