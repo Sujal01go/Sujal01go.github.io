@@ -1294,7 +1294,12 @@ html[data-theme="dark"] .polaroid-photo {
 .edu-coursework { display: flex; flex-wrap: wrap; gap: 0.36rem; max-width: 420px; }
 
 .telemetry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
-.telemetry-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; background: var(--paper); border-radius: 0 0 10px 10px; }
+.telemetry-grid > *,
+.project-grid > *,
+.split-sticky > *,
+.skills-grid > * { min-width: 0; max-width: 100%; }
+.telemetry-card { min-width: 0; max-width: 100%; }
+.telemetry-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; background: var(--paper); border-radius: 0 0 10px 10px; min-width: 0; max-width: 100%; overflow: hidden; }
 .live-tag {
   display: inline-flex; align-items: center; gap: 0.32rem;
   font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: var(--green);
@@ -1330,8 +1335,8 @@ html[data-theme="dark"] .polaroid-photo {
 .gh-mini-stats strong { display: block; font-family: var(--font-display); font-size: 0.96rem; }
 .gh-mini-stats span { font-size: 0.66rem; color: var(--dim); }
 
-.gh-heatmap-wrap { padding: 0.55rem; border: 1.3px solid var(--hair); border-radius: 6px; background: var(--paper); overflow-x: auto; }
-.gh-heatmap { width: 100%; max-width: 100%; height: auto; }
+.gh-heatmap-wrap { width: 100%; max-width: 100%; min-width: 0; padding: 0.55rem; border: 1.3px solid var(--hair); border-radius: 6px; background: var(--paper); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gh-heatmap { display: block; width: 100%; max-width: 100%; height: auto; }
 html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) saturate(1.2); }
 
 .gh-repos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
@@ -1615,12 +1620,12 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
 }
 
 @media (max-width: 900px) {
-  .hero { position: relative; min-height: auto; padding-bottom: 4.5rem; }
+  .hero { position: relative; min-height: auto; padding-bottom: 3.5rem; }
   .hero-stage { grid-template-columns: 1fr; }
-  .hero-portrait-col { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  .polaroid-card { transform: rotate(-1.5deg); }
-  .split-sticky { grid-template-columns: 1fr; gap: 1.8rem; }
-  .sticky-col { position: static; }
+  /* Remove duplicate Polaroid + desktop-only ⌘K sticky note on mobile/tablet so Hero stays clean */
+  .hero-portrait-col { display: none; }
+  .split-sticky { grid-template-columns: 1fr; gap: 1.5rem; }
+  .sticky-col { position: static; max-width: 280px; }
   .nav-primary { display: none; }
   .nav-collapse-btn { display: inline-flex; }
   .exp-row { grid-template-columns: 1fr; gap: 0.45rem; }
@@ -1633,8 +1638,18 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
   .menu-resume-btn { width: 32px; padding: 0; justify-content: center; }
   .mobile-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+  /* Calm, uncluttered mobile hero & card chrome */
+  .sky-bird { display: none; }
+  .hero-sketch-img { opacity: 0.22; }
+  .hero-inner { gap: 0.9rem; }
+  .marquee-text { font-size: clamp(2.5rem, 11.5vw, 3.8rem); }
+  .section { padding-block: 2.5rem; }
+  .os-window::after { top: 4px; left: 4px; right: -4px; bottom: -4px; }
+  .os-window-body, .card-body, .telemetry-body { padding: 0.95rem; }
+  .edu-banner { padding: 1rem; }
+
   .status-tag { font-size: 0.65rem; padding: 0.28rem 0.65rem; text-align: center; }
-  .hero-cta-row { flex-direction: column; }
+  .hero-cta-row { flex-direction: column; gap: 0.55rem; }
   .hero-cta-row .btn { width: 100%; min-height: 44px; }
   .hero-location-inline { margin-left: 0; width: 100%; margin-top: 0.25rem; }
   .hero-scroll-cue { display: none; }
@@ -1646,19 +1661,22 @@ html[data-theme="dark"] .gh-heatmap { filter: invert(0.92) hue-rotate(180deg) sa
   .timeline-tabs::-webkit-scrollbar { display: none; }
   .timeline-tab { flex: 0 0 74px; }
   .timeline-track { display: none; }
-  .timeline-panel-body { grid-template-columns: 1fr; gap: 0.85rem; }
+  .timeline-panel-body { grid-template-columns: 1fr; gap: 0.85rem; padding: 1rem; }
 
   .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid, .telemetry-grid, .skills-grid, .form-row { grid-template-columns: 1fr; }
-  .card-media { height: 180px; }
+  .card-media { height: 175px; }
 
-  .blog-row { grid-template-columns: 1fr 28px; gap: 0.5rem 0.85rem; padding: 1.25rem 0.35rem; }
+  .lc-diffs { gap: 0.3rem; }
+  .diff-pill { font-size: 0.7rem; padding: 0.38rem 0.25rem; gap: 0.22rem; }
+
+  .blog-row { grid-template-columns: 1fr 28px; gap: 0.5rem 0.85rem; padding: 1.15rem 0.25rem; }
   .blog-meta { grid-column: 1 / -1; flex-direction: row; align-items: center; }
   .blog-arrow { grid-row: 2; grid-column: 2; }
 
-  .gh-mini-stats { grid-template-columns: repeat(2, 1fr); }
-  .gh-repos { grid-template-columns: 1fr; }
-  .gh-heatmap { min-width: 460px; }
+  .gh-mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gh-repos { grid-template-columns: minmax(0, 1fr); }
+  .gh-heatmap { width: 420px; max-width: none; }
   .rec-row { grid-template-columns: 1fr; gap: 0.4rem; }
   .rec-row .sketch-chip { justify-self: start; }
 
